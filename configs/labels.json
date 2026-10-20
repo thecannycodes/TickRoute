@@ -1,0 +1,56 @@
+{
+  "categories": [
+    {
+      "id": "network",
+      "label": "Network",
+      "description": "VPN, Wi-Fi, LAN/Ethernet, DNS, firewall, proxy, bandwidth, connectivity outages, and routing issues."
+    },
+    {
+      "id": "access_and_accounts",
+      "label": "Access & Accounts",
+      "description": "SSO, MFA/2FA, password resets, account lockouts, RBAC permissions, onboarding/offboarding access, and security credentials."
+    },
+    {
+      "id": "software",
+      "label": "Software",
+      "description": "OS bugs, desktop/enterprise apps, SaaS platforms, crashes, installations, licenses, API integrations, and updates."
+    },
+    {
+      "id": "hardware",
+      "label": "Hardware",
+      "description": "Laptops, workstations, monitors, printers, peripherals, docking stations, batteries, and physical device failures."
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "description": "Outlook/Exchange/Gmail, mail delivery failures, bounce-backs, spam filtering, distribution lists, and calendar sync."
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "description": "General inquiries, billing/procurement requests, facilities/IT admin questions, documentation requests, and uncategorized tickets."
+    }
+  ],
+  "priorities": [
+    {
+      "id": "low",
+      "label": "Low",
+      "description": "Informational query, cosmetic defect, or non-blocking request with an available workaround."
+    },
+    {
+      "id": "medium",
+      "label": "Medium",
+      "description": "Single-user productivity impairment or partial feature degradation without immediate deadline risk."
+    },
+    {
+      "id": "high",
+      "label": "High",
+      "description": "Severe workflow blocker, recurring team/department disruption, or urgent deadline-sensitive issue."
+    },
+    {
+      "id": "critical",
+      "label": "Critical",
+      "description": "Company-wide service outage, active security/data-breach incident, or total work stoppage affecting business continuity."
+    }
+  ]
+}
