@@ -1,0 +1,33 @@
+# Python / Virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Raw downloaded data & HF caches
+data/raw/
+.cache/
+*.lock
+
+# Large intermediate training checkpoints, optimizer states & local adapter weights
+outputs/checkpoints/
+outputs/adapters/
+outputs/**/checkpoint-*/
+outputs/**/optimizer.pt
+outputs/**/scheduler.pt
+outputs/**/rng_state.pth
+
+# Node / Web build artifacts
+web/node_modules/
+web/dist/
+
+# OS / Editor
+.DS_Store
+.env
+*.log
