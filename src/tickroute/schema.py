@@ -112,3 +112,74 @@ def build_sft_messages(text: str, category: str | None = None, priority: str | N
     return messages
 
 
+def build_baseline_messages(text: str) -> list[dict[str, str]]:
+    """Build chat messages for the zero-training few-shot prompted baseline."""
+    messages: list[dict[str, str]] = [{"role": "system", "content": BASELINE_SYSTEM_PROMPT}]
+    for ex_text, ex_label in FEW_SHOT_EXAMPLES:
+        messages.append({"role": "user", "content": f"Ticket:\n{ex_text}"})
+        messages.append({"role": "assistant", "content": json.dumps(ex_label, separators=(",", ":"))})
+    messages.append({"role": "user", "content": f"Ticket:\n{text.strip()}"})
+    return messages
+
+
+@dataclass(frozen=True)
+class ParsedPrediction:
+    """Result of parsing model output into schema-validated labels."""
+
+    parse_ok: bool
+    strict_json_ok: bool
+    category: str | None
+    priority: str | None
+    error_reason: str | None
+    raw_output: str
+
+
+_JSON_OBJ_RE = re.compile(r"\{[^{}]*\}", re.DOTALL)
+
+
+def _validate_dict(obj: Any) -> tuple[bool, str | None, str | None, str | None]:
+    if not isinstance(obj, dict):
+        return False, None, None, "not_a_json_object"
+    cat = obj.get("category")
+    pri = obj.get("priority")
+    if not isinstance(cat, str) or not isinstance(pri, str):
+        return False, None, None, "missing_or_nonstring_keys"
+    cat_norm = cat.strip().lower()
+    pri_norm = pri.strip().lower()
+    if cat_norm not in CATEGORIES:
+        return False, None, None, f"invalid_category:{cat_norm}"
+    if pri_norm not in PRIORITIES:
+        return False, None, None, f"invalid_priority:{pri_norm}"
+    return True, cat_norm, pri_norm, None
+
+
+def parse_prediction(raw_output: str) -> ParsedPrediction:
+    """Parse model completion into (category, priority) and record parse errors."""
+    stripped = raw_output.strip()
+    if not stripped:
+        return ParsedPrediction(False, False, None, None, "empty_output", raw_output)
+
+    # First try strict direct JSON parsing.
+    try:
+        obj = json.loads(stripped)
+        ok, cat, pri, reason = _validate_dict(obj)
+        if ok:
+            return ParsedPrediction(True, True, cat, pri, None, raw_output)
+        return ParsedPrediction(False, False, None, None, reason, raw_output)
+    except json.JSONDecodeError:
+        pass
+
+    # Fallback: extract JSON object from code fences or surrounding prose,
+    # still tracking strict_json_ok=False for diagnostics.
+    cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", stripped, flags=re.IGNORECASE | re.DOTALL).strip()
+    for candidate in [cleaned, *_JSON_OBJ_RE.findall(stripped)]:
+        try:
+            obj = json.loads(candidate)
+        except json.JSONDecodeError:
+            continue
+        ok, cat, pri, reason = _validate_dict(obj)
+        if ok:
+            return ParsedPrediction(True, False, cat, pri, None, raw_output)
+        return ParsedPrediction(False, False, None, None, reason, raw_output)
+
+    return ParsedPrediction(False, False, None, None, "invalid_json", raw_output)
