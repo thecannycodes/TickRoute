@@ -677,3 +677,103 @@ def deduplicate_near_duplicates(
     return kept, len(records) - len(kept)
 
 
+def stratified_cluster_split(
+    records: list[dict[str, Any]],
+    seed: int = 42,
+    ratios: tuple[float, float, float] = (0.70, 0.15, 0.15),
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Split records 70/15/15 stratified by (category, priority) while keeping cluster_id intact."""
+    rng = random.Random(seed)
+    clusters: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for rec in records:
+        clusters[rec["cluster_id"]].append(rec)
+
+    strata_clusters: dict[tuple[str, str], list[list[dict[str, Any]]]] = defaultdict(list)
+    for items in clusters.values():
+        strata_clusters[(items[0]["category"], items[0]["priority"])].append(items)
+
+    train: list[dict[str, Any]] = []
+    val: list[dict[str, Any]] = []
+    test: list[dict[str, Any]] = []
+
+    for stratum in sorted(strata_clusters.keys()):
+        group_list = strata_clusters[stratum]
+        rng.shuffle(group_list)
+        total_items = sum(len(g) for g in group_list)
+        target_val = round(total_items * ratios[1])
+        target_test = round(total_items * ratios[2])
+
+        val_n, test_n = 0, 0
+        for g in group_list:
+            if test_n < target_test and (test_n + len(g) <= target_test + 2 or test_n == 0):
+                test.extend(g)
+                test_n += len(g)
+            elif val_n < target_val and (val_n + len(g) <= target_val + 2 or val_n == 0):
+                val.extend(g)
+                val_n += len(g)
+            else:
+                train.extend(g)
+
+    rng.shuffle(train)
+    rng.shuffle(val)
+    rng.shuffle(test)
+    return train, val, test
+
+
+def audit_and_prune_cross_split_leakage(
+    train: list[dict[str, Any]],
+    val: list[dict[str, Any]],
+    test: list[dict[str, Any]],
+    leakage_threshold: float = 0.80,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """Verify and prune any near-duplicate overlap across train/val/test."""
+    train_texts = [r["text"] for r in train]
+    val_texts = [r["text"] for r in val]
+    test_texts = [r["text"] for r in test]
+
+    vec = TfidfVectorizer(ngram_range=(1, 3), min_df=1, max_features=30000, strip_accents="unicode")
+    vec.fit(train_texts + val_texts + test_texts)
+    m_train = vec.transform(train_texts)
+    m_val = vec.transform(val_texts)
+    m_test = vec.transform(test_texts)
+
+    def _max_cross_sim(m_a: Any, m_b: Any) -> np.ndarray:
+        max_vals = np.zeros(m_a.shape[0], dtype=np.float32)
+        for start in range(0, m_a.shape[0], 256):
+            end = min(start + 256, m_a.shape[0])
+            sims = cosine_similarity(m_a[start:end], m_b)
+            max_vals[start:end] = sims.max(axis=1)
+        return max_vals
+
+    val_vs_train = _max_cross_sim(m_val, m_train)
+    test_vs_train = _max_cross_sim(m_test, m_train)
+    test_vs_val = _max_cross_sim(m_test, m_val)
+
+    pruned_val = [r for r, s in zip(val, val_vs_train) if s < leakage_threshold]
+    pruned_test = [
+        r
+        for r, s_tr, s_va in zip(test, test_vs_train, test_vs_val)
+        if s_tr < leakage_threshold and s_va < leakage_threshold
+    ]
+
+    train_hashes = {text_hash(r["text"]) for r in train}
+    val_hashes = {text_hash(r["text"]) for r in pruned_val}
+    test_hashes = {text_hash(r["text"]) for r in pruned_test}
+
+    m_val_clean = vec.transform([r["text"] for r in pruned_val])
+    m_test_clean = vec.transform([r["text"] for r in pruned_test])
+
+    audit = {
+        "leakage_threshold": leakage_threshold,
+        "pruned_from_val": len(val) - len(pruned_val),
+        "pruned_from_test": len(test) - len(pruned_test),
+        "exact_overlap_train_val": len(train_hashes & val_hashes),
+        "exact_overlap_train_test": len(train_hashes & test_hashes),
+        "exact_overlap_val_test": len(val_hashes & test_hashes),
+        "post_prune_max_sim_val_train": round(float(_max_cross_sim(m_val_clean, m_train).max()), 4),
+        "post_prune_max_sim_test_train": round(float(_max_cross_sim(m_test_clean, m_train).max()), 4),
+        "post_prune_max_sim_test_val": round(float(_max_cross_sim(m_test_clean, m_val_clean).max()), 4),
+    }
+    return train, pruned_val, pruned_test, audit
+
+
