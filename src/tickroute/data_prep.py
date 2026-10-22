@@ -191,3 +191,489 @@ def _classify_seed_row(row: pd.Series, text: str) -> tuple[str | None, str | Non
     return category, priority
 
 
+def _build_augmented_scenarios(rng: random.Random) -> list[dict[str, Any]]:
+    """Generate diverse, style-balanced IT paraphrase clusters with strict cluster isolation."""
+    openings_concise = ["", "", "Hi IT —", "Quick ticket:", "Support:", "Helpdesk request:"]
+    openings_email = [
+        "Hello IT Support Team,\n\n",
+        "Hi Helpdesk,\n\n",
+        "Dear Systems Administration,\n\n",
+        "Hello Support,\n\n",
+    ]
+    elaborations = [
+        "We tried restarting the client and checking local settings on {device}, but the issue persists for {team}.",
+        "This started after this morning's maintenance window at the {location} site and impacts daily workflows.",
+        "Multiple users in {team} flagged the same symptom earlier today; attached logs show code {code}.",
+        "Workaround attempts using web access did not resolve the problem for our {location} staff.",
+    ]
+    devices = ["Windows 11 ThinkPad", "MacBook Pro M3", "Ubuntu 24.04 desktop", "Dell Latitude 7440", "iPhone 15"]
+    locations = ["London office", "Austin HQ", "New York office", "Berlin hub", "Toronto branch", "Building B"]
+    teams = ["Finance", "Engineering", "Sales Ops", "Customer Success", "Legal", "Data Science", "HR"]
+    error_codes = ["0x8004010F", "550 5.7.1", "ERR_CONNECTION_TIMED_OUT", "AADSTS50076", "HTTP 403", "554 5.2.2"]
+
+    scenario_bank: list[tuple[str, str, list[str]]] = [
+        # --- EMAIL ---
+        (
+            "email",
+            "low",
+            [
+                "Could you update the display name on the {team} shared mailbox and add two new team members?",
+                "How do I set separate out-of-office auto-replies for internal colleagues versus external clients in Outlook?",
+                "Please grant calendar delegate permissions so my lead can view free/busy slots on my {device}.",
+                "Can we extend the auto-archive retention policy on our project distribution list from 90 to 180 days?",
+                "I need a secondary email alias configured for vendor invoices without altering my primary corporate login.",
+                "Where is the company guide for syncing standardized HTML email signatures across Outlook desktop and OWA?",
+                "Please remove a departed contractor from the {team} mailing list so they stop receiving status digests.",
+                "Outlook sidebar fonts look compressed on a 4K external monitor connected to my {device}; is there a DPI toggle?",
+                "Could you enable shared calendar editing rights for the {location} conference room resource mailbox?",
+                "Can we set up an automatic forwarding rule from our legacy intake mailbox to the new {team} queue?",
+                "I would like to opt our {team} alias out of weekly automated digest notifications from the mail portal.",
+                "How do I export a single email folder to PST on {device} for annual compliance archiving?",
+            ],
+        ),
+        (
+            "email",
+            "medium",
+            [
+                "Outlook on my {device} prompts for modern authentication every hour even though webmail stays signed in.",
+                "Emails from our invoicing alias are landing in external clients' spam folders; please inspect SPF and DKIM records.",
+                "My local Outlook OST cache stopped downloading new emails after folder cleanup and throws error {code}.",
+                "Calendar invites sent to external Google Workspace guests arrive as raw .ics attachments instead of native invites.",
+                "Messages with 10+ MB attachments remain stuck in Outbox on {device} while plain-text emails deliver fine.",
+                "Shared mailbox alerts for {team} arrive 25 minutes later in Outlook desktop than in webmail.",
+                "Inbox rules configured to sort CI/CD alert emails stopped executing after Tuesday's Outlook update.",
+                "Recipient autocomplete suggestions disappeared across Outlook compose windows following a profile rebuild.",
+                "Legitimate vendor PDFs are being held in spam quarantine too aggressively for the {team} distribution list.",
+                "Replies sent from our shared support mailbox duplicate across both Sent Items folders on {device}.",
+                "Search indexing in Outlook desktop returns zero results for messages older than two weeks despite full cache.",
+                "External calendar updates from partner domains fail to update rescheduled meeting times in Exchange.",
+                "HTML images inside internal HR newsletter emails fail to load automatically on managed {device} clients.",
+                "Distribution list expansion shows an outdated member roster in Outlook even after directory updates.",
+            ],
+        ),
+        (
+            "email",
+            "high",
+            [
+                "All outbound emails from our support alias are bouncing with '{code} Relay access denied' since 08:30 AM.",
+                "Exchange Online stays 'Disconnected' in Outlook on {device}, blocking all incoming and outgoing mail.",
+                "Our {team} shared mailbox returns '554 5.2.2 mailbox full' to customers despite purging deleted folders.",
+                "Recurring executive all-hands calendar invitations vanished from 14 staff calendars after a delegate edit.",
+                "Automated password-reset and billing emails from our internal SMTP relay are backing up and timing out.",
+                "Outlook crashes immediately on startup with an OST corruption error right before a customer escalation call.",
+                "External partner domains report our outbound mail IP is throttled and delivering contracts four hours late.",
+                "All inbound emails containing signed PDF attachments from legal counsel are stripped by the mail gateway filter.",
+                "DKIM signing keys appear mismatched on our secondary mail domain, causing major customers to reject messages.",
+                "IMAP/SMTP relay credentials for our ticketing daemon stopped authenticating after overnight Exchange patching.",
+                "Shared mailbox permissions disappeared for the entire {team} escalation desk after directory sync.",
+                "Auto-responder loops between our support alias and a client portal are flooding the mailbox queue.",
+            ],
+        ),
+        (
+            "email",
+            "critical",
+            [
+                "Company-wide mail outage: Exchange outbound SMTP connector is rejecting all external mail ({code}).",
+                "Active phishing campaign spoofing executive display names bypassed quarantine and hit 200+ employee inboxes.",
+                "Production mail gateway is down across all offices; zero inbound or outbound corporate email is flowing.",
+                "Mail routing loop is bouncing all customer support replies across every regional mailbox simultaneously.",
+                "Compromised employee mailbox is blasting external phishing links via internal distribution lists; urgent block needed.",
+                "Microsoft 365 Exchange transport service outage halted all automated alert and customer notification emails globally.",
+            ],
+        ),
+        # --- ACCESS AND ACCOUNTS ---
+        (
+            "access_and_accounts",
+            "low",
+            [
+                "Please grant read-only Looker dashboard access for a new {team} analyst starting next Monday.",
+                "Could you share the rotation schedule policy for non-human service account credentials in staging?",
+                "Please upgrade my GitHub organization role from outside collaborator to member for {team}.",
+                "Could you add our new hire to the Confluence engineering space permissions group?",
+                "How do I register a hardware FIDO2 backup key in Okta self-service settings?",
+                "Please enable read access to the Q4 shared drive folder for three {team} reviewers.",
+            ],
+        ),
+        (
+            "access_and_accounts",
+            "medium",
+            [
+                "Okta MFA push prompts stopped arriving after switching phones; I need a temporary MFA enrollment reset.",
+                "SSO login to Workday enters a redirect loop and fails with {code} on my {device}.",
+                "I have read permissions on the staging S3 bucket but get AccessDenied when uploading {team} artifacts.",
+                "My Active Directory password expired while traveling and self-service SMS verification fails.",
+                "A newly onboarded engineer at {location} is missing the SSO application tile for Snowflake.",
+                "Temporary elevated role assignment for database debugging expired mid-session without renewal notice.",
+                "Google Workspace SSO sign-in fails with SAML assertion mismatch on {device}.",
+            ],
+        ),
+        (
+            "access_and_accounts",
+            "high",
+            [
+                "My corporate account is locked out after an automated CLI retry loop and I am completely blocked from work.",
+                "Okta Verify rejects valid 6-digit TOTP codes for three {team} engineers ahead of today's release.",
+                "SSH bastion certificates for the {location} pod expired early, blocking all production jump-host logins.",
+                "RBAC group sync broke after an identity provider change and revoked on-call admin permissions.",
+                "Service account token for nightly ETL pipelines was deactivated unexpectedly, halting {team} jobs.",
+            ],
+        ),
+        (
+            "access_and_accounts",
+            "critical",
+            [
+                "Org-wide SSO identity provider outage: staff across all offices receive {code} on every login attempt.",
+                "Suspected credential stuffing attack triggered simultaneous Active Directory lockouts for 80+ employees.",
+                "Terminated contractor session token remains active in production admin portal; immediate revocation required.",
+            ],
+        ),
+        # --- NETWORK ---
+        (
+            "network",
+            "low",
+            [
+                "Could you send guest Wi-Fi VLAN onboarding credentials for visiting auditors at {location}?",
+                "Is split-tunneling enabled on the corporate VPN profile for documentation downloads?",
+                "Which internal DNS search domain should we configure for Ubuntu laptops at {location}?",
+            ],
+        ),
+        (
+            "network",
+            "medium",
+            [
+                "Corporate Wi-Fi at {location} drops packets every 10 minutes on my {device} while Ethernet stays stable.",
+                "Internal DNS resolution over WireGuard VPN takes 8+ seconds from {location}.",
+                "Firewall policy appears to block outbound port 8443 to our sandbox API from the {team} subnet.",
+            ],
+        ),
+        (
+            "network",
+            "high",
+            [
+                "VPN keeps dropping every 15 minutes since this morning and I cannot reach the file server ({code}).",
+                "Conference wing switch at {location} lost uplink, disconnecting all Ethernet jacks and VoIP phones.",
+                "Packet loss exceeded 25% on the {location} WAN link, breaking video calls for {team}.",
+            ],
+        ),
+        (
+            "network",
+            "critical",
+            [
+                "Complete corporate VPN gateway outage: remote employees globally cannot connect to internal systems.",
+                "Core firewall HA failover failed at {location}, cutting off all office internet and datacenter traffic.",
+            ],
+        ),
+        # --- HARDWARE ---
+        (
+            "hardware",
+            "low",
+            [
+                "Could I request a replacement ergonomic mouse and USB-C adapter at {location}?",
+                "The wireless keyboard battery latch broke at my {location} desk; can I swap it at IT pickup?",
+            ],
+        ),
+        (
+            "hardware",
+            "medium",
+            [
+                "My Thunderbolt dock on {device} stops charging and drops external monitors after sleep wake.",
+                "The 4th-floor laser printer jams on every duplex print job with a paper feed roller fault.",
+                "My laptop cooling fan rattles loudly and CPU temperatures spike to 95C even while idle.",
+            ],
+        ),
+        (
+            "hardware",
+            "high",
+            [
+                "My {device} battery swelled overnight and lifted the trackpad; I need a loaner laptop immediately.",
+                "Workstation fails to POST after a power blip, blinking an amber motherboard diagnostic LED.",
+            ],
+        ),
+        (
+            "hardware",
+            "critical",
+            [
+                "Primary NAS chassis at {location} flagged two failed drive bays simultaneously with degraded RAID.",
+                "Server room UPS battery bank hit thermal shutdown and dropped power to rack B switches.",
+            ],
+        ),
+        # --- SOFTWARE ---
+        (
+            "software",
+            "low",
+            [
+                "Can I have a JetBrains PyCharm Pro license assigned for Python work on my {device}?",
+                "Where do I install the approved PDF markup tool from the self-service software catalog?",
+            ],
+        ),
+        (
+            "software",
+            "medium",
+            [
+                "Docker Desktop crashes on launch with a VM daemon error after upgrading macOS on {device}.",
+                "Excel hangs for 30 seconds whenever {team} analysts refresh PowerQuery data connections.",
+                "Jira webhook integration throws HTTP 422 validation errors following our client SDK upgrade.",
+            ],
+        ),
+        (
+            "software",
+            "high",
+            [
+                "Latest endpoint agent rollout caused continuous BSOD boot loops across 12 {team} laptops.",
+                "ERP billing module crashes during month-end ledger export with unhandled exception {code}.",
+            ],
+        ),
+        (
+            "software",
+            "critical",
+            [
+                "Production PostgreSQL migration locked the core CRM tables; customer portal returns HTTP 500 globally.",
+                "Critical memory leak crash in the API gateway software is restarting all worker pods every 40 seconds.",
+            ],
+        ),
+        # --- OTHER ---
+        (
+            "other",
+            "low",
+            [
+                "Could you share a copy of last quarter's cloud tooling invoice for the {team} cost center?",
+                "What is the return shipping label workflow when a summer intern ships back equipment?",
+                "Who signs off on cross-department software budget transfers for {team}?",
+            ],
+        ),
+        (
+            "other",
+            "medium",
+            [
+                "Vendor invoice #48219 bills the wrong license seat count for November—please review with billing.",
+                "We need instructions for updating supplier tax and contact details in the procurement portal.",
+            ],
+        ),
+        (
+            "other",
+            "high",
+            [
+                "Annual supplier renewal wire failed verification and vendor threatened service suspension tomorrow.",
+                "Compliance audit requires signed Q3 procurement approval records before 5 PM today.",
+            ],
+        ),
+    ]
+
+    # Also allow hardware / network / access / email expansions with realistic scenario depth
+    additional_scenarios: list[tuple[str, str, list[str]]] = [
+        (
+            "network",
+            "low",
+            [
+                "Could you whitelist the staging webhook IP range on the {location} outbound NAT rule?",
+                "What static DNS resolver IP should we configure on our {location} lab subnet?",
+                "How do I enable split-horizon DNS when running Docker containers over VPN on {device}?",
+            ],
+        ),
+        (
+            "network",
+            "medium",
+            [
+                "Wi-Fi roaming between 2nd and 3rd floor access points at {location} drops SSH sessions every few minutes.",
+                "Corporate proxy authentication keeps timing out on {device} whenever pulling container layers.",
+                "VPN throughput dropped below 2 Mbps from {location}, making screen sharing laggy for {team}.",
+                "Site-to-site IPsec tunnel between {location} and AWS us-east-1 experiences intermittent packet drops.",
+            ],
+        ),
+        (
+            "network",
+            "high",
+            [
+                "GlobalProtect VPN fails TLS handshake with certificate timeout for all remote {team} staff.",
+                "Core switch port-channel flap at {location} cut off wired Ethernet across the entire north wing.",
+                "BGP route flapping at {location} is causing 40% packet loss to our cloud git repositories.",
+            ],
+        ),
+        (
+            "hardware",
+            "low",
+            [
+                "Can I order a second USB-C monitor cable and laptop stand for my desk at {location}?",
+                "My headset ear cushion tore after two years of use; could IT swap in a spare set?",
+                "Could you assign a spare Kensington laptop lock before my travel to {location}?",
+            ],
+        ),
+        (
+            "hardware",
+            "medium",
+            [
+                "External 27-inch Dell monitor flickers black every 5 minutes over DisplayPort from my {device}.",
+                "Badge reader at {location} 4th-floor lab intermittently fails to beep or unlock.",
+                "Laptop keyboard 'E' and 'R' keys double-register or stick on my {device} during typing.",
+                "Conference room Logitech Rally bar microphone array is not detected over USB by the room PC.",
+                "Desktop workstation power button requires 3-4 presses before the PSU spins up.",
+            ],
+        ),
+        (
+            "hardware",
+            "high",
+            [
+                "NVMe SSD on my {device} started throwing SMART read failures and freezing the OS every 10 minutes.",
+                "USB-C charging ports on my {device} stopped accepting power completely; battery is at 4%.",
+                "Main warehouse Zebra thermal shipping printer stopped feeding labels and shows printhead fault.",
+                "Audio codec board on our executive boardroom hub failed right before tomorrow's board call.",
+            ],
+        ),
+        (
+            "access_and_accounts",
+            "medium",
+            [
+                "After my name change in HRIS, my SSO username and Git email mismatch block access to internal tools.",
+                "Okta group membership for {team} read-write Snowflake roles did not propagate after approval.",
+                "VPN client rejects my Active Directory credentials even though I can sign into webmail fine.",
+            ],
+        ),
+        (
+            "access_and_accounts",
+            "high",
+            [
+                "On-call engineer cannot assume the production IAM break-glass role due to expired MFA policy.",
+                "Bulk password expiry locked out 15 {team} contractors ahead of sprint handoff.",
+            ],
+        ),
+        (
+            "email",
+            "medium",
+            [
+                "Shared calendar room booking conflicts are not auto-declining double-booked slots in Exchange.",
+                "Outlook Mac client on {device} fails to render S/MIME signed emails from our legal counsel.",
+            ],
+        ),
+        (
+            "email",
+            "high",
+            [
+                "Inbound support ticket ingestion mailbox stopped polling IMAP/OAuth2 since 06:00 UTC.",
+                "DMARC alignment failure is causing all customer invoice emails from our EU domain to bounce.",
+            ],
+        ),
+    ]
+    scenario_bank.extend(additional_scenarios)
+
+    records: list[dict[str, Any]] = []
+    cluster_counter = 0
+    for cat, pri, templates in scenario_bank:
+        for tmpl in templates:
+            cluster_counter += 1
+            cluster_id = f"aug_cluster_{cluster_counter:04d}"
+            n_variants = 5 if cat in {"email", "hardware"} else (4 if cat == "access_and_accounts" else 3)
+            seen_local: set[str] = set()
+            for v_idx in range(n_variants):
+                base = tmpl.format(
+                    team=rng.choice(teams),
+                    location=rng.choice(locations),
+                    device=rng.choice(devices),
+                    code=rng.choice(error_codes),
+                )
+                elab = rng.choice(elaborations).format(
+                    team=rng.choice(teams),
+                    location=rng.choice(locations),
+                    device=rng.choice(devices),
+                    code=rng.choice(error_codes),
+                )
+                if v_idx % 3 == 0:
+                    text = f"{rng.choice(openings_concise)} {base}".strip()
+                elif v_idx % 3 == 1:
+                    text = f"{rng.choice(openings_email)}{base} {elab}\n\nPlease advise on next steps."
+                else:
+                    text = f"{rng.choice(openings_email)}{elab} Specifically: {base}".strip()
+
+                norm = normalize_text(text)
+                if norm in seen_local:
+                    continue
+                seen_local.add(norm)
+                records.append(
+                    {
+                        "text": text,
+                        "category": cat,
+                        "priority": pri,
+                        "source": "paraphrase_augmented",
+                        "cluster_id": cluster_id,
+                        "raw_queue": None,
+                    }
+                )
+    return records
+
+
+def load_and_curate_seed_records(raw_dir: Path) -> list[dict[str, Any]]:
+    """Download raw Tobi-Bueck CSVs if absent and extract clean mapped English seed tickets."""
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    frames = []
+    for fname in RAW_FILES:
+        local_path = raw_dir / fname
+        if not local_path.exists():
+            hf_hub_download(
+                repo_id=REPO_ID,
+                filename=fname,
+                repo_type="dataset",
+                local_dir=raw_dir,
+            )
+        frames.append(pd.read_csv(local_path))
+
+    df = pd.concat(frames, ignore_index=True)
+    df = df[df["language"].astype(str).str.lower() == "en"].copy()
+    df["text"] = [clean_ticket_text(s, b) for s, b in zip(df["subject"], df["body"])]
+    df = df[df["text"].str.len() >= 50].copy()
+    df["norm_hash"] = df["text"].map(text_hash)
+    df = df.drop_duplicates(subset=["norm_hash"]).reset_index(drop=True)
+
+    seeds: list[dict[str, Any]] = []
+    for _, row in df.iterrows():
+        cat, pri = _classify_seed_row(row, row["text"])
+        if cat is None or pri is None:
+            continue
+        seeds.append(
+            {
+                "text": row["text"],
+                "category": cat,
+                "priority": pri,
+                "source": "tobi_bueck_seed",
+                "cluster_id": f"seed_{row['norm_hash']}",
+                "raw_queue": str(row.get("queue", "")),
+            }
+        )
+    return seeds
+
+
+def deduplicate_near_duplicates(
+    records: list[dict[str, Any]],
+    cosine_threshold: float = 0.85,
+) -> tuple[list[dict[str, Any]], int]:
+    """Deduplicate exact and TF-IDF near-duplicate records within a record pool."""
+    if not records:
+        return [], 0
+
+    seen_hashes: set[str] = set()
+    unique_records: list[dict[str, Any]] = []
+    for rec in records:
+        h = text_hash(rec["text"])
+        if h not in seen_hashes:
+            seen_hashes.add(h)
+            unique_records.append(rec)
+
+    texts = [r["text"] for r in unique_records]
+    vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, max_features=25000, strip_accents="unicode")
+    mat = vec.fit_transform(texts)
+
+    keep_mask = np.ones(len(unique_records), dtype=bool)
+    batch_size = 512
+    for start in range(0, len(unique_records), batch_size):
+        end = min(start + batch_size, len(unique_records))
+        sims = cosine_similarity(mat[start:end], mat[:end])
+        for i in range(end - start):
+            global_i = start + i
+            if not keep_mask[global_i]:
+                continue
+            row_sims = sims[i, :global_i]
+            if global_i > 0 and np.any((row_sims >= cosine_threshold) & keep_mask[:global_i]):
+                keep_mask[global_i] = False
+
+    kept = [rec for rec, flag in zip(unique_records, keep_mask) if flag]
+    return kept, len(records) - len(kept)
+
+
