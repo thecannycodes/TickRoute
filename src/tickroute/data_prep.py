@@ -89,3 +89,26 @@ def normalize_text(text: str) -> str:
     return text.strip()
 
 
+def text_hash(text: str) -> str:
+    """Stable SHA-256 hash of normalized ticket text."""
+    return hashlib.sha256(normalize_text(text).encode("utf-8")).hexdigest()[:16]
+
+
+def clean_ticket_text(subject: Any, body: Any) -> str:
+    """Format raw subject + body into clean plain ticket text."""
+    subj = "" if pd.isna(subject) else str(subject).strip()
+    bdy = "" if pd.isna(body) else str(body).strip()
+    bdy = bdy.replace("\\n", "\n")
+    bdy = re.sub(r"<br\s*/?>", "\n", bdy, flags=re.IGNORECASE)
+    bdy = re.sub(r"</?(?:p|div|span|b|strong|i|em|ul|ol|li)[^>]*>", " ", bdy, flags=re.IGNORECASE)
+    subj = html.unescape(subj)
+    bdy = html.unescape(bdy)
+    bdy = re.sub(r"[ \t]+", " ", bdy)
+    bdy = re.sub(r"\n{3,}", "\n\n", bdy).strip()
+    if subj and bdy:
+        if subj.lower() in bdy[: len(subj) + 25].lower():
+            return bdy
+        return f"{subj}\n\n{bdy}"
+    return subj or bdy
+
+
