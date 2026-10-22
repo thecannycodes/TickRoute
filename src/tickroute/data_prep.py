@@ -112,3 +112,82 @@ def clean_ticket_text(subject: Any, body: Any) -> str:
     return subj or bdy
 
 
+def _extract_tags(row: pd.Series) -> str:
+    vals = []
+    for i in range(1, 9):
+        val = row.get(f"tag_{i}")
+        if pd.notna(val) and str(val).strip():
+            vals.append(str(val).strip().lower())
+    return "|".join(vals)
+
+
+def _classify_seed_row(row: pd.Series, text: str) -> tuple[str | None, str | None]:
+    """Map a Tobi-Bueck English ticket strictly using text-grounded category and priority signals."""
+    tags = _extract_tags(row)
+    queue = str(row.get("queue", "")).strip()
+    ticket_type = str(row.get("type", "")).strip()
+    raw_pri = str(row.get("priority", "")).strip().lower()
+    if raw_pri not in {"low", "medium", "high"}:
+        return None, None
+
+    text_l = text.lower()
+    if _MARKETING_RE.search(text_l) or any(w in tags for w in ("marketing", "campaign", "lead", "strategy")):
+        if queue in {"Sales and Pre-Sales", "Customer Service", "Billing and Payments"}:
+            return "other", raw_pri
+        return None, None
+
+    if _FINANCE_DOMAIN_RE.search(text_l):
+        if queue in {"Billing and Payments", "Sales and Pre-Sales", "Customer Service", "General Inquiry"}:
+            return "other", raw_pri
+        return None, None
+
+    # Skip repetitive hospital/HIPAA medical-record templates in Tobi-Bueck that pollute IT hardware/network queues.
+    if _NOISY_MEDICAL_TEMPLATE_RE.search(text_l):
+        return None, None
+
+    # Require text-level evidence for IT categories (never rely blindly on noisy upstream tags alone).
+    subj_l = ("" if pd.isna(row.get("subject")) else str(row.get("subject"))).lower()
+    has_email = bool(_EMAIL_IT_RE.search(subj_l)) or (
+        bool(_EMAIL_IT_RE.search(text_l)) and not ("monday.com" in text_l or "wave integration" in text_l)
+    )
+    has_acc = bool(_ACCESS_RE.search(text_l))
+    has_net = bool(_NETWORK_RE.search(text_l))
+    has_hw = bool(_HARDWARE_RE.search(text_l))
+    has_sw = bool(_SOFTWARE_RE.search(text_l))
+
+    category: str | None = None
+    if queue in {"Billing and Payments", "Returns and Exchanges", "Sales and Pre-Sales", "Human Resources", "General Inquiry"}:
+        if not (has_net or has_hw or has_sw or has_email or has_acc or "outage" in tags or "security" in tags):
+            category = "other"
+        elif has_acc and not (has_net or has_hw or has_sw):
+            category = "access_and_accounts"
+    elif has_email and not (has_hw or has_net):
+        category = "email"
+    elif has_acc and not (has_hw or has_net):
+        category = "access_and_accounts"
+    elif has_hw and not (has_net or has_email):
+        category = "hardware"
+    elif has_net and not (has_hw or has_email or has_acc):
+        category = "network"
+    elif has_sw and not (has_net or has_hw or has_acc or has_email):
+        category = "software"
+
+    if category is None:
+        return None, None
+
+    # Text-grounded priority mapping: never promote pure informational requests to critical.
+    is_inquiry = bool(_INQUIRY_LOW_RE.search(text_l)) and ticket_type == "Request"
+    if is_inquiry and raw_pri == "high":
+        priority = "medium"
+    elif raw_pri == "high" and not is_inquiry and (
+        bool(_CRITICAL_CUE_RE.search(text_l))
+        or (queue == "Service Outages and Maintenance" and ticket_type == "Incident")
+        or ("breach" in tags and "unauthorized access" in text_l)
+    ):
+        priority = "critical"
+    else:
+        priority = raw_pri
+
+    return category, priority
+
+
