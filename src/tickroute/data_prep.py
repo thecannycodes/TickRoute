@@ -777,3 +777,157 @@ def audit_and_prune_cross_split_leakage(
     return train, pruned_val, pruned_test, audit
 
 
+def build_dataset(
+    raw_dir: Path = Path("data/raw"),
+    out_dir: Path = Path("data/processed"),
+    target_total: int = 3600,
+    seed: int = 42,
+) -> dict[str, Any]:
+    """Build curated, deduplicated, leakage-audited JSONL splits."""
+    rng = random.Random(seed)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    print("Loading and filtering Tobi-Bueck/customer-support-tickets seed records...")
+    seeds = load_and_curate_seed_records(raw_dir)
+    print(f"Raw mapped English seeds: {len(seeds)}")
+
+    by_cat: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for rec in seeds:
+        by_cat[rec["category"]].append(rec)
+
+    print("Available clean seed counts:", {c: len(by_cat[c]) for c in CATEGORIES})
+
+    seed_caps = {
+        "software": 1300,
+        "network": 900,
+        "hardware": 500,
+        "other": 900,
+        "access_and_accounts": 500,
+        "email": 200,
+    }
+    sampled_seeds: list[dict[str, Any]] = []
+    for cat in CATEGORIES:
+        items = by_cat[cat]
+        rng.shuffle(items)
+        sampled_seeds.extend(items[: seed_caps[cat]])
+
+    aug_records = _build_augmented_scenarios(rng)
+    print(f"Generated paraphrase-augmented records: {len(aug_records)}")
+
+    deduped_seeds, seed_dups_removed = deduplicate_near_duplicates(sampled_seeds, cosine_threshold=0.85)
+    print(f"Seed records after TF-IDF near-dup removal (>=0.85): {len(deduped_seeds)} (removed {seed_dups_removed})")
+
+    target_per_cat = {
+        "software": 1000,
+        "network": 680,
+        "hardware": 380,
+        "other": 720,
+        "access_and_accounts": 480,
+        "email": 340,
+    }
+
+    combined_by_cat: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for rec in deduped_seeds:
+        combined_by_cat[rec["category"]].append(rec)
+
+    aug_by_cat: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for rec in aug_records:
+        aug_by_cat[rec["category"]].append(rec)
+
+    final_pool: list[dict[str, Any]] = []
+    for cat in CATEGORIES:
+        seed_cat = combined_by_cat[cat]
+        aug_cat = aug_by_cat[cat]
+        rng.shuffle(seed_cat)
+        rng.shuffle(aug_cat)
+
+        cap = int(round(target_per_cat[cat] * (target_total / 3600.0)))
+        n_aug = min(len(aug_cat), max(cap - len(seed_cat), min(100, cap // 4)))
+        n_seed = min(len(seed_cat), cap - n_aug)
+        chosen = seed_cat[:n_seed] + aug_cat[:n_aug]
+        if len(chosen) < cap:
+            extra = (seed_cat[n_seed:] + aug_cat[n_aug:])[: cap - len(chosen)]
+            chosen.extend(extra)
+        final_pool.extend(chosen)
+
+    train_raw, val_raw, test_raw = stratified_cluster_split(final_pool, seed=seed)
+    train, val, test, leakage_audit = audit_and_prune_cross_split_leakage(
+        train_raw, val_raw, test_raw, leakage_threshold=0.80
+    )
+
+    idx_counter = 1
+    splits = {"train": train, "val": val, "test": test}
+    all_records_for_audit: list[dict[str, Any]] = []
+    for split_name, items in splits.items():
+        out_path = out_dir / f"{split_name}.jsonl"
+        with out_path.open("w", encoding="utf-8") as f:
+            for item in items:
+                record = {
+                    "id": f"tkt_{idx_counter:05d}",
+                    "text": item["text"],
+                    "category": item["category"],
+                    "priority": item["priority"],
+                    "source": item["source"],
+                    "cluster_id": item["cluster_id"],
+                }
+                idx_counter += 1
+                f.write(json.dumps(record, ensure_ascii=False) + "\n")
+                all_records_for_audit.append({"split": split_name, **record})
+
+    audit_df = pd.DataFrame(all_records_for_audit)
+    sampled_indices = (
+        audit_df.groupby(["split", "category"], group_keys=False)
+        .sample(frac=0.10, random_state=seed)
+        .index
+    )
+    audit_sample = audit_df.loc[sampled_indices].reset_index(drop=True)
+    audit_sample["manual_verified_label_ok"] = ""
+    audit_sample["audit_note"] = ""
+    audit_sample.to_csv(out_dir / "audit_sample_10pct.csv", index=False)
+
+    stats: dict[str, Any] = {
+        "seed": seed,
+        "seed_dataset": REPO_ID,
+        "seed_license": "cc-by-nc-4.0",
+        "seed_near_duplicates_removed": seed_dups_removed,
+        "total_records": sum(len(v) for v in splits.values()),
+        "leakage_audit": leakage_audit,
+        "audit_sample_size": len(audit_sample),
+        "splits": {},
+    }
+    for split_name, items in splits.items():
+        cat_counts = dict(Counter(r["category"] for r in items))
+        pri_counts = dict(Counter(r["priority"] for r in items))
+        src_counts = dict(Counter(r["source"] for r in items))
+        avg_chars = round(float(np.mean([len(r["text"]) for r in items])), 1)
+        stats["splits"][split_name] = {
+            "count": len(items),
+            "categories": {c: cat_counts.get(c, 0) for c in CATEGORIES},
+            "priorities": {p: pri_counts.get(p, 0) for p in PRIORITIES},
+            "sources": src_counts,
+            "avg_char_length": avg_chars,
+        }
+
+    (out_dir / "dataset_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
+    return stats
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build curated TickRoute ticket dataset splits.")
+    parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"))
+    parser.add_argument("--out-dir", type=Path, default=Path("data/processed"))
+    parser.add_argument("--target-total", type=int, default=3600)
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+
+    stats = build_dataset(
+        raw_dir=args.raw_dir,
+        out_dir=args.out_dir,
+        target_total=args.target_total,
+        seed=args.seed,
+    )
+    print(json.dumps(stats, indent=2))
+
+
+if __name__ == "__main__":
+    main()
