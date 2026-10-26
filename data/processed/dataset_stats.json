@@ -1,0 +1,87 @@
+{
+  "seed": 42,
+  "seed_dataset": "Tobi-Bueck/customer-support-tickets",
+  "seed_license": "cc-by-nc-4.0",
+  "seed_near_duplicates_removed": 97,
+  "total_records": 3136,
+  "leakage_audit": {
+    "leakage_threshold": 0.8,
+    "pruned_from_val": 16,
+    "pruned_from_test": 12,
+    "exact_overlap_train_val": 0,
+    "exact_overlap_train_test": 0,
+    "exact_overlap_val_test": 0,
+    "post_prune_max_sim_val_train": 0.79,
+    "post_prune_max_sim_test_train": 0.7893,
+    "post_prune_max_sim_test_val": 0.7988
+  },
+  "audit_sample_size": 314,
+  "splits": {
+    "train": {
+      "count": 2203,
+      "categories": {
+        "network": 362,
+        "access_and_accounts": 262,
+        "software": 698,
+        "hardware": 184,
+        "email": 191,
+        "other": 506
+      },
+      "priorities": {
+        "low": 481,
+        "medium": 926,
+        "high": 696,
+        "critical": 100
+      },
+      "sources": {
+        "tobi_bueck_seed": 1813,
+        "paraphrase_augmented": 390
+      },
+      "avg_char_length": 390.1
+    },
+    "val": {
+      "count": 465,
+      "categories": {
+        "network": 74,
+        "access_and_accounts": 58,
+        "software": 147,
+        "hardware": 40,
+        "email": 43,
+        "other": 103
+      },
+      "priorities": {
+        "low": 100,
+        "medium": 193,
+        "high": 146,
+        "critical": 26
+      },
+      "sources": {
+        "tobi_bueck_seed": 388,
+        "paraphrase_augmented": 77
+      },
+      "avg_char_length": 399.9
+    },
+    "test": {
+      "count": 468,
+      "categories": {
+        "network": 78,
+        "access_and_accounts": 55,
+        "software": 146,
+        "hardware": 41,
+        "email": 42,
+        "other": 106
+      },
+      "priorities": {
+        "low": 101,
+        "medium": 199,
+        "high": 147,
+        "critical": 21
+      },
+      "sources": {
+        "tobi_bueck_seed": 388,
+        "paraphrase_augmented": 80
+      },
+      "avg_char_length": 388.2
+    }
+  }
+}

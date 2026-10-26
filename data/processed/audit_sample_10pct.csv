@@ -1,0 +1,1038 @@
+split,id,text,category,priority,source,cluster_id,manual_verified_label_ok,audit_note
+test,tkt_02922,"Concerning Data Security Incident
+
+There is a potential data breach in the healthcare system, possibly due to an alleged misconfiguration in security protocols, which has led to unauthorized access. Initial security measures such as password resets have been implemented, but the issues continue to persist and require urgent attention to prevent any further damage.",access_and_accounts,medium,tobi_bueck_seed,seed_29a29a85e314eff1,,
+test,tkt_02697,"Notification of Unauthorized Access Event Today
+
+An unauthorized access alert has been triggered in the hospital's system. This may have occurred due to a potential phishing attempt on employee credentials. Passwords have been changed, and user activities with unusual behavior are being monitored.",access_and_accounts,low,tobi_bueck_seed,seed_ab8bfb25acdb8091,,
+test,tkt_02926,"Problem with Login Functionality
+
+I am facing occasional login difficulties that happened suddenly. It might be due to an old browser cache. I already cleared the cache and restarted the browser, yet the issue remains. I would greatly appreciate your assistance in looking into this and providing a solution as quickly as possible. Please inform me if there are any extra actions I can undertake to address the problem. I am eagerly awaiting your response.",access_and_accounts,low,tobi_bueck_seed,seed_43c19dd49abb13e7,,
+test,tkt_02767,"An error has occurred during login, hindering access. Recent system updates might be the reason. Despite clearing the cache and attempting password resets, the issue remains unresolved. Assistance is needed to resolve the login problem.",access_and_accounts,high,tobi_bueck_seed,seed_2bc22639fb0bb6fe,,
+test,tkt_02791,"Hello Support,
+
+This started after this morning's maintenance window at the Austin HQ site and impacts daily workflows. Specifically: Could you add our new hire to the Confluence engineering space permissions group?",access_and_accounts,low,paraphrase_augmented,aug_cluster_0048,,
+test,tkt_03072,"Security Concern in Hospital System
+
+There was an unauthorized access attempt on the hospital's system. This incident might have occurred due to outdated security protocols. After reviewing the access logs, it was noted that reinforcing password policies is necessary. Assistance is required to ensure the security system is up to date.",access_and_accounts,low,tobi_bueck_seed,seed_8655afe8bd27c06f,,
+test,tkt_03069,"Dear Systems Administration,
+
+Calendar invites sent to external Google Workspace guests arrive as raw .ics attachments instead of native invites. Multiple users in Engineering flagged the same symptom earlier today; attached logs show code 550 5.7.1.
+
+Please advise on next steps.",email,medium,paraphrase_augmented,aug_cluster_0016,,
+test,tkt_02930,"Hello Support,
+
+IMAP/SMTP relay credentials for our ticketing daemon stopped authenticating after overnight Exchange patching. Workaround attempts using web access did not resolve the problem for our Building B staff.
+
+Please advise on next steps.",email,high,paraphrase_augmented,aug_cluster_0036,,
+test,tkt_02709,"Report on Service Interruption
+
+A service outage happened, impacting several applications, such as Outlook and GitHub, which has affected user access. This might be due to server misconfigurations following a recent software update. Services have been restarted, caches cleared, and connectivity checked, but the issue still persists. Further investigation is needed to resolve the problem.",email,low,tobi_bueck_seed,seed_30ffa88fa6a44ac7,,
+test,tkt_03011,Support: Recurring executive all-hands calendar invitations vanished from 14 staff calendars after a delegate edit.,email,high,paraphrase_augmented,aug_cluster_0030,,
+test,tkt_02925,My laptop cooling fan rattles loudly and CPU temperatures spike to 95C even while idle.,hardware,medium,paraphrase_augmented,aug_cluster_0081,,
+test,tkt_02924,"Dear Systems Administration,
+
+My Windows 11 ThinkPad battery swelled overnight and lifted the trackpad; I need a loaner laptop immediately. We tried restarting the client and checking local settings on MacBook Pro M3, but the issue persists for Data Science.
+
+Please advise on next steps.",hardware,high,paraphrase_augmented,aug_cluster_0082,,
+test,tkt_03090,"Dear Systems Administration,
+
+Main warehouse Zebra thermal shipping printer stopped feeding labels and shows printhead fault. Multiple users in Sales Ops flagged the same symptom earlier today; attached logs show code HTTP 403.
+
+Please advise on next steps.",hardware,high,paraphrase_augmented,aug_cluster_0122,,
+test,tkt_02717,"Syncing Problem with QNAP TS-453D NAS
+
+I am facing syncing challenges with my QNAP TS-453D Network Attached Storage (NAS) device. It appears that there are permission settings mistakes that are preventing files from updating correctly. Despite rebooting the NAS and resetting the permissions, the problem still continues.",hardware,low,tobi_bueck_seed,seed_bdbd80eb3f40c952,,
+test,tkt_02848,"Security Incident in Hospital System
+
+The hospital's data security infrastructure has suffered a breach, probably due to outdated firewall settings. Diagnostic scans identified security gaps; an initial attempt to fix the issue was unsuccessful. The breach has exposed sensitive patient data. Immediate steps are being taken to correct the problem by updating firewall rules and deploying new security patches to prevent further incidents. A comprehensive investigation is underway to identify the breach's root cause, along with the implementation of additional security measures to safeguard the systems.",network,high,tobi_bueck_seed,seed_24e33864ccbf8cf6,,
+test,tkt_03007,"Hi Helpdesk,
+
+We tried restarting the client and checking local settings on MacBook Pro M3, but the issue persists for Finance. Specifically: Wi-Fi roaming between 2nd and 3rd floor access points at Austin HQ drops SSH sessions every few minutes.",network,medium,paraphrase_augmented,aug_cluster_0105,,
+test,tkt_02734,"Data Analytics Dashboard Load Issue Today
+
+To whom it may concern, I am contacting you to address a problem I encountered with the data analytics dashboard. It did not fully load, and I believe it could be related to a software error or server problem. Despite restarting my device and verifying my internet connection, the issue remains. I would be grateful if you could investigate and find a solution promptly. Please inform me if there is more information you require from me to address this problem. Thank you for your time and assistance, and I eagerly await your response.",network,low,tobi_bueck_seed,seed_a5b12d9840abd411,,
+test,tkt_03129,"Technical Difficulties with Digital Tools Affecting Brand Development
+
+Encountering problems with Grammarly and Twitch Studio Beta. Restarted the applications, verified internet connection, and updated the software, but the issues continue.",network,low,tobi_bueck_seed,seed_1176632ec6f92f58,,
+test,tkt_03001,"Hello IT Support Team,
+
+Wi-Fi roaming between 2nd and 3rd floor access points at Austin HQ drops SSH sessions every few minutes. We tried restarting the client and checking local settings on Dell Latitude 7440, but the issue persists for HR.
+
+Please advise on next steps.",network,medium,paraphrase_augmented,aug_cluster_0105,,
+test,tkt_02869,"Dear customer support, multiple users have reported performance issues with the SaaS platform on Microsoft Windows 10 Pro. These issues could be due to recent software updates or conflicts with third-party applications. Despite attempting to troubleshoot by clearing cache, reinstalling affected applications, and checking network connectivity, the problems persist. We would greatly appreciate your assistance in resolving this matter, as it is affecting the users' experience.",network,high,tobi_bueck_seed,seed_6208acab2ba18b34,,
+test,tkt_02915,"Hi Helpdesk,
+
+GlobalProtect VPN fails TLS handshake with certificate timeout for all remote Engineering staff. Multiple users in Sales Ops flagged the same symptom earlier today; attached logs show code AADSTS50076.
+
+Please advise on next steps.",network,high,paraphrase_augmented,aug_cluster_0109,,
+test,tkt_02799,"Project Concern
+
+Project synchronization has encountered problems possibly due to network connectivity issues.",network,high,tobi_bueck_seed,seed_9ee65ef35f767912,,
+test,tkt_02715,"Inquiry on Data Analytics Services for Investment Optimization
+
+Hello Customer Support, I am reaching out to inquire about the data analytics services you offer for investment optimization. Could you provide details on the types of analytics you offer to assist with investment decisions? I would greatly appreciate any information you can provide on the cost and implementation process. Additionally, I would like to know about any case studies or success stories from previous clients. Thank you for your time and assistance. I look forward to hearing back from you soon, and a prompt response would be greatly appreciated.",other,medium,tobi_bueck_seed,seed_2d1e9ffdbbed9351,,
+test,tkt_02889,"Address Drop in Client Engagement Linked to Algorithm Adjustments
+
+There has been a drop in client engagement due to recent algorithm changes. Notably, results have shown improvement following these adjustments.",other,high,tobi_bueck_seed,seed_9205eb8b76d1d299,,
+test,tkt_02951,"Enhancement of Investment Strategies
+
+Request for evaluation and optimization of investment strategies utilizing data analytics tools. We aim to identify areas for improvement across various product lines and make data-driven decisions to enhance revenue.",other,medium,tobi_bueck_seed,seed_6eda3d4baff0def9,,
+test,tkt_03055,"Report of Unexpected Crash in Digital Campaign Platform
+
+Customer Support has documented an unexpected crash in the digital campaign platform. The crash happened suddenly without prior warning. It is suspected that software conflicts or overload may be the cause. The team has tried to resolve the problem by restarting systems and updating relevant products, but these efforts have not yet succeeded. We are concerned about the potential disruption to marketing activities and urgently request assistance to resolve this issue. Could you please investigate the problem and suggest a solution?",other,medium,tobi_bueck_seed,seed_ffff69d6acd6e09a,,
+test,tkt_02972,"Details on Digital Marketing Pricing Strategies
+
+I am eager to explore the digital marketing services that your organization offers. Could you furnish me with comprehensive information about the pricing strategies? Specifically, I am interested in the specifics of each plan, such as the services covered and their associated costs. This information will assist me in making an informed choice regarding the most suitable plan for my business.",other,medium,tobi_bueck_seed,seed_1f50ce7bf922de96,,
+test,tkt_02694,"Problems with Billing
+
+Noted unexpected discrepancies in billing across different platforms, which might be due to a system update or a manual error. After reviewing transaction records and attempting to contact support, no resolution was reached. Urgent assistance is needed to resolve these discrepancies soon, possibly due to recent changes.",other,medium,tobi_bueck_seed,seed_bba7684a6bd0f737,,
+test,tkt_02932,"Query About Recent Invoice Payment Fees
+
+Dear Customer Support Team,
+
+I hope this message reaches you well. I am reaching out to request clarification about the recent fees listed on my billing statement. After examining my latest invoice, I found some entries that I do not fully understand and would greatly appreciate detailed explanations of these items.
+
+In particular, there appear to be unexpected charges and payment adjustments that do not match previous communications or agreements. I want to confirm that my account has been billed accurately and fairly for the services provided.",other,medium,tobi_bueck_seed,seed_24f64bde6f6b4356,,
+test,tkt_02806,"Concerns About Marketing Campaigns
+
+We've noticed a substantial decline in engagement for our digital marketing campaigns, which might be related to compatibility issues with the recent software updates for Node.js 14.17. Despite efforts to optimize ad targeting and enhance content, these measures have not been effective. We would appreciate your assistance in resolving this matter.",other,high,tobi_bueck_seed,seed_ad87ab9b78129a45,,
+test,tkt_02704,"Enhancing Investment Analytics Tools Efficiency
+
+Would appreciate detailed information on optimizing investment analytics tools for financial firms to enhance our services and make more informed decisions. Your timely assistance is crucial, and I look forward to your prompt response.",other,medium,tobi_bueck_seed,seed_5e10ed336d77dba8,,
+test,tkt_02901,"Report of Overcharge Due to Duplicate Subscriptions
+
+Dear Customer Support, I am writing to report an issue with my account where I have been overcharged for services. It seems that duplicate subscriptions were created, likely due to an error in the automated system. I have already contacted support and reviewed my invoices, but the issue still exists. I would appreciate your help in resolving this overcharge. Please inform me of the steps I need to take or the additional information you require. I look forward to your response. Thank you for your time and assistance.",other,medium,tobi_bueck_seed,seed_c90c59f59d9b8498,,
+test,tkt_02682,"System Crash Notification
+
+Our investment analytics platform encountered an unexpected crash, possibly due to recent incompatible updates.",other,high,tobi_bueck_seed,seed_61bd229bc023b0a4,,
+test,tkt_02719,"Immediate Attention Needed: Multiple Units Experiencing Connectivity Performance Problems
+
+Dear Support Team,
+
+I am submitting a report concerning a significant problem impacting several hardware and software units within our environment. Over the past few days, we have noticed ongoing performance issues related to access across multiple devices. These problems appear to coincide with recent security setting adjustments made as part of our routine update processes.
+
+Initially, I carried out basic troubleshooting procedures such as rebooting the affected units and checking network connections. Regrettably, these actions did not resolve the issues.",software,high,tobi_bueck_seed,seed_73c2ed7352840122,,
+test,tkt_02878,"SaaS Platform Outage Problem
+
+The SaaS platform is experiencing frequent outages that are interrupting project management processes. The suspected cause is an overload of database connections. Attempts to resolve the issue by restarting PostgreSQL and clearing caches have been made, but the problem persists.",software,high,tobi_bueck_seed,seed_dc2b6c8fbe31b7dc,,
+test,tkt_02718,"Users Experiencing Crashes in SaaS Application While Accessing Project Management Features
+
+Recent software updates are suspected to be the cause of crashes in the SaaS application when accessing project management features. Initial troubleshooting steps such as clearing the cache and reinstalling the application have been attempted. Could you please provide more details on the recent software updates installed and the exact error messages being received? A scheduled call to discuss this issue further would be beneficial. Please let us know a suitable time for a call.",software,high,tobi_bueck_seed,seed_0da1b70717b2f92a,,
+test,tkt_02882,"Seeking comprehensive documentation for integrating PostgreSQL into a project management SaaS solution. Kindly provide detailed, step-by-step instructions and direct me to pertinent resources. Your guidance is essential for the success of the project. I look forward to your prompt assistance. Thank you for your time and help.",software,low,tobi_bueck_seed,seed_3615cef30df85132,,
+test,tkt_02796,"Regular data synchronization failures happen on multiple devices, affecting analytics performance. Restarting or updating the software typically resolves the problem.",software,medium,tobi_bueck_seed,seed_56a2eb3881f74000,,
+test,tkt_02770,"Report on Incidents
+
+We have experienced multiple application crashes and connectivity problems. Overloaded network and software compatibility issues are suspected. Restarting devices and updating drivers did not resolve the problems.",software,high,tobi_bueck_seed,seed_f3f30fe8d73c4c45,,
+test,tkt_02986,I am keen on learning about SaaS products. Could you provide details on scalability features and integration options?,software,low,tobi_bueck_seed,seed_a2a2dd70f20accd2,,
+test,tkt_02685,"Support for Microsoft Teams Integration
+
+Seeking detailed guidance on integrating Microsoft Teams SaaS for project management. Would appreciate step-by-step instructions, documentation, and any help with the integration process. Kindly provide additional resources and support to ensure a successful integration.",software,medium,tobi_bueck_seed,seed_d9723b97499ff1da,,
+test,tkt_02913,"Urgent Assistance Required for Technical Issue
+
+A financial organization is facing persistent synchronization errors in its analytics data across various tools, probably due to compatibility problems following MongoDB 4.4 updates. Efforts to resolve the issue involved rebooting systems, upgrading software versions, and clearing caches, but the problem continues.",software,high,tobi_bueck_seed,seed_0f384c27c3a251eb,,
+test,tkt_02838,"Ableton Live 11 Suite Integrations
+
+Seeking to understand the integrations available with Ableton Live 11 Suite for project management and SaaS. Could you provide details on how these integrations work and what features they offer? I am particularly interested in how SaaS can enhance my workflow and productivity within Ableton Live. Any information or resources you can provide would be greatly appreciated. Looking forward to hearing back as I explore the possibilities of integrating SaaS with Ableton Live 11 Suite.",software,low,tobi_bueck_seed,seed_8c5ede2a0d7ca812,,
+test,tkt_02894,"Technical Support Required for System Crash
+
+Encountered an unexpected system crash in data analytics. Potential reasons may be software conflicts or hardware issues. Restarting the system might resolve the issue.",software,high,tobi_bueck_seed,seed_62841457c8383e61,,
+test,tkt_02902,"Problem with Service Outage
+
+A service outage has happened, impacting several software integrations and hindering project management processes. This might be due to issues with recent software updates or server problems. I have already attempted to restart applications and clear cache, but the problem still persists. I would greatly appreciate it if you could address this matter urgently and provide a solution, along with an estimated time for resolution. Please inform me if there is any additional information needed to help with the investigation.",software,low,tobi_bueck_seed,seed_3f98ef69e80c07d7,,
+test,tkt_03015,"Synchronization Problem with Multiple SaaS Products
+
+We are encountering synchronization issues across multiple products in your SaaS platform. Could you please provide more details about the problem you are experiencing, including any specific error messages or symptoms? This will help us troubleshoot and find a solution. We are also available for a call if that is more convenient for you.",software,medium,tobi_bueck_seed,seed_1aa9ee6ad67ee700,,
+test,tkt_03035,"Integrating Oracle Database 19c
+
+I am reaching out to inquire about the integration of Oracle Database 19c within a scalable SaaS project management platform. Could you please offer guidance on the approach to achieve this integration? I would also appreciate any documentation or resource support to facilitate a smooth integration process.",software,medium,tobi_bueck_seed,seed_514a54d75fd62157,,
+test,tkt_02758,"Features Inquiry
+
+Is it possible to get detailed information on the features of your project management SaaS solution?",software,medium,tobi_bueck_seed,seed_519005ba32b8ff88,,
+train,tkt_01249,"Unexpected Login Failure
+
+I hope this message finds you well. I am experiencing an unexpected login failure this morning, and I suspect it could be related to an outdated browser cache. I have attempted to clear the cache and restart the browser, but the problem continues. I would be very grateful if you could provide me with some assistance or guidance to resolve this. Please inform me if there are any further actions I can take or if there is a known solution. I am looking forward to your response to help resolve this issue as soon as possible. Thank you for your time and support.",access_and_accounts,low,tobi_bueck_seed,seed_022481c943bde920,,
+train,tkt_01351,"Problem with Project Management Access
+
+The client is unable to access project management functionalities due to sporadic login failures, potentially resulting from server overload or problems following the latest update.",access_and_accounts,low,tobi_bueck_seed,seed_b46874f40085270c,,
+train,tkt_00424,"SSH bastion certificates for the New York office pod expired early, blocking all production jump-host logins.",access_and_accounts,high,paraphrase_augmented,aug_cluster_0060,,
+train,tkt_01735,"Recurring Login Challenges with User Account
+
+The user has reported recurring login difficulties. This might be due to server overload. They have already attempted clearing their browser cache and resetting their password, but the issue still persists. Assistance is needed to resolve this issue.",access_and_accounts,medium,tobi_bueck_seed,seed_052763df58ec5f99,,
+train,tkt_01176,"Report Security Breach Incident
+
+experienced unauthorized access attempts",access_and_accounts,low,tobi_bueck_seed,seed_193ec001ae19aca4,,
+train,tkt_00973,"Dear Systems Administration,
+
+Workaround attempts using web access did not resolve the problem for our Toronto branch staff. Specifically: Google Workspace SSO sign-in fails with SAML assertion mismatch on Dell Latitude 7440.",access_and_accounts,medium,paraphrase_augmented,aug_cluster_0057,,
+train,tkt_02044,"Unable to Access the Account Management Portal
+
+Dear Customer Support Team,
+
+I am reaching out to report a problem with gaining entry to the Account Management Portal. Despite numerous attempts, I cannot successfully log into or navigate the platform. This issue is critically hindering my ability to manage my account efficiently. I have tried clearing my browser's cache, using alternative devices, and resetting my password, but the problem remains unresolved.
+
+Could you please look into this matter promptly and offer guidance on how to resolve it? Also, are there any known outages or scheduled maintenance activities that might be affecting access?",access_and_accounts,high,tobi_bueck_seed,seed_2fd9bd99345be3ea,,
+train,tkt_00455,"Hello Support,
+
+SSH bastion certificates for the Berlin hub pod expired early, blocking all production jump-host logins. We tried restarting the client and checking local settings on Dell Latitude 7440, but the issue persists for HR.
+
+Please advise on next steps.",access_and_accounts,high,paraphrase_augmented,aug_cluster_0060,,
+train,tkt_01551,"System Security Concern
+
+An unauthorized access attempt has been identified in the healthcare system, even after recent updates and reviews.",access_and_accounts,medium,tobi_bueck_seed,seed_d18d18bbbaf5a5ec,,
+train,tkt_01568,"Concern about Hospital System Potential Data Breach
+
+There is a detected potential data breach in the hospital system caused by unauthorized access.",access_and_accounts,critical,tobi_bueck_seed,seed_696eed4cafba667c,,
+train,tkt_00370,"Login Challenges on Platform
+
+Users encounter occasional login difficulties due to server overload.",access_and_accounts,medium,tobi_bueck_seed,seed_b4310e6962e0b96d,,
+train,tkt_01945,"Concern Regarding Potential Security Breach in Hospital System
+
+Customer Support, we are reporting a possible security breach in the hospital's system. An unauthorized access has been detected, which may have compromised patient data. This issue might be due to vulnerabilities in the installed software or misconfigured access controls in devices. So far, we have reviewed the security protocols, updated the software, and monitored user access logs for any suspicious activities. However, we require your assistance to resolve this issue and ensure the security of the system. Could you please provide guidance on the next steps?",access_and_accounts,low,tobi_bueck_seed,seed_56395ea2f07034db,,
+train,tkt_01930,Suspected credential stuffing attack triggered simultaneous Active Directory lockouts for 80+ employees.,access_and_accounts,critical,paraphrase_augmented,aug_cluster_0064,,
+train,tkt_01285,"Login Problems Post-Update Notification
+
+Encountered login difficulties following the latest update. Tried clearing cache and rebooting the service.",access_and_accounts,low,tobi_bueck_seed,seed_38b1b95977e8589c,,
+train,tkt_01084,"Problem with Login Sessions
+
+Customers are facing periodic login difficulties because of server timeouts and authentication glitches.",access_and_accounts,medium,tobi_bueck_seed,seed_f4ae4d4ef4074a2f,,
+train,tkt_01240,"Problem with Login Functionality
+
+Customers are reporting sporadic login difficulties during peak times, possibly linked to server load and connection timeouts. Efforts such as clearing the browser cache and logging in from different devices have been tried but the issue remains.",access_and_accounts,medium,tobi_bueck_seed,seed_94d4a25ff17cdb65,,
+train,tkt_01083,"Security Protocols for Intel Optane Memory H10 in Healthcare
+
+Hello Customer Support, I am writing to seek information on recommended security practices for the Intel Optane Memory H10 in healthcare environments. Given the sensitive nature of patient data handled in healthcare settings, it is vital to safeguard this information. Could you please advise on the specific security procedures that should be followed for the Intel Optane Memory H10 to mitigate risks of data breaches and unauthorized access? Are there any encryption or access control strategies that are advised? I appreciate your prompt response and assistance in this matter. Sincerely, [Your Name]",access_and_accounts,medium,tobi_bueck_seed,seed_bf61faaba785d28f,,
+train,tkt_00723,"Hospital System Issue
+
+Possible data breach identified in the hospital system from unauthorized access.",access_and_accounts,critical,tobi_bueck_seed,seed_579a9798d3310c00,,
+train,tkt_00776,"Hello Support,
+
+I have read permissions on the staging S3 bucket but get AccessDenied when uploading Engineering artifacts. This started after this morning's maintenance window at the Berlin hub site and impacts daily workflows.
+
+Please advise on next steps.",access_and_accounts,medium,paraphrase_augmented,aug_cluster_0053,,
+train,tkt_01805,"User Login Issues Arising Suddenely Today
+
+Users are unable to log in, which may be related to a recent update or high server load. Steps taken such as restarting the server and reviewing logs have not resolved the situation.",access_and_accounts,high,tobi_bueck_seed,seed_2c8923cd344f74c3,,
+train,tkt_01080,"Intermittent Login Issues on SaaS Platform Today
+
+The scalable SaaS platform faced sporadic login failures due to recent spikes in server load, affecting customer data. After restarting servers and increasing capacity, the problem remains unresolved. Our team is actively working to fix the issue as quickly as possible. We apologize for any inconvenience caused and appreciate your patience.",access_and_accounts,high,tobi_bueck_seed,seed_373c2c3ca271bc4b,,
+train,tkt_00910,"Hello Support,
+
+Okta Verify rejects valid 6-digit TOTP codes for three Sales Ops engineers ahead of today's release. This started after this morning's maintenance window at the London office site and impacts daily workflows.
+
+Please advise on next steps.",access_and_accounts,high,paraphrase_augmented,aug_cluster_0059,,
+train,tkt_00141,"Support Inquiry for Frequent Login Failures During Peak Hours
+
+Dear Customer Support, I am encountering login issues during peak hours, which could be due to server overload or database contention. Despite attempts to restart the server and optimize database queries, the problem continues. This is causing disruptions to my work, and I kindly request your assistance in resolving this matter. Could you please look into the issue and provide a solution as soon as possible? I would appreciate prompt attention to this matter and look forward to your response.",access_and_accounts,medium,tobi_bueck_seed,seed_2d37825196f895c3,,
+train,tkt_01454,"Problems with Login Following Recent Updates
+
+Hello Customer Support, I am facing occasional login difficulties. These began after the latest authentication server updates. I have already tried clearing my browser cache and resetting my password, but the problem continues. The login failures are unpredictable, which makes it hard to detect a pattern. I would greatly appreciate your help in resolving this matter as soon as possible to minimize any user inconvenience. Could you please suggest any additional troubleshooting steps that I can take? Also, please let me know if a call at <tel_num> would be more convenient for discussing the issue and finding a solution. Thank you for your prompt attention.",access_and_accounts,low,tobi_bueck_seed,seed_90f3ab447452ff2b,,
+train,tkt_00998,"Hello IT Support Team,
+
+VPN client rejects my Active Directory credentials even though I can sign into webmail fine. This started after this morning's maintenance window at the London office site and impacts daily workflows.
+
+Please advise on next steps.",access_and_accounts,medium,paraphrase_augmented,aug_cluster_0126,,
+train,tkt_02019,"Reported Login Issues During Peak Hours
+
+Dear Customer Support, I am facing sudden login failures during peak usage hours. This may be due to server overload or session handling issues. I attempted to restart the server and cleared the cache, but the problem still persists. The issue started yesterday and recurs every hour. My team has tried troubleshooting, and we need your assistance to resolve it. Could you please look into this matter and provide a solution as soon as possible? I appreciate your prompt attention to this matter and look forward to your assistance.",access_and_accounts,high,tobi_bueck_seed,seed_3883e82c219a765d,,
+train,tkt_01671,"Hello IT Support Team,
+
+Where is the company guide for syncing standardized HTML email signatures across Outlook desktop and OWA? We tried restarting the client and checking local settings on iPhone 15, but the issue persists for Customer Success.
+
+Please advise on next steps.",email,low,paraphrase_augmented,aug_cluster_0006,,
+train,tkt_01089,"Integration Requirements for Wave with Outlook 2021
+
+I am requesting detailed information regarding the system prerequisites for integrating Wave with Outlook 2021. Specifically, I need to know the minimum system specifications required, such as the operating system, processor speed, and memory. Furthermore, could you also clarify if there are any specific software or plugins needed for this integration? Additionally, I would greatly appreciate any advice on troubleshooting that might come up during the integration process. I am eagerly awaiting your response and assistance in resolving this matter. Thank you for your consideration and help.",email,medium,tobi_bueck_seed,seed_835db6f33578c5b2,,
+train,tkt_00724,"Hi Helpdesk,
+
+This started after this morning's maintenance window at the New York office site and impacts daily workflows. Specifically: Can we extend the auto-archive retention policy on our project distribution list from 90 to 180 days?",email,low,paraphrase_augmented,aug_cluster_0004,,
+train,tkt_00799,"Software Outage
+
+Recently, there were outages in various software applications such as Outlook 2021 and KNIME. These outages might have been caused by server overload or maintenance issues. We have restarted the affected applications and cleared the cache, but the problem still persists. We need your assistance to resolve this issue as soon as possible. Please provide more details about the outages and contact us at <tel_num> for further assistance.",email,critical,tobi_bueck_seed,seed_719a33e728166c6a,,
+train,tkt_00345,Quick ticket: Search indexing in Outlook desktop returns zero results for messages older than two weeks despite full cache.,email,medium,paraphrase_augmented,aug_cluster_0023,,
+train,tkt_01942,"Hello Support,
+
+All outbound emails from our support alias are bouncing with '554 5.2.2 Relay access denied' since 08:30 AM. This started after this morning's maintenance window at the London office site and impacts daily workflows.
+
+Please advise on next steps.",email,high,paraphrase_augmented,aug_cluster_0027,,
+train,tkt_01356,"Dear Systems Administration,
+
+This started after this morning's maintenance window at the New York office site and impacts daily workflows. Specifically: Active phishing campaign spoofing executive display names bypassed quarantine and hit 200+ employee inboxes.",email,critical,paraphrase_augmented,aug_cluster_0040,,
+train,tkt_02139,"Dear Systems Administration,
+
+Legitimate vendor PDFs are being held in spam quarantine too aggressively for the Legal distribution list. Workaround attempts using web access did not resolve the problem for our Berlin hub staff.
+
+Please advise on next steps.",email,medium,paraphrase_augmented,aug_cluster_0021,,
+train,tkt_01704,"Hi Helpdesk,
+
+This started after this morning's maintenance window at the New York office site and impacts daily workflows. Specifically: Our Customer Success shared mailbox returns '554 5.2.2 mailbox full' to customers despite purging deleted folders.",email,high,paraphrase_augmented,aug_cluster_0029,,
+train,tkt_00978,"Hello IT Support Team,
+
+Production mail gateway is down across all offices; zero inbound or outbound corporate email is flowing. We tried restarting the client and checking local settings on Dell Latitude 7440, but the issue persists for Customer Success.
+
+Please advise on next steps.",email,critical,paraphrase_augmented,aug_cluster_0041,,
+train,tkt_01079,"Requirements for Integrating Wave with Outlook 2021
+
+I am contacting you to seek information regarding the necessary specifications for integrating Wave with Outlook 2021. Could you kindly provide me with the required system specifications, including the operating system, processor speed, and memory? I also need to know if there are any specific software or plugin prerequisites. It would be greatly appreciated if you could include any advice on troubleshooting and common challenges that might occur during the integration. I am eagerly awaiting your response to resolve this issue. Thank you for your support.",email,medium,tobi_bueck_seed,seed_9a2053cd5ac06e88,,
+train,tkt_01405,"Dear Systems Administration,
+
+Outlook on my Windows 11 ThinkPad prompts for modern authentication every hour even though webmail stays signed in. This started after this morning's maintenance window at the Toronto branch site and impacts daily workflows.
+
+Please advise on next steps.",email,medium,paraphrase_augmented,aug_cluster_0013,,
+train,tkt_01160,Outlook on my Ubuntu 24.04 desktop prompts for modern authentication every hour even though webmail stays signed in.,email,medium,paraphrase_augmented,aug_cluster_0013,,
+train,tkt_01832,"Hello Support,
+
+Can we set up an automatic forwarding rule from our legacy intake mailbox to the new Engineering queue? This started after this morning's maintenance window at the New York office site and impacts daily workflows.
+
+Please advise on next steps.",email,low,paraphrase_augmented,aug_cluster_0010,,
+train,tkt_00153,Support: Shared calendar room booking conflicts are not auto-declining double-booked slots in Exchange.,email,medium,paraphrase_augmented,aug_cluster_0129,,
+train,tkt_00925,Quick ticket: Can we set up an automatic forwarding rule from our legacy intake mailbox to the new Sales Ops queue?,email,low,paraphrase_augmented,aug_cluster_0010,,
+train,tkt_02172,"Hello Support,
+
+We tried restarting the client and checking local settings on Ubuntu 24.04 desktop, but the issue persists for Sales Ops. Specifically: How do I export a single email folder to PST on Windows 11 ThinkPad for annual compliance archiving?",email,low,paraphrase_augmented,aug_cluster_0012,,
+train,tkt_01401,DMARC alignment failure is causing all customer invoice emails from our EU domain to bounce.,email,high,paraphrase_augmented,aug_cluster_0132,,
+train,tkt_02048,"Hello Support,
+
+Could you update the display name on the Legal shared mailbox and add two new team members? Workaround attempts using web access did not resolve the problem for our Berlin hub staff.
+
+Please advise on next steps.",email,low,paraphrase_augmented,aug_cluster_0001,,
+train,tkt_01222,"Guidance on Workstation and Airtable Integration
+
+Dear Customer Support, We are interested in integrating Workstation with Airtable to enhance our workflow and productivity. Could you offer us some initial guidance on how to proceed with this integration and highlight any important factors to consider? Furthermore, could you suggest any tools or resources that might be useful for our team? Additionally, do you have any case studies or templates that we could refer to for better insights? Looking forward to your response. Kind regards, [Your Name]",hardware,medium,tobi_bueck_seed,seed_9de81c1aead46c8c,,
+train,tkt_00672,"Project Problem
+
+I am contacting you to report an issue with my project data following its integration with DocuSign. It appears that the data has vanished, and I suspect it might be related to an incompatible API version. Despite restarting my workstation and reviewing the plugin settings, the issue remains unresolved. I kindly request you to examine this and offer a solution at the earliest convenience. If any further information is required from me, please let me know.",hardware,medium,tobi_bueck_seed,seed_104cd54b551024bd,,
+train,tkt_01949,"Dear Customer Support,
+
+I am reporting an issue with data access delays at a financial firm that we are currently managing. These delays are impacting our analytics functionalities and may be linked to a RAID-Controller NAS configuration problem.
+
+We have already taken initial troubleshooting measures, such as rebooting the devices and verifying the RAID setup's integrity. Unfortunately, the issue continues despite these efforts.
+
+The problem manifests as slow data retrieval times, which impede our ability to generate reports.",hardware,medium,tobi_bueck_seed,seed_38203c6dd2a81f6d,,
+train,tkt_01112,"Immediate Security Breach Alert
+
+Dear Customer Support Team,
+
+I am urgently bringing to your attention a serious security breach involving multiple network devices. Continuous monitoring has revealed irregular activity indicating potential unauthorized access to several key equipment, such as a laptop, UniFi Dream Machine, dashcam, and other connected devices. This suspicious behavior significantly threatens the integrity of our security infrastructure.
+
+As soon as the anomaly was identified, I promptly initiated the initial steps to contain the incident and isolate affected systems.",hardware,high,tobi_bueck_seed,seed_07eb67f8071d2cef,,
+train,tkt_01822,"Dear Systems Administration,
+
+NVMe SSD on my Windows 11 ThinkPad started throwing SMART read failures and freezing the OS every 10 minutes. This started after this morning's maintenance window at the London office site and impacts daily workflows.
+
+Please advise on next steps.",hardware,high,paraphrase_augmented,aug_cluster_0120,,
+train,tkt_01056,"Hi Helpdesk,
+
+Server room UPS battery bank hit thermal shutdown and dropped power to rack B switches. Multiple users in Finance flagged the same symptom earlier today; attached logs show code ERR_CONNECTION_TIMED_OUT.
+
+Please advise on next steps.",hardware,critical,paraphrase_augmented,aug_cluster_0085,,
+train,tkt_01020,"Problem with QNAP NAS Device
+
+There are connectivity issues with the QNAP TS-453D NAS device, impacting the firmware update for data analytics. Restarting and checking network connections resolved the issue.",hardware,medium,tobi_bueck_seed,seed_13bb6b1537f360bd,,
+train,tkt_01514,Hi IT — The wireless keyboard battery latch broke at my London office desk; can I swap it at IT pickup?,hardware,low,paraphrase_augmented,aug_cluster_0078,,
+train,tkt_01206,"Problem with Data Encryption Linked to Motherboard Driver
+
+The secure connection was unexpectedly lost. This may be due to an outdated motherboard driver. Already attempted restarting the system and updating the driver.",hardware,low,tobi_bueck_seed,seed_478a347f15836d51,,
+train,tkt_00142,"Necessary Integration Guidelines for SaaS Offerings
+
+Customer support has requested comprehensive integration instructions for scalable SaaS products, specifically the Smart-Tracker VR-Headset lineup. Could you please supply detailed, step-by-step guidance for integrating these products? Additional documentation or resources that could streamline the integration process would be highly appreciated. Thank you for your assistance; we look forward to your prompt response.",hardware,high,tobi_bueck_seed,seed_850f18929ccd852b,,
+train,tkt_00538,"Resolving Bose Headset and QNAP NAS Connectivity Problem
+
+Customer Support Team,
+
+I hope this message reaches you in good health. I am reaching out for help regarding a connection problem between my Bose headset and my QNAP NAS device. Despite multiple efforts to establish a steady link, I haven't been able to get the headset to function correctly with the NAS, which is causing considerable interruptions to my daily activities.
+
+I have confirmed that both devices are running the latest firmware and software versions. Additionally, I have attempted to reconnect and restart the devices several times.",hardware,medium,tobi_bueck_seed,seed_0d10588b0ab528d7,,
+train,tkt_01545,Helpdesk request: The 4th-floor laser printer jams on every duplex print job with a paper feed roller fault.,hardware,medium,paraphrase_augmented,aug_cluster_0080,,
+train,tkt_01642,"Dear Customer Support,
+
+I am reporting an issue with data access delays at a financial firm currently experiencing. These delays are impacting analytics functions, and I suspect they may be related to either a RAID controller or NAS configuration problem.
+
+We have already carried out initial troubleshooting procedures, such as rebooting the devices and verifying the integrity of the RAID setup. Regrettably, the issue persists despite these efforts.
+
+The symptoms observed include sluggish data access times, which are obstructing our ability to generate reports.",hardware,medium,tobi_bueck_seed,seed_bfda875aa2a22348,,
+train,tkt_01252,"Dear Systems Administration,
+
+Laptop keyboard 'E' and 'R' keys double-register or stick on my Dell Latitude 7440 during typing. This started after this morning's maintenance window at the London office site and impacts daily workflows.
+
+Please advise on next steps.",hardware,medium,paraphrase_augmented,aug_cluster_0117,,
+train,tkt_00210,My headset ear cushion tore after two years of use; could IT swap in a spare set?,hardware,low,paraphrase_augmented,aug_cluster_0113,,
+train,tkt_00353,"Dear Systems Administration,
+
+My headset ear cushion tore after two years of use; could IT swap in a spare set? We tried restarting the client and checking local settings on Dell Latitude 7440, but the issue persists for Legal.
+
+Please advise on next steps.",hardware,low,paraphrase_augmented,aug_cluster_0113,,
+train,tkt_01145,"Problem with SaaS Application on MacBook Air
+
+A significant software issue arose while utilizing the project management SaaS on an Apple MacBook Air. The issue might be due to compatibility issues with external devices' software. Steps taken, such as restarting the application and updating the affected products, including Gaming-Headset and Kaspersky Internet Security 2021, have not resolved the problem. Urgent assistance is needed to address this issue.",hardware,high,tobi_bueck_seed,seed_c34aa45d5fb8c93c,,
+train,tkt_01858,"Hi Helpdesk,
+
+Badge reader at New York office 4th-floor lab intermittently fails to beep or unlock. Multiple users in Data Science flagged the same symptom earlier today; attached logs show code ERR_CONNECTION_TIMED_OUT.
+
+Please advise on next steps.",hardware,medium,paraphrase_augmented,aug_cluster_0116,,
+train,tkt_01905,"Hello IT Support Team,
+
+We tried restarting the client and checking local settings on iPhone 15, but the issue persists for Customer Success. Specifically: Core switch port-channel flap at Austin HQ cut off wired Ethernet across the entire north wing.",network,high,paraphrase_augmented,aug_cluster_0110,,
+train,tkt_02165,"Support for Wi-Fi Connectivity Issues
+
+We are encountering connectivity problems with our SaaS application across multiple devices. The issue may be due to network instability related to the Netgear Nighthawk Mesh Wi-Fi 6 System. We have already tried restarting the router, testing different devices, and checking for software updates in the applications, but the issue still persists. Could you please assist us in resolving this issue? We would greatly appreciate any guidance on troubleshooting steps that you can provide.",network,high,tobi_bueck_seed,seed_21196833f6fc50e0,,
+train,tkt_02020,Hi IT — Complete corporate VPN gateway outage: remote employees globally cannot connect to internal systems.,network,critical,paraphrase_augmented,aug_cluster_0075,,
+train,tkt_01928,"Connectivity Problem with Microsoft Surface Pro 8
+
+Dear Customer Support Team,
+
+I am reaching out to request help with an ongoing connectivity problem with my Microsoft Surface Pro 8. The device frequently disconnects from Wi-Fi, which greatly hampers my productivity as I depend on a reliable internet connection for work and personal activities. Despite trying basic solutions such as restarting the device, switching airplane mode on and off, and resetting network settings, the issue still occurs sporadically throughout the day.
+
+Furthermore, I have made sure that...",network,medium,tobi_bueck_seed,seed_6ab40c049a8957cb,,
+train,tkt_01870,"Support for Wi-Fi Connectivity Issues
+
+Hello Customer Support, I am facing connectivity problems with a SaaS application across multiple devices. The issue might be due to network instability associated with the Netgear Nighthawk Mesh Wi-Fi 6 System. I have already tried restarting the router, tested various devices, and checked for software updates in the applications, but the problem still persists. Could you please assist me in resolving this issue? I would greatly appreciate any guidance on troubleshooting steps you can provide.",network,high,tobi_bueck_seed,seed_c86902dc408e5073,,
+train,tkt_02074,"Hello Support,
+
+Packet loss exceeded 25% on the Toronto branch WAN link, breaking video calls for HR. Workaround attempts using web access did not resolve the problem for our Austin HQ staff.
+
+Please advise on next steps.",network,high,paraphrase_augmented,aug_cluster_0074,,
+train,tkt_01721,"Support Needed for Aruba Switch Integration
+
+I am attempting to incorporate TensorFlow and Scikit-learn with an Aruba 2530 Switch for analytics purposes. Could you offer guidance on how to set up this integration? Any documentation or tutorials to help initiate the process would be highly beneficial. Since this is a new type of integration for me, I want to ensure everything is configured correctly. Thank you for your support.",network,medium,tobi_bueck_seed,seed_8245f140f8e2b584,,
+train,tkt_00569,"Problem with Smart Thermostat
+
+We are facing connectivity problems with the Smart Thermostat that we are using with Microsoft Azure. This might be due to recent network configuration changes or software updates. We have already restarted the devices and checked the firewall settings, but the issue still persists.",network,medium,tobi_bueck_seed,seed_95738a2195c35a50,,
+train,tkt_00437,"Problems with Network Connectivity and Service Disruptions
+
+Currently facing connectivity issues that are impacting multiple services. This might be due to a network configuration error or system overload. So far, I've rebooted the Google Nest Wifi Router and checked the service status for the affected products, but no resolution has been found. I would greatly appreciate your help in resolving this issue as soon as possible.",network,critical,tobi_bueck_seed,seed_eda82f82bf557a2f,,
+train,tkt_00733,"Concern Regarding Suspected Data Breach and Wi-Fi Vulnerability
+
+I am reporting a potential data breach related to a Wi-Fi network vulnerability. Despite restarting my router, the problem continues. I am worried about the security of my personal data and am seeking prompt resolution. Kindly advise on the necessary actions to be taken.",network,low,tobi_bueck_seed,seed_10322d22998779b5,,
+train,tkt_01856,"Frequent Loss of Network Connections
+
+Briefly, the issue is frequent disconnections. Possible cause: The network may be overloaded. Tried: Restarted the router, but the problem remains unresolved. I have already restarted my router, but the issue is still occurring. I would appreciate your help in resolving this. Kindly let me know if you need more details to diagnose the problem.",network,low,tobi_bueck_seed,seed_b37d4d588b7e227b,,
+train,tkt_00276,"Dear Systems Administration,
+
+Is split-tunneling enabled on the corporate VPN profile for documentation downloads? Workaround attempts using web access did not resolve the problem for our Berlin hub staff.
+
+Please advise on next steps.",network,low,paraphrase_augmented,aug_cluster_0067,,
+train,tkt_00323,"Data Breach
+
+A healthcare organization encountered a possible data compromise, endangering patient confidentiality. The suspected cause is outdated security measures. Updates to antivirus and firewall defenses have been implemented, and logs have been examined to assess the scope of the breach. An incident investigation is underway, and appropriate actions are being taken to prevent similar incidents in the future. Ensuring the security of patient data remains a top priority, with necessary precautions being implemented to safeguard sensitive information.",network,medium,tobi_bueck_seed,seed_a323b28acb47a6a1,,
+train,tkt_00354,"Data Accessibility Problem
+
+The healthcare organization faced an interruption in data access. It is probable that recent security updates created conflicts. Efforts to revert the system and reconfigure the firewall have not succeeded.",network,medium,tobi_bueck_seed,seed_79256d855376e0b5,,
+train,tkt_00037,"Reported Network Connectivity Problem
+
+While conducting a live stream, we experienced a loss of network connection. The problem might stem from an overloaded TP-Link switch or a firewall issue. Steps such as rebooting the switch and reviewing firewall settings have been taken, yet the issue remains unresolved. We urgently require your assistance to address this matter and avoid any future interruptions to our live streams.",network,high,tobi_bueck_seed,seed_417d1caf9171bb9c,,
+train,tkt_01702,"Enhancing Norton 360 Security Features
+
+Hello Customer Support, I am interested in learning about the digital integration strategies that pair Norton 360 with other software to boost its security features. Specifically, I want to know how Norton 360 can be combined with other programs to enhance antivirus, firewall, and password management functionalities. I am seeking a comprehensive security solution to protect my devices and data from malware, phishing, and ransomware. I would appreciate any information or recommendations you can provide. Additionally, I am curious about any system requirements or compatibility concerns that I should be aware of when integrating Norton 360 with other products. I look forward to your response and am eager to explore the possibilities of integrating Norton 360 with other products to enhance my security. Thanks for your support.",network,critical,tobi_bueck_seed,seed_d749ee7849d5643a,,
+train,tkt_00947,"Support Request for Network Outage
+
+The network outage has affected the data analysis tools used for investments. It might be due to a misconfiguration in the Google Nest Wifi Router. Restarting the router and rechecking connections were attempted to resolve the issue. Assistance is needed to resolve the problem as soon as possible.",network,high,tobi_bueck_seed,seed_027d62e9fa8b131b,,
+train,tkt_00643,"Irregular Connection Problems with Moodle Platform
+
+Our agency is facing irregular connection issues with the Moodle Blackboard Learn system. This may be due to network overload or multiple devices accessing simultaneously. We have already restarted the router and monitored bandwidth usage, but the issue still persists and we need assistance to resolve it. Please provide guidance on how to troubleshoot and fix the problem. We would greatly appreciate recommendations on optimizing the network configuration to prevent similar issues in the future.",network,high,tobi_bueck_seed,seed_7ad5f5d9c047efd5,,
+train,tkt_00840,"Customer Support, facing connectivity problems with my Streaming-Kamera via WLAN-Router. This issue might be due to network configuration errors. I have already rebooted the devices and checked the network settings, but the problem still persists. I am unable to establish a stable connection. I would greatly appreciate some guidance on troubleshooting steps to resolve this issue. I have tried restarting the devices, checking the network cables, and ensuring that the Wi-Fi network is stable, but the problem remains unresolved. Could you please provide me with some troubleshooting steps or guidance to resolve this issue?",network,high,tobi_bueck_seed,seed_b909c8322c595d45,,
+train,tkt_01289,"Dear customer support, a critical system error has occurred while accessing the data analytics tools from multiple devices, which might be due to recent software update compatibility issues. I have already attempted reinstalling the affected applications and checked the network connectivity, but the issue still persists. Immediate assistance is required to resolve this matter. I would greatly appreciate it if you could provide a prompt solution and guide us through the necessary troubleshooting steps to restore functionality.",network,high,tobi_bueck_seed,seed_a0bb1ab37e84aa65,,
+train,tkt_00165,"Hello IT Support Team,
+
+This started after this morning's maintenance window at the London office site and impacts daily workflows. Specifically: VPN keeps dropping every 15 minutes since this morning and I cannot reach the file server (ERR_CONNECTION_TIMED_OUT).",network,high,paraphrase_augmented,aug_cluster_0072,,
+train,tkt_01389,"Problems with Network Connectivity via VPN Router
+
+Facing connectivity challenges with the VPN-Router during project management meetings. The issues might be due to network overload or configuration errors. We have restarted the router and checked the internet speed, but the problems continue. We would greatly appreciate your assistance in resolving this issue as soon as possible.",network,low,tobi_bueck_seed,seed_154d0e25c57d3d98,,
+train,tkt_01722,Hi IT — Could you send guest Wi-Fi VLAN onboarding credentials for visiting auditors at Berlin hub?,network,low,paraphrase_augmented,aug_cluster_0066,,
+train,tkt_01117,"Problem with SaaS Platform Connectivity
+
+Users are facing sporadic connectivity problems with the SaaS platform. Potential reasons might be network disruptions or server congestion. After restarting the impacted services and reviewing firewall configurations, the problem remains unresolved. Assistance is required to address this issue.",network,low,tobi_bueck_seed,seed_3d63295db7d3e5f4,,
+train,tkt_02153,"Customer Report: Slow Login Page Performance
+
+Respected Customer Support, I am contacting you to report that the login page has been experiencing slow loading times. I attempted to access my account a few hours ago, but despite clearing my browser cache and verifying my network connection, the issue still exists. It is plausible that the cause is an overloaded server or a slow database response. I kindly request you to look into this and provide a solution promptly. If there are any further steps I can take to address this, please inform me. This problem might be affecting other users, so I urge you to conduct a thorough investigation. I am grateful for any assistance you can offer in resolving this matter. I await your response. Best regards, [Your Name]",network,low,tobi_bueck_seed,seed_bbee50286b779381,,
+train,tkt_01169,Internal DNS resolution over WireGuard VPN takes 8+ seconds from London office.,network,medium,paraphrase_augmented,aug_cluster_0070,,
+train,tkt_00092,"Problems with Login on Friday Night
+
+Dear Customer Service Team, I am contacting you to report the difficulties I faced on Friday evening when attempting to access my account. These difficulties began around 8 PM and continued for a few hours. I believe the problem could be due to a server overload or maintenance, as I've had similar issues before during peak times. To attempt to resolve this, I restarted my browser and verified my network connection, but these actions did not succeed. I would be very grateful if you could look into this and offer a solution or clarification regarding the cause of the issue. I am willing to provide any necessary additional information or assistance to help resolve this problem. Thank you for your attention and support. Yours sincerely, [Your Name]",network,low,tobi_bueck_seed,seed_0fc4c828088c5cc1,,
+train,tkt_00404,"Hi Helpdesk,
+
+Core switch port-channel flap at Austin HQ cut off wired Ethernet across the entire north wing. Workaround attempts using web access did not resolve the problem for our Building B staff.
+
+Please advise on next steps.",network,high,paraphrase_augmented,aug_cluster_0110,,
+train,tkt_01436,"System Malfunction Problem
+
+A systemic malfunction impacting several tools and threatening data security. The Anker USB-C Ethernet Adapter might be contributing to network instability.",network,high,tobi_bueck_seed,seed_547c104b000f7647,,
+train,tkt_01477,"Trouble with Wi-Fi Connection
+
+Facing occasional connectivity problems with the Netgear Nighthawk Mesh Wi-Fi 6 System. This might impact data analytics tools due to increased network traffic or configuration errors.",network,low,tobi_bueck_seed,seed_00b775b3770bb44d,,
+train,tkt_02036,"Connectivity Fluctuations
+
+Dear Support Team,
+
+We are facing sporadic disconnections across various hardware components connected to the network. The issue appears to be linked to the VPN-router and the local network's stability. We have rebooted the devices and inspected the cables, but the problem continues across multiple workstations and departments. Your prompt help in diagnosing and fixing this matter would be highly valued.
+
+Best regards.",network,medium,tobi_bueck_seed,seed_cea71d969c819250,,
+train,tkt_00470,"Security Incident: Potential Data Breach
+
+A possible security breach has been identified. There is a suspicion that inadequate encryption on USB devices may be the reason. Comprehensive antivirus scans and firewall checks have already been carried out.",network,medium,tobi_bueck_seed,seed_ef9e26528a0087e5,,
+train,tkt_00313,"System Downtime Impacting Project Services
+
+Faced a system outage, restarted the Aruba switch, reinitialized devices, but access is still restricted.",network,medium,tobi_bueck_seed,seed_6c47bd397030ec2d,,
+train,tkt_01656,"Immediate Help Needed for Video Conferencing System Connectivity Issues
+
+Dear Customer Support,
+
+I am reaching out to request immediate assistance regarding ongoing connectivity problems with our video conferencing system. Despite our attempts to resolve the matter, the system continues to experience interruptions that hinder communication.
+
+We have already rebooted the relevant hardware, installed the latest updates for device drivers, and confirmed that network connectivity is stable. Nevertheless, the issue persists, leading us to believe that the root cause may be a software or network configuration error.
+
+Could you please",network,medium,tobi_bueck_seed,seed_0e797a984ed07e3c,,
+train,tkt_00182,"Reported Freeze Issue with SaaS Platform
+
+Hello Customer Support, 
+I am contacting you to report an unexpected freeze issue with the SaaS platform. It might be related to an Azure integration problem. I have already attempted to restart my computer and verified the firewall settings, but the issue continues. I kindly request you to look into this and supply a solution as quickly as possible. Please inform me if you need any further details from me. Thank you for your help.",network,high,tobi_bueck_seed,seed_07cee6ef369ffb91,,
+train,tkt_00803,"Internet Disconnected During Today's Meeting
+
+The internet connection was lost during our meeting, which might be caused by a problem with the router.",network,medium,tobi_bueck_seed,seed_be8d7cb38932b25d,,
+train,tkt_00746,"Strategies for Boosting Business Growth in the Digital Realm
+
+Hello customer support, I am contacting you to seek information on digital strategies that can enhance brand growth for companies utilizing various software solutions. In today's digital landscape, maintaining a strong online presence is crucial for staying ahead of the competition. Could you share any strategies that have been proven successful in promoting growth and elevating brand awareness? Additionally, are there any particular software applications or tools that you suggest to assist businesses in expanding their digital footprint? I would greatly appreciate any insights or advice you can offer on this topic. Thank you for your time and assistance. I am eager to hear from you soon.",other,medium,tobi_bueck_seed,seed_9dc789ab50a3fc32,,
+train,tkt_00054,"Problem with Investment Tool
+
+The investment optimization tool is failing to generate accurate forecasts during peak trading hours. This might be due to system overload or data processing errors. Restarting the application and clearing the cache did not resolve the issue. Assistance is needed to resolve this promptly. Please investigate and provide a solution to ensure the tool functions correctly.",other,high,tobi_bueck_seed,seed_c8eb51a10f3ebea6,,
+train,tkt_00347,"Concerns about Billing Discrepancies
+
+Our financial firm is experiencing discrepancies in billing across various products, which is impacting our analytics operations. Recent updates might have caused integration issues. Efforts to resolve the problem included reviewing transaction logs and reconfiguring settings, but the issues still persist. Assistance is required to resolve these discrepancies.",other,high,tobi_bueck_seed,seed_6b9bc09132a10f3d,,
+train,tkt_01748,"Digital Marketing Services
+
+Customer Support, contacting us to inquire about digital marketing services pricing options. Could you provide details on the various packages available and what each includes? I would appreciate it if you could share case studies and testimonials from previous clients. Additionally, I would like to know if you offer customized solutions, discounts, or long-term contracts. Please let me know when we can schedule a call to discuss this further. Thank you, looking forward to hearing back soon.",other,low,tobi_bueck_seed,seed_3e246a42b030cbcf,,
+train,tkt_00762,"Seeking Guidance
+
+In need of customer support to seek guidance on integrating TensorFlow with SAP ERP for investment optimization. Could you provide resources, documentation, and help get started on the project? I would greatly appreciate any information that could leverage machine learning for investment optimization using TensorFlow and SAP ERP. Specifically, I am interested in knowing about the existing APIs and tools that can facilitate this integration. Thank you for your time and assistance. I look forward to hearing back soon. Regards, [Your",other,low,tobi_bueck_seed,seed_8e8d482c5675cb49,,
+train,tkt_00071,"Recurring Payment Issues Experienced
+
+There have been several unsuccessful payment attempts for ordered products, which might be due to a problem with the payment processor. You have already contacted your bank and reviewed the gateway configuration.",other,medium,tobi_bueck_seed,seed_cd84b91938739753,,
+train,tkt_01772,"Customer Support, I am reaching out to inquire about data analytics services to enhance investment strategies for financial institutions. Could you provide details on the specific techniques and tools used to analyze market trends and generate forecasts? I would also appreciate it if you could share case studies or success stories of financial firms that have benefited from these services. Additionally, I am interested in understanding the types of data collected to ensure data accuracy and security. Looking forward to learning more about your services.",other,low,tobi_bueck_seed,seed_daa2f1f16b308ad0,,
+train,tkt_01018,"Improve Document Management Solutions
+
+Request to integrate Adobe Sign and Grammarly into the project management platform. Integration will streamline document signing and proofreading processes, significantly enhancing productivity and efficiency. The combined capabilities will facilitate seamless collaboration, automated workflows, and improved communication among team members.",other,medium,tobi_bueck_seed,seed_266b1365df24011c,,
+train,tkt_01782,"Hello Customer Support, could you please address the underperformance of our digital campaigns which have led to lower-than-expected brand engagement. Although we have attempted to adjust ad spend and fine-tune our target audiences, we have seen only minimal improvement. It is possible that our current targeting strategies are outdated and may be a significant contributing factor to this issue. We would greatly appreciate any guidance you could provide to help us optimize our campaigns for better results. Please let us know if there is any additional information you need.",other,medium,tobi_bueck_seed,seed_2d0d20503e9d6fa5,,
+train,tkt_00451,"Inquiry About Tools for Optimizing Investment Portfolios
+
+Hello Customer Support, I am writing to inquire about data analytics tools that can assist with optimizing investment portfolios for individual investors. As an individual investor, I seek tools that can help me make well-informed decisions and enhance my returns. I would greatly appreciate it if you could offer me recommendations or guidance on how to begin. Specifically, I am keen on learning more about tools capable of analyzing market trends, monitoring portfolio performance, and providing tailored investment advice. I have become aware of various tools such as Excel, Python libraries, and web-based platforms, but I would like to gain more insight into their features and advantages. Could you kindly provide me with additional information or direct me to resources that can help me explore these options further? I eagerly await your response. Thanks for your time and support.",other,medium,tobi_bueck_seed,seed_c68982f081f99bed,,
+train,tkt_02072,"Assistance with Billing Issues
+
+Our company has encountered unanticipated billing inconsistencies with annual subscriptions. Efforts to address the problem have involved reviewing the billing history and reaching out to support.",other,medium,tobi_bueck_seed,seed_cf736d008f95dace,,
+train,tkt_01130,Docker version 20.10 enables data analytics in financial investments.,other,medium,tobi_bueck_seed,seed_4dda5e77dca5bd48,,
+train,tkt_01144,"Enhance Investment Analytics System Performance and Reliability
+
+Our current investment analytics system is experiencing performance issues and unreliability. It is slow and frequently encounters errors. We aim to upgrade our infrastructure to achieve quicker and more precise outcomes.",other,high,tobi_bueck_seed,seed_20734b6acd20dced,,
+train,tkt_00497,"Improving Brand Visibility Online Efficiently
+
+Customer Support, we are seeking to enhance our brand's online visibility using Squarespace. We aim to expand our online presence and would greatly appreciate any insights or guidance you can provide. Could you share some tips and practices on how to effectively use Squarespace to increase our brand's visibility? Specifically, we are interested in learning how to optimize our website for search engines and use social media to drive traffic to our site. Thank you for your assistance, and we look forward to hearing from you soon.",other,medium,tobi_bueck_seed,seed_8f55fdf8d4e32972,,
+train,tkt_00365,"Unforeseen Charges in My Subscription Plan
+
+Hello Customer Service, I am contacting you to address a concern regarding my subscription. I recently found charges on my account that appear unaccounted for, possibly due to a billing system glitch. I have already reviewed my account details and billing records, but the problem remains unresolved. I would be grateful if you could investigate this further and offer a solution at your earliest convenience. If you require any more details to assist me, please let me know. I am hopeful that with your help, we can address this quickly and effectively. Thank you for your assistance in this matter. I eagerly await your response. Best regards, [Your Name]",other,medium,tobi_bueck_seed,seed_cd4fd389ab4a8228,,
+train,tkt_00232,"Digital Strategies by Marketing Agency Not Meeting Expectations, Notable Stagnation in Brand Expansion
+
+The digital marketing tactics are underperforming, leading to a halt in brand development. Efforts to enhance campaigns and refresh content have not yielded improvements. There may be a problem with the integration of the tools used, which could be causing the issue.",other,medium,tobi_bueck_seed,seed_bf11497549352efa,,
+train,tkt_02178,"I am encountering system crashes while analyzing investment data. The issue might be due to software or hardware conflicts. Despite attempting to reboot the devices and reinstalling PowerDirector, the problem continues. I would greatly appreciate your assistance in resolving this matter. Please let me know if there is any additional information needed to troubleshoot the issue.",other,high,tobi_bueck_seed,seed_314a537b4cdc2d03,,
+train,tkt_01543,"Inquiry on Digital Strategies for Smart Home Sensor
+
+Hello Customer Support, I am contacting to seek information about digital methods that could enhance sales for our Smart Home Sensor. In today's competitive environment, a strong online presence is crucial to attract potential customers. Could you provide details on the most effective digital marketing techniques to boost brand awareness and sales? I am particularly interested in learning about search engine optimization (SEO), pay-per-click advertising (PPC), social media marketing, and email marketing. By utilizing these digital platforms, we hope to target our audience effectively and highlight the benefits of our Smart Home Sensor. Moreover, I would like any advice on how to assess the effectiveness of these digital strategies and make informed decisions to improve our marketing. Thank you for your support. I eagerly await your response.",other,high,tobi_bueck_seed,seed_b8bca4cb987b0784,,
+train,tkt_01235,"Request for Details on Digital Strategies to Enhance Brand Growth Engagement
+
+We would appreciate it if you could provide more information on the digital strategies that can enhance brand growth and engagement. This information will help us understand your approach and provide better support. Thank you for considering our request!",other,high,tobi_bueck_seed,seed_2bf903fcac5ea849,,
+train,tkt_01591,"Customer Support, our marketing agency is encountering challenges in brand growth. Despite adopting digital strategies, we haven't seen satisfactory results. We've refined our email campaigns and adjusted our social media tactics, yet growth remains stagnant. It seems ineffective tools and inadequate targeting could be the issues. After analyzing performance metrics, we're still struggling to pinpoint the solution. We need your assistance to identify the root cause and implement effective strategies for growth.",other,low,tobi_bueck_seed,seed_9d11dec2a8be132c,,
+train,tkt_00344,"Campaign Launch Issues Encountered Today
+
+Dear Customer Support, I am contacting you to report a campaign launch failure that happened today. The problem seems to be related to a Streaming-Kamera that is not compatible with Adobe Premiere Pro, as I encountered a malfunction. Restarting Elasticsearch and reviewing Drupal Commerce did not resolve the issue. I would be highly grateful if you could help me address this problem swiftly. Kindly inform me if you require any additional details to aid in the troubleshooting. I am ready to supply any necessary information or cooperate to resolve this matter. Thank you for your support and prompt assistance. I look forward to your response. Sincerely, [Your Name]",other,low,tobi_bueck_seed,seed_25dee62057e5f50f,,
+train,tkt_00350,"Strategies for Enhancing Brand Growth with Elasticsearch
+
+I am seeking insights to enhance brand growth using Elasticsearch. Could you provide strategies that optimize search and improve customer experience?",other,medium,tobi_bueck_seed,seed_47e4057ddd737258,,
+train,tkt_00585,"Inquiry About Digital Marketing Services Billing Options
+
+Hello Customer Support, I am writing to request details on the billing alternatives for digital marketing services packages. Could you kindly share the available payment plans with me? I would also like to know if there are any discounts for long-term commitments and if there are extra charges for certain services. I am keen on understanding the pricing structure and how it can be customized to suit my specific requirements. Additionally, I would be grateful if you could inform me about the accepted payment methods and whether there are any penalties for late payments. I appreciate your time and assistance. I eagerly await your response. Best regards, [Your Name]",other,high,tobi_bueck_seed,seed_736e9a6fc27cb30f,,
+train,tkt_01560,The financial organization faced setbacks in delivering investment analytics reports due to errors in data processing.,other,high,tobi_bueck_seed,seed_44b469898f74611c,,
+train,tkt_00204,"Support Needed for Data Analytics in Investment Optimization
+
+I am contacting you to seek advice on integrating data analytics into my investment strategy for the purpose of optimizing returns. I am interested in learning more about effective methods to incorporate data analytics into my investment approach. Could you share some information or recommend resources on this subject? I would greatly appreciate any assistance or support you can provide. Thanks for your time and help. I am eager for your response.",other,high,tobi_bueck_seed,seed_32e4064f566033b7,,
+train,tkt_00444,"Request for Update of Billing Details
+
+Dear Customer Support Team, I am reaching out to request an update on the billing details for several of our products, including Chromebook, Elasticsearch, and Logitech K780. With recent changes at our company, the billing information has been updated, and we need to ensure that our accounts are accurately reflected. Could you please assist us in updating the billing details as soon as possible? We would greatly appreciate it if you could confirm that the updates have been made. Please let us know if you require any additional information.",other,high,tobi_bueck_seed,seed_aa2e1d65c1182fc5,,
+train,tkt_02037,"Enhancing Investment Strategies through Data Analytics Optimization
+
+Can you supply comprehensive documentation on how to optimize investment strategies utilizing data analytics tools? For example, guidance on effectively learning and applying these tools.",other,low,tobi_bueck_seed,seed_90e6d627ca4c555d,,
+train,tkt_00514,"Request for Clarification on Return and Exchange Procedures
+
+Dear Customer Support Team,
+
+I hope this message reaches you well. I am reaching out to request clarification about the procedure for returning or exchanging a recent purchase. I have reviewed the information on your website but still have some uncertainties regarding eligibility requirements, processing times for returns and exchanges, and the steps to start the request.
+
+Could you kindly provide a comprehensive explanation outlining the entire process? Specifically, I would like to know the necessary details to proceed.",other,low,tobi_bueck_seed,seed_cd5087c72d3ac3b7,,
+train,tkt_01867,"Irregularities in Investment Performance Metrics on Analytics Dashboard
+
+The analytics dashboard is showing inconsistent investment performance metrics, which may be due to data integration errors.",other,medium,tobi_bueck_seed,seed_d4ed53130f50ccb5,,
+train,tkt_00396,"Asking for Support in Adjusting Billing for Digital Products
+
+Hello Customer Support, I am reaching out to request support in adjusting the billing for various digital products. My goal is to enhance our brand's growth by optimizing our marketing strategies through appropriate pricing. I believe that the right pricing will better cater to our target audience and increase our market share. I would greatly appreciate it if you could review our current billing and provide recommendations for adjustments. This would greatly support our efforts to expand and improve our brand's online presence. I look forward to hearing from you soon to discuss this matter further.",other,high,tobi_bueck_seed,seed_8ca6ab91f1dafa83,,
+train,tkt_01789,"Clarification Needed for Billing Discrepancies in Digital Product Subscriptions
+
+There are billing discrepancies found in several digital product subscriptions, due to overlapping payments and unauthorized charges. We need clarification on these issues.",other,medium,tobi_bueck_seed,seed_b2aece80b81f8036,,
+train,tkt_01837,"Customer Support, reporting an issue with the billing system. The subscription renewal was charged multiple times due to system errors. I attempted to resolve it by restarting the payment gateway and clearing the cache, but the problem continues. I suspect server synchronization problems might be the cause. I would appreciate it if you could investigate this matter and provide a solution. Please let me know if you require any additional information to resolve the issue. Thank you for your assistance.",other,low,tobi_bueck_seed,seed_e5aafdb078896603,,
+train,tkt_01726,"Financial Corporation Encounters Integration Challenges
+
+A financial organization working on investment data analytics is experiencing integration difficulties across various products, potentially due to incompatible software versions. Basic troubleshooting steps like software updates have been attempted but did not resolve the problem. Assistance is required to address this issue.",other,low,tobi_bueck_seed,seed_9e6678254474449f,,
+train,tkt_00963,"Support Required for Alteryx Integration
+
+Customer Support, we are inquiring about the integration of Alteryx with Microsoft SQL Server 2019 for investment data analytics. Could you provide information on how Alteryx integrates with Microsoft SQL Server 2019? Your guidance on this matter would be greatly appreciated. Thank you for your time and assistance. We look forward to hearing back soon.",other,low,tobi_bueck_seed,seed_81d56b5fac3632ab,,
+train,tkt_01717,"Support for Adobe Creative Cloud
+
+I'm looking to explore effective digital marketing strategies using Adobe Creative Cloud. Could you provide insights on how to best utilize the various tools within the suite to enhance my marketing efforts? I'm particularly interested in learning about the capabilities of Photoshop and Illustrator for creating engaging visual content.",other,medium,tobi_bueck_seed,seed_19a5578669c91ab9,,
+train,tkt_02026,"Financial Data Analytics Solutions
+
+I am reaching out to seek recommendations for data analytics tools that can optimize investments for financial firms. Could you provide some insights or suggestions on this topic? Any guidance you can share would be greatly appreciated.",other,low,tobi_bueck_seed,seed_b2dc3af6f09d9c20,,
+train,tkt_00145,"Issues with Investment Forecast Accuracy
+
+I am contacting you to address the inaccuracies in the investment forecasts. There appears to be a problem due to poor data quality. After reviewing the data sources and rerunning the models, the issue still exists. I would greatly appreciate your help in addressing this to enhance the precision of the forecasts.",other,medium,tobi_bueck_seed,seed_5ca27728e57ea3b1,,
+train,tkt_00898,"Underwhelming Results of Digital Campaigns Due to Cross-Platform Integration Challenges
+
+Customer Support, preparing a report on the digital campaigns managed by the marketing agency, which have underperformed potentially because of integration problems across various platforms. We tested platform synchronization and updated the software; however, the issues continue. Our team is working diligently to resolve the problem and requires further assistance. We would appreciate any guidance you can provide to troubleshoot and resolve the integration issues. Specifically, we need help in identifying the root cause and implementing an effective solution.",other,low,tobi_bueck_seed,seed_43b468916dd98011,,
+train,tkt_00814,"There seems to have been a double charge during my subscription period, which might be due to a billing system error. I've already reviewed my payment methods and account settings, but haven't found a solution. I would greatly appreciate it if you could look into this matter and provide a refund for the extra charge as soon as possible. Please inform me if there is any additional information you need to resolve this issue.",other,high,tobi_bueck_seed,seed_dda632e6bd8af7f9,,
+train,tkt_01562,"Improving Digital Strategies for Brand Growth Online
+
+Looking for assistance with digital strategies to enhance brand growth online. Would it be possible to provide information on methods that can be used to increase brand awareness and engagement? I am very interested in learning about the approach applied to business. Thank you, and I look forward to hearing from you soon.",other,high,tobi_bueck_seed,seed_14c3a0b624cdbc38,,
+train,tkt_00915,"Dear Customer Support, I am contacting you to seek advice on digital strategies that can contribute to the growth of our brand and the increase of our product sales. Our goal is to enhance our online presence and boost our sales. Could you offer some guidance on the most effective digital marketing techniques for our industry? We are particularly interested in learning more about social media advertising, email marketing, and search engine optimization. Any recommendations or advice you can provide would be greatly appreciated. Thank you for your time and assistance. I look forward to your response.",other,low,tobi_bueck_seed,seed_4450ddac84fe40e5,,
+train,tkt_02144,"Marketing Campaign Performance Concern
+
+The marketing campaign is underperforming due to integration issues with digital tools. We have attempted to troubleshoot by updating plugins, but the problem continues.",other,high,tobi_bueck_seed,seed_0bf6a02c360c006a,,
+train,tkt_01209,"Inquiry About Data Analytics Services for Investment Strategy Optimization
+
+We are interested in obtaining more information on your data analytics services that can optimize investment strategies. This would greatly assist us in better managing our investments and obtaining actionable insights. We are looking for a reliable service provider. Thank you for your time and assistance. We look forward to hearing from you soon.",other,low,tobi_bueck_seed,seed_548043f24e80ca50,,
+train,tkt_01489,"Issues with Billing for Various Products Seeking Resolution
+
+Facing billing discrepancies across multiple products. These might be due to recent system updates or integration issues. I have already tried to reconcile transactions and verify account settings, but the issues still persist. Could you please look into this matter and provide a resolution at your earliest convenience?",other,high,tobi_bueck_seed,seed_39b926c92f0f7d50,,
+train,tkt_01553,"Exploring Digital Strategies for Brand Growth Online
+
+Greetings Customer Support, I am reaching out to inquire about digital strategies that can impact brand growth online. Could you provide information on methods to use for increasing brand awareness and customer engagement online? I would greatly appreciate any details you can share regarding social media marketing, content creation, and search engine optimization techniques. Additionally, I am interested in learning about the tools and platforms you utilize to measure the success of these digital strategies. Thank you for your time and assistance. I look forward to hearing back from you.",other,high,tobi_bueck_seed,seed_0cc4ad830120cf1e,,
+train,tkt_00475,"Marketing Summary
+
+Dear Customer Support Team,
+
+I hope this message reaches you well. I am writing to request a detailed overview of the services provided by your marketing firm. Our organization is currently examining options to improve our marketing campaigns and strategies, and we believe collaborating with a professional marketing agency could be highly advantageous.
+
+In particular, we are interested in understanding the scope of your offerings, including digital advertising, social media management, content development, SEO enhancement, and specialized marketing solutions. Additionally,",other,high,tobi_bueck_seed,seed_89b0f2b704b73349,,
+train,tkt_00872,"Report on Billing Mistake
+
+A billing error has taken place, leading to overcharged amounts for various services.",other,medium,tobi_bueck_seed,seed_c280c3550fe377d9,,
+train,tkt_01161,"Payment Processing Issue
+
+There was a failure in the payment processing linked to an integration problem between Wave and Airtable.",other,medium,tobi_bueck_seed,seed_302514040907a615,,
+train,tkt_01955,"Dear Customer Support,
+
+I hope this message finds you well. I am writing to seek more information about the tools and services your company provides to optimize workflow integration, which can significantly enhance our digital marketing strategies and boost brand growth.
+
+As a business owner, I am always on the lookout for innovative ways to enhance our online presence and expand our reach. I am keen to learn about how your tools can assist in streamlining our marketing processes, increasing efficiency, and ultimately driving sales. If you could share any case studies, testimonials, and pricing plans, that would be very helpful.
+
+Additionally, I am interested in understanding if your company offers customized solutions that can address the unique needs of our business. A tailored approach seems to be more aligned with our marketing objectives.
+
+I am looking forward to your response and invite you to contact me if you need any further details from my side. Thank you for your time and support.
+
+Warm regards,
+[Your Name]",other,low,tobi_bueck_seed,seed_7896185643582eca,,
+train,tkt_00202,"Enquiries on Digital Strategies for Brand Expansion
+
+I am contacting you to learn more about the digital strategies you propose for brand growth. Could you give me more details about the services you offer and how they might benefit my business? I would be grateful for any information you can provide on your methodology and the outcomes I can anticipate from your services.",other,low,tobi_bueck_seed,seed_b83f7f5c42030b5f,,
+train,tkt_01293,"Assistance with Financial Discrepancies
+
+The financial organization encountered inconsistencies in billing. The potential reason could be integration issues within the analytics payment platforms. Attempts to recalculate invoices and reaching out to support have been made to resolve the matter.",other,medium,tobi_bueck_seed,seed_fcd3fc889caebfbd,,
+train,tkt_00378,"Problem with SaaS Project Management Tool Access
+
+Users are facing access difficulties with the SaaS project management tool following recent updates and increased load.",software,medium,tobi_bueck_seed,seed_1292f63b02ae1697,,
+train,tkt_01261,"SaaS Sync Suddenly Stopped Today
+
+Hello Customer Support, I am contacting you to inform you about a problem I am experiencing with our SaaS sync, which has abruptly stopped working. Several of our integrations have ceased functioning, leading to disruptions in our operations. I believe the issue could be due to overloaded servers or recent plugin updates. I have already tried restarting the services, checked the logs for any error messages, and reached out to the plugin providers for help, but to no avail. I would greatly appreciate your prompt attention to this matter and any solutions you can provide. If you need any additional information from me to assist in resolving this issue, please let me know. Thank you for your time and assistance. I am eagerly waiting to hear from you soon.",software,medium,tobi_bueck_seed,seed_514439f6a045e768,,
+train,tkt_01574,"Missing Project Information in OneNote
+
+Hello customer support, I am encountering a problem where my project information is gone from OneNote. I believe it could be due to an integration problem between JIRA and Zapier. I have already tried rebooting the Intel Optane and verifying the Microsoft Teams synchronization, yet the issue remains unresolved. I would greatly appreciate any help in resolving this. Kindly let me know if you need more details from me to look into this further.",software,medium,tobi_bueck_seed,seed_cf9157c9135323b8,,
+train,tkt_01011,"Guidance on Integrating Ansible with Docker for Automated Deployment
+
+I would like to request assistance in integrating Ansible with Docker for automated deployment in our project management SaaS platform. Could you offer guidance on setting this up and any potential benefits or challenges we might encounter?",software,medium,tobi_bueck_seed,seed_c66e73f5185362ff,,
+train,tkt_02069,"Inquiry on System Requirements for H2O.ai Integration
+
+Hello Customer Support Team, I am writing to seek information on the system requirements for integrating H2O.ai into our project management SaaS. We are keen on utilizing H2O.ai's features to improve our project management platform and require assurance that our system aligns with the necessary specifications. Could you please furnish us with details regarding operating system compatibility, processor and memory specifications, and any additional software or dependencies required? We would also be grateful if you could share any documentation or guides to aid us in the integration process. Furthermore, are there any specific security protocols or configurations we ought to adhere to for a secure integration? We are eager to hear your response and explore opportunities for integrating H2O.ai into our project management SaaS. Thank you for your time and assistance. Best regards, [Your Name]",software,medium,tobi_bueck_seed,seed_8c6253ecba090c15,,
+train,tkt_00081,"Support for Mercurial
+
+Hello Customer Support, I am reaching out to inquire about integrating the Mercurial SaaS platform into our project management system. Could you provide detailed information on the integration process, including the necessary steps and configurations? I would greatly appreciate any guidance or documentation that can help me get started. Additionally, I would like to know about the specific requirements and limitations when using the Mercurial platform. Thank you for your time and assistance. I look forward to hearing back from you soon. Regards, [Your Name]",software,medium,tobi_bueck_seed,seed_095e4247a59fdc76,,
+train,tkt_00804,"Performance Concerns with Cloud SaaS Solution
+
+Dear Customer Support,
+
+I wish to draw your attention to a performance problem with the cloud SaaS platform. Over the past few days, the system's responsiveness has significantly decreased, disrupting daily workflows. Tasks that previously completed within seconds are now taking considerably longer, reducing efficiency.
+
+We have verified that local network equipment and internet services are functioning correctly. The slowdown seems confined to the platform itself. Could you please look into this issue and keep us informed of any updates?",software,medium,tobi_bueck_seed,seed_b89959236375e8e3,,
+train,tkt_00013,"Security Products Data Access Problems
+
+A healthcare organization encountered difficulties accessing data that impacted several security solutions. The issue might be due to incorrect network configurations. Devices have been restarted and software updated, but the problem remains. Assistance is needed to resolve this matter promptly.",software,high,tobi_bueck_seed,seed_ab96c9cf6a1819a9,,
+train,tkt_00866,"Data Analytics Dashboard Experienced Unexpected Crash Today
+
+Hello Customer Support, I am contacting you to report a problem with our data analytics dashboard. It unexpectedly crashed, and we are now unable to access any data. We believe the cause might be an incompatibility between the Node.js and Redis versions we are using. We have already attempted to restart the server and verify our code dependencies, but the issue remains unresolved. We would be very grateful if you could investigate this and provide a resolution at your earliest convenience. Please inform us if there is any further information you need from us to address this issue. Many thanks for your time and assistance, and we hope to hear back from you soon.",software,high,tobi_bueck_seed,seed_9f3d5809d73fe0f8,,
+train,tkt_00579,"System Requirements for Optimal Performance Inquiry
+
+Esteemed Customer Support, I am contacting you to seek information regarding the system requirements for the best performance of your project management SaaS platform. Could you kindly provide me with the recommended and minimum hardware and software specifications, including the details on CPU, RAM, and the operating system? Moreover, are there specific requirements for the browser or any additional plugins? I aim to ensure our team enjoys the highest level of functionality while using your service. Please inform me if there are any other factors that could affect performance. I greatly appreciate your time and support in this regard. I am looking forward to your response. Warm regards.",software,medium,tobi_bueck_seed,seed_eb79c1141190c471,,
+train,tkt_00359,"Problem with Smart Devices
+
+The Smart-Hörgerät and Smart-Luftreiniger have stopped syncing with the project management tool following the latest software update. Attempts to troubleshoot by restarting the devices and re-establishing the connection have not resolved the issue.",software,low,tobi_bueck_seed,seed_0d56e67f55c247da,,
+train,tkt_02174,"Project Management Software Details
+
+Is it possible to get details on the integration capabilities and customization options of project management software? I need to ensure it can be tailored to meet specific business requirements and support the use of integration tools.",software,low,tobi_bueck_seed,seed_7a77e4668f83dee1,,
+train,tkt_00144,"Compatibility Problem with ActiveCampaign and Sage Accounting Integration
+
+Customer Support, we have run into a compatibility issue when integrating a SaaS application between ActiveCampaign and Sage Accounting. It might be due to outdated API connections, which are causing data synchronization errors. So far, we have updated the relevant software and tested the connections, but the issue still persists. We have reviewed the API documentation and checked for any recent updates that could be causing the issue. Our team has attempted to troubleshoot the problem, but we have been unable to resolve it on our own. Could you please provide more details on the error messages you are receiving and the steps you have taken so far? We would be happy to discuss this matter further at your convenience.",software,medium,tobi_bueck_seed,seed_89b927d9ae9392c0,,
+train,tkt_00987,"Customer Support, I am reaching out to inquire about integrating Firebase with a scalable SaaS project management platform. Could you provide comprehensive integration instructions using the Firebase platform? I am interested in understanding how to utilize Firebase's features to improve the project management experience. Specifically, I want to know the steps involved in setting up Firebase, configuring the required permissions, and troubleshooting potential issues that may occur during the integration process. Additionally, I would appreciate any guidance you can offer.",software,medium,tobi_bueck_seed,seed_021b16e15f360b27,,
+train,tkt_01062,"System Error Affecting Campaigns
+
+There was an issue with the system that affected the campaigns. It seems there might have been a conflict with the recent software update on the tools. Rebooting and clearing the caches resolved the problem initially.",software,high,tobi_bueck_seed,seed_f49869050a23727c,,
+train,tkt_01663,"Data Encryption Unexpectedly Encountered Issues
+
+The encryption process encountered unexpected difficulties. It might be related to a software update. A system restart and configuration checks have already been performed.",software,low,tobi_bueck_seed,seed_62e784a660dc8edd,,
+train,tkt_02045,"Customer Support: Issue with Project Management Software
+
+Users are facing intermittent connectivity issues with the project management software, making dashboards inaccessible. This may be due to recent software updates or network configuration changes. Despite attempts to clear the browser cache, switching browsers, and resetting network configurations, the issues persist. The problem description is still unclear, and urgent assistance is needed to resolve the issue soon. We would appreciate any guidance on troubleshooting steps and would like to provide help.",software,low,tobi_bueck_seed,seed_001accd480f0f853,,
+train,tkt_01641,"Problem with Website Analytics Software
+
+The analytics tool for the website is not functioning correctly. After attempting to restart the system and verifying the settings, the problem continues. I believe there might be a plugin conflict or an issue related to updates. I would greatly appreciate your help in addressing this. Could you please outline the steps to proceed?",software,medium,tobi_bueck_seed,seed_2bd1209180dbd6c1,,
+train,tkt_02109,"Inquiry on Integrating Notion Project Management SaaS
+
+Hello Customer Support team, I am reaching out to inquire about the process of integrating Notion project management SaaS. Could you provide detailed information on the integration process, as well as discuss the potential benefits and limitations? I would greatly appreciate any guidance or resources that could help me get started. Thank you for your time and assistance. I look forward to hearing from you soon.",software,medium,tobi_bueck_seed,seed_4d64f614bbe06ba3,,
+train,tkt_00574,"Report on Connectivity Problem
+
+To Customer Support, I am submitting a report regarding an issue with the project management SaaS platform. A user is encountering intermittent connectivity problems, which might be due to recent server updates or network instability. Despite the user's efforts to resolve the issue by refreshing the browser, clearing the cache, and switching networks, the connectivity remains inconsistent. This issue is hindering the user's ability to access and manage projects, causing delays and disruptions. I would greatly appreciate it if you could look into this matter.",software,medium,tobi_bueck_seed,seed_9cdcaef788e18001,,
+train,tkt_02203,"Connection Difficulties
+
+Dear Customer Support,
+
+I am reaching out to report ongoing issues with device connectivity affecting several products. These problems have greatly hampered the usability of the devices, despite multiple troubleshooting efforts.
+
+The root causes may involve network conflicts, recent software updates, or possible hardware failures. To address these concerns, I have already attempted various troubleshooting measures such as restarting the systems, updating firmware, and reconfiguring the devices.",software,medium,tobi_bueck_seed,seed_02ce3de33085f98a,,
+train,tkt_02056,"Concern Regarding Security Breach in Hospital System
+
+An unexpected data breach has been detected in the hospital's system. The issue may be due to outdated security protocols and unpatched software vulnerabilities. Steps to mitigate risks include updating the software, conducting a system scan, and implementing temporary access restrictions.",software,medium,tobi_bueck_seed,seed_eb26ee5ae4f4c552,,
+train,tkt_01210,"MacBook Air Data Access Problems
+
+Facing data access issues with MacBook Air, which is affecting system performance and productivity. This could be due to compatibility problems between software and hardware. Steps such as restarting the device and reinstalling affected applications have been tried, but the issues persist. The team has tried various troubleshooting steps, but the problem remains unresolved. We kindly request your assistance to resolve this matter as soon as possible to minimize any impact on work. Please let us know the next steps to resolve the issue.",software,medium,tobi_bueck_seed,seed_1d590ca7ef6ffca3,,
+train,tkt_01173,"System Specifications for SaaS Tool
+
+Hi Customer Support, I am writing to request detailed system requirements for your SaaS project management tool to ensure optimal performance. Could you please supply the necessary information regarding the recommended hardware and software specifications? I want to make sure my equipment meets the requirements to prevent any compatibility issues. Specifically, I need to know the minimum and recommended requirements for the operating system, processor, memory, and storage. Are there any specific browser or plugin requirements as well? Additionally, any tips for optimizing the performance of the tool would be greatly appreciated. Thanks for your assistance, and I eagerly await your response. Best regards, [Your Name]",software,high,tobi_bueck_seed,seed_926fa8a4184e1d01,,
+train,tkt_01139,"Problem with CCleaner Software Version 5.82
+
+Dear Customer Support, I am reporting an issue with the CCleaner software version 5.82. The software has malfunctioned, which might be related to recent Windows updates that have impacted its compatibility. Despite reinstalling CCleaner and updating Windows, the issues continue. I have tried several troubleshooting steps, but the problem still persists. I would greatly appreciate your assistance in resolving this matter. Please let me know the next steps I should take. Thank you for your support.",software,low,tobi_bueck_seed,seed_6806fd9e7f5b6bd5,,
+train,tkt_00020,"Support for Integrating PostgreSQL in Scalable SaaS Project Management Solution
+
+Customer Support, I am reaching out for detailed documentation on integrating PostgreSQL 13 into our scalable SaaS project management solution. Could you provide step-by-step instructions for configuring the database connection to ensure seamless data synchronization? I would also appreciate any troubleshooting tips and best practices for optimizing performance. I am looking forward to your response and hope for a successful integration of the PostgreSQL solution. Please let me know if there are any additional requirements or associated fees for the integration. Thank you for your time.",software,medium,tobi_bueck_seed,seed_eb8a58cdb4091f01,,
+train,tkt_00221,"Multiple Products Compromised Due to Security Incidents
+
+The company has encountered recurrent security breaches impacting several products, potentially caused by outdated software or configuration mistakes. Initial measures involved rebooting devices and updating antivirus programs, but issues continue to persist.",software,high,tobi_bueck_seed,seed_73c452e840fe60a2,,
+train,tkt_00193,"Immediate Attention Required: Multiple Device Application Failures Disrupting Usage
+
+Dear Customer Support Team,
+
+I am submitting a report regarding several malfunctions encountered across multiple device applications linked to my account. Over the past few days, I have observed that the apps on my smartphone and tablet are crashing unexpectedly, and the devices are failing to sync and connect properly to the service.
+
+These issues have greatly hindered my ability to utilize the intended services, leading to considerable inconvenience and delays. I have attempted standard troubleshooting methods, including restarting the devices, reinstalling the applications, and verifying that the software is up to date.",software,high,tobi_bueck_seed,seed_35bcc83294d48b36,,
+train,tkt_00389,"Technical Support for Digital Tools
+
+Facing technical challenges with several digital tools that are hindering our digital strategy. These issues might be due to software updates or hardware compatibility problems. We have already attempted restarting the devices and reinstalling the applications, but the problems persist. We urgently need your help to resolve these issues as soon as possible.",software,high,tobi_bueck_seed,seed_fc142612546499fc,,
+train,tkt_01107,"Eclipse Integration Inquiry
+
+Dear Customer Support, I am reaching out to inquire about the integration options for Eclipse IDE with your project management SaaS. As a developer, I rely heavily on Eclipse for my coding needs, and I am interested in exploring how I can seamlessly integrate it with your project management tool. Could you provide me with information on the available options for integrating Eclipse with your SaaS, such as plugins and APIs? Specifically, I would like to know if there are any existing plugins or extensions that can be used to connect Eclipse to your project management platform. If so, could you provide me with detailed instructions on how to install and configure them? Additionally, I would appreciate any documentation or tutorials that you may have on this topic. Furthermore, if there are any APIs or other programmatic methods for integrating Eclipse with your SaaS, I would like to know more about those as well. I am looking for a comprehensive solution that will allow me to manage my projects and coding tasks in a streamlined and efficient manner. Thank you for your time and assistance with this matter. I look forward to hearing back from you soon. Best regards, [Your Name]",software,medium,tobi_bueck_seed,seed_65b4087943722cb2,,
+train,tkt_00771,"Crash Issue with Uploads
+
+The application is crashing during project uploads, which is likely due to compatibility issues with Django 3.2. Despite attempts to update libraries and reset configurations, the problem continues to occur.",software,high,tobi_bueck_seed,seed_bd35988759b0b686,,
+train,tkt_01739,"Support for Smartsheet Integration with Elasticsearch
+
+I require assistance in integrating Smartsheet Elasticsearch 7.13 SaaS. Is there a detailed documentation available for this process?",software,high,tobi_bueck_seed,seed_a988cb5d47cd69b0,,
+train,tkt_01542,"Issues with Intermittent Outages in Project Management SaaS
+
+There have been intermittent outages in the project management SaaS platform, which may be related to server overload following a recent code deployment. Initial troubleshooting, which included restarting the server and rolling back recent updates, did not resolve the issues. These outages have caused significant disruptions to the workflow and productivity. We request urgent assistance to resolve this matter. Please investigate the cause of the outages and provide a solution to prevent similar incidents in the future. We appreciate your prompt attention to this issue.",software,high,tobi_bueck_seed,seed_a52497985f2c85ef,,
+train,tkt_02022,"Assistance Needed with Software Synchronization Problems
+
+Customer Support reports intermittent synchronization failures across multiple software applications within the SaaS platform. The issue might be linked to recent modifications in the API. Despite restarting services and verifying credentials, the problem persists. We would be grateful if you could prioritize this matter and offer a solution or workaround to resolve the issue. Please inform us if additional information or logs are required. We are available for a discussion and can provide further details as needed.",software,low,tobi_bueck_seed,seed_d4b0f7e7b971e4d9,,
+train,tkt_02184,"Crash Incident Report
+
+Respected Customer Support, I am contactng to report a crash that happened during my data analysis. The system experienced a freeze, leading to data loss. Upon examination, it was found that the problem stems from an incompatibility with the recent GCC update. Despite restarting the system, rolling back the update, and debugging, the issue remains unresolved. I would be most grateful for your help in addressing this. Please advise if there are any further actions I need to take or if you need additional information from me. I am ready to provide any extra details or collaborate in any way to resolve this. Thank you for your prompt attention to this matter. I anticipate your swift response.",software,high,tobi_bueck_seed,seed_5bacb39d4d9fac60,,
+train,tkt_01684,"Details on Scalable Project Management SaaS Solutions
+
+Looking for information on product integration for scalable project management SaaS. Interested in learning how it can benefit my business. Appreciate your help. Thanks for your assistance.",software,high,tobi_bueck_seed,seed_514e06ed59848efc,,
+train,tkt_02115,"Recurring Performance Degradations and Outages Problem
+
+Customer support reports frequent performance declines and occasional outages on the SaaS platform. The probable cause appears to be resource overload due to inefficient code. Efforts to address the problem have involved server reboots, code analysis, and infrastructure scaling, yet the issues continue. We would be grateful if you could examine this matter and offer a solution promptly. These slowdowns and outages are impacting overall productivity and user experience. Please inform us if any further information is required.",software,medium,tobi_bueck_seed,seed_ecee7504c2bd2e3e,,
+train,tkt_00008,"Integrate JIRA Software
+
+Please provide the necessary details for integrating JIRA Software.",software,low,tobi_bueck_seed,seed_f02d15c8291dc089,,
+train,tkt_00162,"Enhancement of Integration Assistance
+
+Drafting a request to enhance integration performance support across various products within a scalable SaaS project management system. This update is essential to maintain smooth operations and optimize efficiency. Kindly provide a timeline for the implementation. Please inform us if further details are required to assist with the process.",software,high,tobi_bueck_seed,seed_a5d8f6cc9b91334c,,
+train,tkt_01844,"Optane Module Malfunction
+
+Dear Support Team,
+
+I am submitting a report about my Intel Optane Memory H10 unit, which has recently begun to malfunction. This device was crucial for enhancing system speed and faster data retrieval, but it has now become unresponsive and is causing frequent system delays and data access issues. This problem is severely affecting my workflow.
+
+The Optane Memory H10 functioned flawlessly upon installation; however, over the past few weeks, I have observed a decline in performance. The operating system now occasionally fails to recognize the device correctly.",software,high,tobi_bueck_seed,seed_d7943fef53460e0c,,
+train,tkt_01759,"Reported Problem with Project Management Tool Crash
+
+The project management tool has unexpectedly crashed. It could be due to issues with device integration. So far, I have restarted the system and checked for available software updates.",software,low,tobi_bueck_seed,seed_7d659191736012e0,,
+train,tkt_01982,"Concern Regarding Data Analytics Tools
+
+Dear Support Team,
+I am writing to report a recent problem with the data analytics tools. The issue is as follows: The tools failed to generate reports. The possible cause of this could be a software compatibility issue. Steps already taken: restarted the systems and confirmed that all software updates have been installed.",software,medium,tobi_bueck_seed,seed_a634a610d3730ccd,,
+train,tkt_00545,"Recurring Connection Problems with SaaS Application Across Various Devices
+
+I am reaching out to document the recurring connection issues I am experiencing with the SaaS application across multiple devices. Despite my efforts to resolve the issue by resetting the devices, updating the firmware, and reviewing network settings, the problems continue. It is possible that the issue is due to network configuration or compatibility problems with various products. After following the troubleshooting steps, the issue remains unresolved. I would greatly appreciate it if you could look into this matter and provide a solution at your earliest convenience. Please.",software,high,tobi_bueck_seed,seed_1e714648e730d6c8,,
+train,tkt_00603,"Please update SaaS compatibility
+
+Updating SaaS compatibility will improve performance on various devices and software tools, enhancing the user experience.",software,high,tobi_bueck_seed,seed_17aea16b5c64995a,,
+train,tkt_00606,"Reporting an incident related to access issues in the SaaS project management platform. These issues likely arose from a recent update and persist despite restarting the system, clearing the cache, and rechecking user permissions. I kindly request your assistance in resolving this matter as soon as possible to minimize disruptions to our workflow. Please let me know if there is any additional information required to facilitate a swift resolution. I appreciate your prompt attention to this incident.",software,low,tobi_bueck_seed,seed_5ca289abb9b0135d,,
+train,tkt_01630,"Request for Assistance Regarding Website Analytics Dashboard Issue
+
+Dear Customer Support Team,
+
+I am writing to bring to your attention an issue I am encountering with the website analytics dashboard. The dashboard has suddenly stopped loading, and I am unsure of the cause. I suspect it might be due to a recent software update, but I am not certain.
+
+I have already tried restarting my browser and clearing the cache, but unfortunately, these actions have not resolved the issue. I would greatly appreciate your assistance in looking into this matter and providing a solution as soon as possible.
+
+The details of the issue are as follows:
+
+* Problem: Website analytics dashboard not loading.
+* What happened: The dashboard failed to load suddenly.
+* Why: I suspect it might be due to a possible software update issue.
+* Tried so far: I have restarted my browser and cleared the cache, but the issue persists.
+
+I would be grateful if you could provide a prompt response regarding this issue. Please let me know if there is any additional information you need from me to assist with the resolution.
+
+Thank you for your attention to this matter.
+
+Sincerely,
+[Your Name]",software,low,tobi_bueck_seed,seed_111eb28aa8c3c892,,
+train,tkt_01026,"Support Inquiry for Integration Compatibility
+
+Hello Customer Support Team, I am writing to request assistance with the integration compatibility between various hardware and software systems. This would greatly enhance our project management across different devices, allowing us to work more efficiently. Currently, we are experiencing issues with compatibility that are causing delays in our projects. We would greatly appreciate it if you could look into this matter and provide a solution at your earliest convenience. Proper integration compatibility would help us manage projects more effectively and increase our productivity. We are confident in your support.",software,medium,tobi_bueck_seed,seed_466bd86d1a8b4532,,
+train,tkt_00203,"Platform Crash Notification
+
+I am contacting you to report a malfunction of the data analytics platform that abruptly halted. This issue could possibly be due to a lack of storage space or software conflicts. I have already attempted to restart UniFi and reviewed the RAID-Controller logs, but the problem continues. I would be grateful if you could examine the situation and offer a prompt solution. Please inform me if there is any further information you require from me to address this issue. The platform is essential for our operations, and any interruption harms our efficiency. I thank you for your consideration and assistance.",software,medium,tobi_bueck_seed,seed_e34aaf1dfbca62e3,,
+train,tkt_00581,"Critical Issue Urgently Needs Attention
+
+Incident: A critical problem has arisen in the scalable SaaS project management platform, leading to synchronization failures across various products. This may be related to a recent API update. We have attempted restarting services and rolling back the update, but the issue persists. Immediate assistance is required to resolve this matter. We have conducted troubleshooting steps, yet the problem remains unresolved. Please help us address this issue as soon as possible.",software,critical,tobi_bueck_seed,seed_b53bab554e54fd85,,
+train,tkt_01980,"Incident of Software Crashing
+
+Hello support team, I am contacting you to report several unanticipated crashes that happened simultaneously yesterday. It is possible these crashes are due to compatibility problems with the latest macOS update. Despite restarting my devices and updating my drivers, I have not managed to resolve the issue. Could you please offer any help or advice? It would be greatly appreciated. Please inform me if there are any further actions I need to perform or if you require additional data from me.",software,high,tobi_bueck_seed,seed_0dfee1f0f1052139,,
+train,tkt_01100,"Boost Integration Features
+
+Requesting enhancements to integration capabilities across various products within the scalable project management SaaS platform. This would significantly improve workflow efficiency and productivity. I would greatly appreciate it if you could review this request and provide a solution as soon as possible. Thank you for your assistance.",software,low,tobi_bueck_seed,seed_cd9a2b3363dc8b42,,
+train,tkt_01295,"Request to Update Project Software Dashboard
+
+We need to update the layout of the project management software dashboard to enhance the user experience and navigation. The new design will facilitate easier access to project tools.",software,low,tobi_bueck_seed,seed_4deb4d2a14e61e85,,
+train,tkt_01215,"Recurring Crashes Across Multiple Devices
+
+Facing repeated crashes on Surface Pro, ClickUp, and JIRA after the latest update.",software,high,tobi_bueck_seed,seed_24a5f5b33912ca79,,
+train,tkt_01345,"Technical Support for Connectivity Problems
+
+Users are facing connectivity challenges across various devices and applications, which is disrupting project workflows. These issues might be due to recent software updates or network changes. We have attempted to resolve by restarting and reconfiguring, but the problem continues.",software,high,tobi_bueck_seed,seed_174ec91c25432925,,
+train,tkt_01009,"Concerns About System Performance in Data Processing
+
+Dear Customer Support, 
+ I am submitting this report to document an unexpected slowdown in our data processing system. The slowdown might be due to insufficient resource allocation or software conflicts. 
+ Steps taken to address the issue include restarting affected applications and checking for updates, but the problem remains unresolved. 
+ We would greatly appreciate your guidance to help us identify the root cause.",software,medium,tobi_bueck_seed,seed_357a9013ab7619e3,,
+train,tkt_01420,"Combine Telegram with Project Management Software for Automation
+
+I require assistance in integrating Telegram and Zapier with our project management software to enable automated workflows and notifications. Could you offer some guidance on this?",software,medium,tobi_bueck_seed,seed_e02e6c1618c4e689,,
+train,tkt_00186,"The SaaS platform encountered an unexpected outage, potentially due to server overload caused by load imbalance. Servers have been rebooted to enhance capacity, and signs of resolution are emerging. Our team is actively working to resolve the issue as quickly as possible. We apologize for any inconvenience caused and appreciate your patience.",software,high,tobi_bueck_seed,seed_a7018064471a4528,,
+train,tkt_02135,"Hello IT Support Team,
+
+We tried restarting the client and checking local settings on MacBook Pro M3, but the issue persists for Sales Ops. Specifically: Critical memory leak crash in the API gateway software is restarting all worker pods every 40 seconds.",software,critical,paraphrase_augmented,aug_cluster_0094,,
+train,tkt_00865,Production PostgreSQL migration locked the core CRM tables; customer portal returns HTTP 500 globally.,software,critical,paraphrase_augmented,aug_cluster_0093,,
+train,tkt_00106,"Support for Data Processing Delays with H2O.ai
+
+A financial firm is encountering data processing delays with H2O.ai, which might be due to an increase in data volume leading to server overload. Despite restarting the software and reallocating resources, the issues persist. Could you please provide more details on the error messages encountered and the specific steps taken to restart the software and reallocate resources? Additionally, knowing the approximate volume of data processed during these delays would be helpful. If further discussion is needed, we can schedule a call at a time convenient for you. Please let us know a suitable time.",software,high,tobi_bueck_seed,seed_4c6bc50b3f687e68,,
+train,tkt_00116,"Customer Support, reporting a critical issue with the financial firm's system. The system experiences frequent crashes during data analytics operations, impacting MySQL, Plex, and Slack functionalities. These crashes appear to occur when performing resource-intensive tasks, with suspected CPU overheating as a potential cause. Efforts such as rebooting the systems and updating drivers have not resolved the problem. The team has investigated possible software integration conflicts and found no definitive evidence. The crashes are resulting in significant disruptions.",software,high,tobi_bueck_seed,seed_41b602bfa4a31b8c,,
+train,tkt_02168,"I am seeking assistance with a critical issue impacting data integration at a financial firm. Recently, we encountered failures across several analytics tools and devices. The team suspects that the problem may have been triggered by software conflicts, possibly due to recent updates. We have attempted to resolve the issue by rebooting systems and reinstalling software, but unfortunately, these efforts did not resolve the problem. This situation is significantly affecting our operations, and we urgently require expert help to diagnose the issue.",software,high,tobi_bueck_seed,seed_2c7d956683a98e14,,
+train,tkt_00227,"Project Management SaaS Crashing Frequently
+
+The project management SaaS has been experiencing frequent crashes during peak usage times, probably due to server overload. Restarting the servers and increasing resource allocation has helped resolve the problem. We urgently request support to address scalability and stability issues to prevent service disruptions. These crashes are causing significant delays and negatively affecting productivity. We would appreciate it if you could look into this matter promptly and provide a solution to prevent future occurrences.",software,high,tobi_bueck_seed,seed_87b7b738e5161064,,
+train,tkt_01603,"Need for scalable SaaS support
+
+Customer Support reports an issue with the SaaS project management software. The user is experiencing frequent outages caused by unexpected CPU overloads. Despite attempts to troubleshoot and resolve the problem, it continues. Efforts included rebooting servers, optimizing code, and increasing CPU capacity, but none have successfully prevented the downtime. These CPU overloads might be due to inefficient resource allocation or software bugs, and professional assistance is needed to identify and address the root cause.",software,high,tobi_bueck_seed,seed_a4cdac3daf1c5745,,
+train,tkt_00271,"customer support, facing challenges with report issue while uploading project files. During the upload attempt, users encounter an error indicating the file format is incompatible. Despite executing multiple troubleshooting steps such as clearing the cache, updating software, and testing different browsers, the issue remains unresolved. The problem might be due to a lack of support for specific file types, possibly related to PHP 8.0 misconfiguration. I would greatly appreciate your assistance in resolving this issue which is hindering our progress.",software,medium,tobi_bueck_seed,seed_6908f7b3762ba0aa,,
+train,tkt_00716,"Data Analytics Dashboard Sudden Crash
+
+Dear Support Team, I am reaching out to report a problem with my data analytics dashboard. It has crashed unexpectedly, and I am not sure what caused it. I think it might be due to low storage or software conflicts. I have already attempted to restart Pinnacle Studio and examined my UniFi connections, but the issue still exists. I would greatly appreciate your help in resolving this. Please let me know if there are any additional steps I can take to diagnose the issue or if you need any more information from me. Thank you for your assistance.",software,medium,tobi_bueck_seed,seed_126117bdb25e8e32,,
+train,tkt_01294,"Issue with Integration Components
+
+Respected customer support, I am contacting you to report issues that have arisen with several integrations. These may be due to recent software updates that are now incompatible. Despite restarting services, reviewing logs, and updating plugins, the problem continues. Could you please investigate and provide a solution? Kindly inform me if there is any extra information you need to address this. Thank you for your attention and help.",software,medium,tobi_bueck_seed,seed_2c92be80d3cd5d46,,
+train,tkt_01318,"Guidance on Integrating Smartsheet Tools
+
+Customer Support, seeking assistance with the integration of Smartsheet tools into our SaaS platform to streamline our workflow and boost productivity. I believe Smartsheet would be a valuable addition to our toolkit. Could you provide details on the types of integrations possible and recommend any valuable documentation or resources to get started? I would greatly appreciate any advice on best practices for successfully integrating Smartsheet with our existing tools. Thank you for your time and assistance. I look forward to hearing back from you.",software,medium,tobi_bueck_seed,seed_79cf1d266aa3400e,,
+train,tkt_00631,"Software Problem Assistance Required
+
+Resolve the issue",software,low,tobi_bueck_seed,seed_dd9aa7cf6187068c,,
+train,tkt_01250,"Support Inquiry for Integration Errors
+
+We are encountering integration errors on various platforms. Recent updates to our SaaS solution might be impacting third-party integrations. Despite restarting services and verifying API keys, the issue remains unresolved. We require assistance to resolve this problem.",software,high,tobi_bueck_seed,seed_721ab3b63c0a9ada,,
+val,tkt_02296,"Hello Support,
+
+Please enable read access to the Q4 shared drive folder for three HR reviewers. We tried restarting the client and checking local settings on iPhone 15, but the issue persists for HR.
+
+Please advise on next steps.",access_and_accounts,low,paraphrase_augmented,aug_cluster_0050,,
+val,tkt_02364,"Support Concerning Security Incident
+
+An unauthorized access attempt was detected in the healthcare data system. This may have occurred due to outdated security protocols. A system audit has been initiated, and software updates have been implemented, but the threat still persists. Assistance is needed to resolve the issue and ensure the security system is robust.",access_and_accounts,high,tobi_bueck_seed,seed_4c48b0501fb280ea,,
+val,tkt_02251,"Login Problem Report: Browser Issue
+
+I am facing a login difficulty, which might be related to the browser cache. Although I have attempted to clear the cookies, it has not resolved the problem. I urgently require guidance to fix this issue. Could you provide me with troubleshooting steps or a solution?",access_and_accounts,low,tobi_bueck_seed,seed_f13f1843d3fd8030,,
+val,tkt_02270,"Immediate Help Needed for Account Management Portal
+
+Dear Support Team,
+
+I am reaching out to highlight a concern with the Account Management Portal. There appears to be a misalignment problem that is disrupting the display and usability of the interface. The dashboard elements are not properly aligned, which complicates navigation and efficient account management.
+
+This issue persists and continues to affect the platform's functionality. I have tried refreshing the page and clearing the browser cache, but the problem remains. Could you please look into this misalignment and provide guidance or a solution?",access_and_accounts,medium,tobi_bueck_seed,seed_26c9d218aff970d3,,
+val,tkt_02455,Helpdesk request: Please enable read access to the Q4 shared drive folder for three Customer Success reviewers.,access_and_accounts,low,paraphrase_augmented,aug_cluster_0050,,
+val,tkt_02511,"Detected Unauthorized Access to Hospital System Following Phishing Incident
+
+There was an unauthorized access attempt on the hospital's system, triggered by a phishing incident. Security protocols have been activated, and user access logs have been audited.",access_and_accounts,low,tobi_bueck_seed,seed_c4e4398a32544e0d,,
+val,tkt_02532,"Hello Support,
+
+This started after this morning's maintenance window at the Toronto branch site and impacts daily workflows. Specifically: HTML images inside internal HR newsletter emails fail to load automatically on managed MacBook Pro M3 clients.",email,medium,paraphrase_augmented,aug_cluster_0025,,
+val,tkt_02206,Hi IT — I would like to opt our Data Science alias out of weekly automated digest notifications from the mail portal.,email,low,paraphrase_augmented,aug_cluster_0011,,
+val,tkt_02480,Hi IT — Microsoft 365 Exchange transport service outage halted all automated alert and customer notification emails globally.,email,critical,paraphrase_augmented,aug_cluster_0044,,
+val,tkt_02204,"Configuration Enhancement Requests
+
+Dear Customer Support Team,
+
+I hope this message finds you well. I am reaching out to request assistance with several configuration adjustments and integrations that are vital for improving our workflow efficiency and strengthening collaboration across departments.
+
+Firstly, I require updates to the Outlook 2021 setup to better meet our current communication needs. This includes configuring shared calendars, refining email rules, and adding relevant plugins to facilitate more seamless team interactions.
+
+Furthermore, I am interested in implementing new solutions.",email,high,tobi_bueck_seed,seed_4b1dab7ea4ccf5e4,,
+val,tkt_02328,"Security Concern with QNAP NAS
+
+Drafting a report regarding an incident at a healthcare organization where unauthorized access to data on the QNAP NAS occurred. The problem might be linked to an outdated MongoDB vulnerability. Attempts to update the firmware and reset passwords have not resolved the issue. We would be grateful for assistance in addressing this promptly to avoid potential data breaches.",hardware,medium,tobi_bueck_seed,seed_1ccfdbf0582d36a7,,
+val,tkt_02575,"Hello IT Support Team,
+
+This started after this morning's maintenance window at the Austin HQ site and impacts daily workflows. Specifically: Primary NAS chassis at Toronto branch flagged two failed drive bays simultaneously with degraded RAID.",hardware,critical,paraphrase_augmented,aug_cluster_0084,,
+val,tkt_02447,"Request for assistance in enhancing the compatibility of the Corsair Dark Core RGB Pro SE mouse with macOS applications for project management SaaS. The current integration is causing issues with the mouse's functionality, particularly with scrolling and clicking. A software update or patch is requested to resolve this issue. The Corsair Dark Core RGB Pro SE mouse is a high-performance gaming mouse, and improved compatibility with project management SaaS applications would be highly beneficial.",hardware,medium,tobi_bueck_seed,seed_8c7dae8379b20906,,
+val,tkt_02649,"Login Problems with Windows 10
+
+Dear Customer Support,
+
+I am facing difficulties when trying to access my Windows 10 Pro device. Each login attempt results in the system either becoming unresponsive or showing an error message that blocks access. I have rebooted several times and verified that my keyboard functions correctly, but the issue remains. This problem is significantly affecting my productivity as I cannot reach my files or applications. Could you please help me resolve this login issue as soon as possible? Here are the troubleshooting steps I have tried.",hardware,medium,tobi_bueck_seed,seed_628d9f3aff024191,,
+val,tkt_02244,"We are encountering connectivity problems with the SaaS project management tool on my iMac, which might be related to network instability with the Google Nest Wifi Router. After attempting to restart and clear the cache, the issues still persist.",network,medium,tobi_bueck_seed,seed_b5e02ddf6c1e0b6a,,
+val,tkt_02472,Site-to-site IPsec tunnel between Berlin hub and AWS us-east-1 experiences intermittent packet drops.,network,medium,paraphrase_augmented,aug_cluster_0108,,
+val,tkt_02415,"Immediate Help Needed for Wi-Fi Mesh Network Connectivity Issues
+
+Dear Customer Support Team,
+
+I hope this message reaches you well. I am urgently seeking assistance due to ongoing Wi-Fi connectivity problems with my mesh network system. Despite carefully following the installation guidelines, my connection often drops, and the signal strength varies significantly between different nodes.
+
+These disruptions are severely affecting my ability to work from home and perform daily online tasks. I have attempted to restart the mesh device multiple times.",network,high,tobi_bueck_seed,seed_7292c29a7eecf5de,,
+val,tkt_02526,"Concern About Hospital IT System
+
+Hello Customer Support, I am contacting you because I have discovered a suspected data breach on our hospital's IT system. This issue may be attributable to out-of-date RAID-Controller firmware. Although I have already attempted to reboot the Aruba switch, update the iOS, and review the GitHub logs, the problem still seems to be present. I kindly ask that you investigate this situation promptly and offer a solution to prevent further breaches. Please inform me if you require any more details from me. Thank you for swiftly addressing this issue.",network,medium,tobi_bueck_seed,seed_d955a3a158b68b6e,,
+val,tkt_02403,"Database Synchronization Problem
+
+The MySQL and Cassandra 4.0 databases are experiencing sporadic failures that impact data synchronization due to elevated Terraform deployment activity. I have restarted the IBM Cloud instances VPN-Router and reviewed the logs, but the issue persists.",network,high,tobi_bueck_seed,seed_4f36002b755c7aed,,
+val,tkt_02380,"Concerns About Data Integration
+
+The financial firm's data analytics platform is facing integration challenges with multiple software products. These issues may have arisen from recent updates or configuration changes. We have already restarted the applications and checked the network connectivity, but these steps have not resolved the problem. The issue is causing delays in daily operations and affecting our ability to make informed decisions. We would greatly appreciate your assistance in resolving this matter as soon as possible. Please let us know if you need any more information.",network,medium,tobi_bueck_seed,seed_f664e88dd301613a,,
+val,tkt_02622,"Report on Data Breach with Netgear Nighthawk Mesh Wi-Fi 6 System
+
+Hello Customer Support,
+I am contacting you regarding a serious data breach involving my Netgear Nighthawk Mesh Wi-Fi 6 System. The breach has exposed sensitive patient data and I believe it is due to a weak Wi-Fi encryption issue. I have attempted to resolve the problem by restarting the device, but this has not been effective.
+I would be very grateful if you could offer guidance on securing my network and preventing future breaches. Could you also advise on any additional steps I should take to safeguard my data?
+Thank you for your swift response to this matter.
+Best regards,
+[Your Name]",network,critical,tobi_bueck_seed,seed_1e40f591adb3ada1,,
+val,tkt_02495,"Request for Support with Campaign Performance Issues
+
+Dear Customer Support,
+
+Our marketing firm is currently experiencing subpar results with our advertising efforts across several items, including LED displays and headsets. We believe the main problem might be ineffective audience targeting or the creative materials employed. To address this, we modified the target groups and updated the ad visuals for testing, which led to noticeable improvements. We would value your expertise in identifying possible causes and suggesting strategies to further optimize our campaigns.",other,low,tobi_bueck_seed,seed_d43e47d372a9a658,,
+val,tkt_02363,"Dear Customer Support,
+
+I am reaching out to inquire about practices involving the use of H2O.ai with Oracle Database 19c to enhance brand growth through digital marketing strategies. I am particularly interested in understanding the tools employed to analyze customer behavior, monitor engagement, and improve marketing campaigns.
+
+Could you please provide detailed insights on the following topics:
+1. Data Integration: How can customer data from various sources be integrated into Oracle Database 19c, and what are the advantages of using H2O.ai for data analysis?
+2. Predictive Analytics: (please specify the remaining topics if provided)
+
+Thank you.",other,medium,tobi_bueck_seed,seed_ee8985075757a4a9,,
+val,tkt_02521,"The marketing agency's digital strategies have not succeeded in enhancing brand visibility. Initial analysis pointed to ineffective campaign targeting. Various strategies were tested but showed no significant engagement increases. No success so far; however, the campaign data is being reviewed and adjustments to messaging are planned to boost brand visibility and engagement.",other,medium,tobi_bueck_seed,seed_437a1ff4c645db5c,,
+val,tkt_02446,"Dear Customer Support,
+
+I am reaching out to inquire about best practices for utilizing H2O.ai with Oracle Database 19c to drive brand growth through digital marketing strategies. I am particularly interested in understanding the tools used to analyze customer behavior, monitor engagement, and enhance marketing campaigns.
+
+Could you provide detailed insights on the following topics:
+1. Data Integration: How can customer data from various sources be integrated with Oracle Database 19c, and what are the benefits of using H2O.ai for data analysis?
+2. Predictive Analytics: (content incomplete, please specify if needed)
+
+Thank you.",other,medium,tobi_bueck_seed,seed_63c6b6322f3f5798,,
+val,tkt_02332,"Hello Support,
+
+This started after this morning's maintenance window at the Berlin hub site and impacts daily workflows. Specifically: Compliance audit requires signed Q3 procurement approval records before 5 PM today.",other,high,paraphrase_augmented,aug_cluster_0101,,
+val,tkt_02280,"Hi Helpdesk,
+
+Compliance audit requires signed Q3 procurement approval records before 5 PM today. We tried restarting the client and checking local settings on iPhone 15, but the issue persists for Data Science.
+
+Please advise on next steps.",other,high,paraphrase_augmented,aug_cluster_0101,,
+val,tkt_02473,"Problem with ClickUp Payment Process
+
+The user is unable to process their ClickUp subscription payment due to a billing system error indicating insufficient funds. They have attempted to update their payment information and contacted their payment provider, but the issue still persists. The user requires assistance to resolve the problem and continue using the ClickUp services.",other,medium,tobi_bueck_seed,seed_a975ae489e705f9b,,
+val,tkt_02483,"Investment Returns Discrepancy
+
+I am contacting you to report a variance in the returns from my investments. The actual returns differ from the forecasted returns. Despite restarting the system and reviewing the data feeds, the issue continues. I believe the accuracy of the data analysis model might be compromised. Please look into this matter promptly and furnish me with a resolution. It would be greatly helpful if you could offer guidance on how to address this situation.",other,low,tobi_bueck_seed,seed_53023d785dba89a2,,
+val,tkt_02509,"Optimizing Data Analytics for Financial Firms
+
+Hello Customer Support, I am seeking detailed information on data analytics solutions that can enhance investment optimization for financial firms. Could you provide specific tools and techniques that you offer? I would greatly appreciate it if you could also share some case studies or examples of successful implementations. Thank you for your assistance, and I look forward to hearing back soon.",other,low,tobi_bueck_seed,seed_4f74896cddac68da,,
+val,tkt_02225,"Enhancing Data Analytics Services
+
+Seeking assistance to optimize data analytics investment strategies. Could you provide more details on the tools and techniques you use to offer support in this area? I would greatly appreciate any information you can share on this topic.",other,high,tobi_bueck_seed,seed_f0d33213b328e855,,
+val,tkt_02522,"Report on Integration Snag Between Monday.com and SAP ERP
+
+I am contacting you to report an integration failure between Monday.com and SAP ERP. It might be due to a mismatch in the API versions. I have already tried to resolve the issue by restarting the systems, reviewing logs, and confirming credentials, yet the problem still exists. I would greatly appreciate your help in addressing this matter promptly.",software,medium,tobi_bueck_seed,seed_b748833deab210b5,,
+val,tkt_02355,"Support Needed for Recording Upload Issues
+
+Hello, I am encountering difficulties in uploading screen recordings to our project management platform, and I have attempted to resolve the issue by restarting my device, checking my network, and updating CCleaner but to no avail. I believe the problem could be linked to dependencies or software versions not being updated. I would be very grateful for any advice or assistance you could offer to fix this. If there are additional steps I need to take or more details you require, please let me know. I eagerly await your response and solution to this problem.",software,medium,tobi_bueck_seed,seed_b5c571bed4a30e77,,
+val,tkt_02367,"Problem with Data Analytics Report
+
+Customer Support, there's an issue with the data analytics report. The report generates correctly, but I've tried troubleshooting without success. The problem might be related to a data integration error or software compatibility issue. I've restarted the affected applications and verified the data connections, but the issue still persists. I would greatly appreciate your assistance in resolving this matter as soon as possible. Please let me know if you require any additional information.",software,low,tobi_bueck_seed,seed_123750830ba165c8,,
+val,tkt_02467,"Urgent Attention Required for Critical Outage Impacting Data Analytics Systems
+
+A critical outage has affected our data analytics systems, likely due to recent software updates and network disruptions.",software,critical,tobi_bueck_seed,seed_db8604b88e327729,,
+val,tkt_02583,"Enquiry Regarding API Integration for Project Management SaaS
+
+Customer Support, we are writing to inquire about the API integration capabilities of your project management SaaS platform. Could you please provide us with detailed information on the types of APIs that are supported, the data that can be integrated, and any specific requirements or restrictions for the integration process? We would greatly appreciate it if you could also provide us with documentation resources that would help us with the integration process. We look forward to your prompt assistance as this matter is of great importance to us. We are eagerly awaiting your response.",software,high,tobi_bueck_seed,seed_c2b7a20fdde2e104,,
+val,tkt_02555,"Support Required for Encryption Delays
+
+Encryption delays suddenly occurred. Possibly due to outdated software, I have restarted systems and verified configurations.",software,low,tobi_bueck_seed,seed_9af1c597dc529a09,,
+val,tkt_02234,"Seeking Assistance with Integration Procedures
+
+Dear Customer Support, I am reaching out to request comprehensive guidelines for integrating GitHub, Microsoft Word, and Salesforce CRM into our scalable SaaS platform. I am eager to understand how these tools can be seamlessly incorporated to improve workflow efficiency. Could you please provide detailed, step-by-step instructions for each integration? Additionally, I would appreciate any supplementary resources that could facilitate a smooth onboarding process. I am also interested in learning about any potential limitations or issues that might arise during integration so I can prepare accordingly.",software,high,tobi_bueck_seed,seed_3537fa3b3c774408,,
+val,tkt_02654,"Compatibility Issue
+
+Dear Customer Support,
+
+I am writing to report a problem related to device incompatibility with healthcare software systems. Recently, I tried to connect a device with various healthcare software platforms but faced ongoing issues that hinder proper operation. Despite adhering to the recommended setup procedures and updating the device firmware to the latest version, the software does not recognize or communicate with the device effectively.
+
+This incompatibility affects my ability to use essential healthcare applications that are crucial for my needs.",software,medium,tobi_bueck_seed,seed_cc56785b488940e2,,
+val,tkt_02543,"Dear Customer Support, I hope this message finds you well. I am reaching out to inform you about a problem we are experiencing with our data encryption. The system has suddenly stopped working, and we believe it could be because of an old software patch. We have attempted to restart our servers and reviewed our configuration files, but the issue remains unresolved. We would be grateful if you could help us address this. If possible, could you provide steps on how to update the software patch or suggest any other viable solutions? Thank you for your assistance. Sincerely, [Your Name]",software,high,tobi_bueck_seed,seed_e7615e9c8a2b93c6,,
+val,tkt_02314,"Problems with Syncing Airtable and JIRA
+
+I am encountering sync difficulties with the Airtable and JIRA integrations. It is possible that outdated API connections are the cause. Despite restarting services and verifying credentials, the problem remains unresolved. Your support in addressing this issue would be greatly appreciated. Please advise if there are any specific details you require from me to diagnose the problem. I look forward to your response.",software,medium,tobi_bueck_seed,seed_25f1f0da0d621922,,
+val,tkt_02278,"Integration Options for Project Management with SAP ERP and Git
+
+I am contacting you to request details on integration methods for project management between SAP ERP and Git. Our organization uses SAP ERP for enterprise resource planning and Git for version control, yet we are facing difficulties in aligning these systems. Could you offer information on the available integration solutions, such as APIs, plugins, or third-party tools? Our goal is to optimize our project management and enhance teamwork. I would be grateful for any advice or suggestions you can share regarding this matter.",software,medium,tobi_bueck_seed,seed_eb58284ca1918ad8,,
+val,tkt_02264,"Dear Customer Support, users are facing frequent crashes while using the project management tool. This issue might be due to compatibility problems with recent software updates. Despite our efforts to resolve it, such as reinstalling the application, clearing the cache, and updating dependencies, the problem continues. We kindly request your assistance in identifying the root cause and providing a solution to ensure seamless functionality across all platforms.",software,medium,tobi_bueck_seed,seed_52bd6f3975bb40f9,,
+val,tkt_02213,"Software Crashes During Data Analysis Sessions
+
+Facing issues with the software crashing during data analysis. System rebooted and updates verified.",software,medium,tobi_bueck_seed,seed_acd832fc55cd225f,,
+val,tkt_02417,"Customer Support team, I am reaching out to request enhancements to our data analytics tools in order to better optimize investments and provide more insightful data for informed decision-making. The current tools are quite limited and do not offer the necessary insights we need. I would like to see the integration of advanced features into our existing software products, as this would greatly improve the overall user experience and give us a competitive edge. I look forward to hearing back soon.",software,high,tobi_bueck_seed,seed_5ca94cb5113c6a9c,,
+val,tkt_02298,"Problem with Crash in Project Management Tool
+
+Our SaaS project management tool is encountering unexpected crashes during data processing, which might be related to a conflict between PostgreSQL 13 and Kaspersky Internet Security 2021. Adjusting security settings and optimizing database queries resolved the issue.",software,medium,tobi_bueck_seed,seed_40785c25c77d63e7,,
