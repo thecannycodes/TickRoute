@@ -52,3 +52,37 @@ def resolve_dtype(device: torch.device) -> torch.dtype:
     return torch.float32
 
 
+def sync_device(device: torch.device) -> None:
+    """Synchronize accelerator streams for accurate wall-clock latency measurements."""
+    if device.type == "cuda":
+        torch.cuda.synchronize()
+    elif device.type == "mps":
+        torch.mps.synchronize()
+
+
+def load_tokenizer(model_name_or_path: str) -> Any:
+    """Load tokenizer with left-padding configured for causal LM batch generation."""
+    tokenizer = AutoTokenizer.from_pretrained(model_name_or_path, use_fast=True)
+    if tokenizer.pad_token is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    tokenizer.padding_side = "left"
+    return tokenizer
+
+
+def load_base_model(
+    model_name: str,
+    device: torch.device,
+    dtype: torch.dtype | None = None,
+) -> Any:
+    """Load base causal language model onto the requested device."""
+    target_dtype = dtype or resolve_dtype(device)
+    model = AutoModelForCausalLM.from_pretrained(
+        model_name,
+        dtype=target_dtype,
+    )
+    model.to(device)
+    if model.config.pad_token_id is None and model.config.eos_token_id is not None:
+        model.config.pad_token_id = model.config.eos_token_id
+    return model
+
+
