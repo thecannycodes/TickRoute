@@ -1,0 +1,189 @@
+{
+  "num_examples": 465,
+  "parse_success_count": 422,
+  "parse_success_rate": 0.9075,
+  "strict_json_rate": 0.9075,
+  "parse_error_reasons": {
+    "invalid_category:security": 20,
+    "invalid_category:billing/procurement": 16,
+    "invalid_category:general inquiries": 6,
+    "invalid_category:calendar_sync": 1
+  },
+  "category_accuracy": 0.4151,
+  "category_macro_f1": 0.3433,
+  "priority_accuracy": 0.3333,
+  "priority_macro_f1": 0.2765,
+  "joint_exact_accuracy": 0.1785,
+  "category_per_class": {
+    "network": {
+      "precision": 0.6667,
+      "recall": 0.1892,
+      "f1": 0.2947,
+      "support": 74
+    },
+    "access_and_accounts": {
+      "precision": 0.5172,
+      "recall": 0.2586,
+      "f1": 0.3448,
+      "support": 58
+    },
+    "software": {
+      "precision": 0.41,
+      "recall": 0.9456,
+      "f1": 0.572,
+      "support": 147
+    },
+    "hardware": {
+      "precision": 0.85,
+      "recall": 0.425,
+      "f1": 0.5667,
+      "support": 40
+    },
+    "email": {
+      "precision": 1.0,
+      "recall": 0.1395,
+      "f1": 0.2449,
+      "support": 43
+    },
+    "other": {
+      "precision": 0.2857,
+      "recall": 0.0194,
+      "f1": 0.0364,
+      "support": 103
+    }
+  },
+  "priority_per_class": {
+    "low": {
+      "precision": 0.2149,
+      "recall": 0.26,
+      "f1": 0.2353,
+      "support": 100
+    },
+    "medium": {
+      "precision": 0.465,
+      "recall": 0.3782,
+      "f1": 0.4171,
+      "support": 193
+    },
+    "high": {
+      "precision": 0.3873,
+      "recall": 0.3767,
+      "f1": 0.3819,
+      "support": 146
+    },
+    "critical": {
+      "precision": 0.5,
+      "recall": 0.0385,
+      "f1": 0.0714,
+      "support": 26
+    }
+  },
+  "category_confusion_matrix": {
+    "labels": [
+      "network",
+      "access_and_accounts",
+      "software",
+      "hardware",
+      "email",
+      "other"
+    ],
+    "matrix": [
+      [
+        14,
+        7,
+        48,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        15,
+        27,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        139,
+        3,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        20,
+        17,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        25,
+        0,
+        6,
+        5
+      ],
+      [
+        0,
+        1,
+        80,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "priority_confusion_matrix": {
+    "labels": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "matrix": [
+      [
+        26,
+        36,
+        29,
+        0
+      ],
+      [
+        54,
+        73,
+        49,
+        0
+      ],
+      [
+        35,
+        43,
+        55,
+        1
+      ],
+      [
+        6,
+        5,
+        9,
+        1
+      ]
+    ]
+  },
+  "latency": {
+    "mean_ms": 271.71,
+    "median_ms": 256.7,
+    "p95_ms": 322.0
+  },
+  "model_name": "Base model, prompted (Qwen/Qwen2.5-0.5B-Instruct)",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "split": "val",
+  "device": "mps",
+  "params": {
+    "total_params": 494032768,
+    "trainable_params": 494032768,
+    "trainable_pct": 100.0
+  }
+}
