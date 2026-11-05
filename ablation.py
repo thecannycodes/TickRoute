@@ -109,3 +109,28 @@ def run_ablation(
     return summary
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run LoRA rank ablation (r = 4, 8, 16, 32).")
+    parser.add_argument("--config", type=Path, default=Path("configs/lora_default.json"))
+    parser.add_argument("--ranks", type=int, nargs="+", default=None)
+    parser.add_argument("--train-path", type=Path, default=Path("data/processed/train.jsonl"))
+    parser.add_argument("--val-path", type=Path, default=Path("data/processed/val.jsonl"))
+    parser.add_argument("--out-dir", type=Path, default=Path("outputs"))
+    parser.add_argument("--device", default="auto")
+    parser.add_argument("--skip-existing", action="store_true")
+    args = parser.parse_args()
+
+    summary = run_ablation(
+        config_path=args.config,
+        ranks=args.ranks,
+        train_path=args.train_path,
+        val_path=args.val_path,
+        out_dir=args.out_dir,
+        device=args.device,
+        skip_existing=args.skip_existing,
+    )
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()
