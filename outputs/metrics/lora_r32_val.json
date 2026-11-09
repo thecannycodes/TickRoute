@@ -1,0 +1,194 @@
+{
+  "num_examples": 465,
+  "parse_success_count": 465,
+  "parse_success_rate": 1.0,
+  "strict_json_rate": 1.0,
+  "parse_error_reasons": {},
+  "category_accuracy": 0.9398,
+  "category_macro_f1": 0.9291,
+  "priority_accuracy": 0.5355,
+  "priority_macro_f1": 0.4239,
+  "joint_exact_accuracy": 0.5075,
+  "category_per_class": {
+    "network": {
+      "precision": 0.9853,
+      "recall": 0.9054,
+      "f1": 0.9437,
+      "support": 74
+    },
+    "access_and_accounts": {
+      "precision": 0.8382,
+      "recall": 0.9828,
+      "f1": 0.9048,
+      "support": 58
+    },
+    "software": {
+      "precision": 0.9177,
+      "recall": 0.9864,
+      "f1": 0.9508,
+      "support": 147
+    },
+    "hardware": {
+      "precision": 0.9429,
+      "recall": 0.825,
+      "f1": 0.88,
+      "support": 40
+    },
+    "email": {
+      "precision": 1.0,
+      "recall": 0.8605,
+      "f1": 0.925,
+      "support": 43
+    },
+    "other": {
+      "precision": 0.9899,
+      "recall": 0.9515,
+      "f1": 0.9703,
+      "support": 103
+    }
+  },
+  "priority_per_class": {
+    "low": {
+      "precision": 1.0,
+      "recall": 0.12,
+      "f1": 0.2143,
+      "support": 100
+    },
+    "medium": {
+      "precision": 0.4986,
+      "recall": 0.9067,
+      "f1": 0.6434,
+      "support": 193
+    },
+    "high": {
+      "precision": 0.5833,
+      "recall": 0.3836,
+      "f1": 0.4628,
+      "support": 146
+    },
+    "critical": {
+      "precision": 1.0,
+      "recall": 0.2308,
+      "f1": 0.375,
+      "support": 26
+    }
+  },
+  "category_confusion_matrix": {
+    "labels": [
+      "network",
+      "access_and_accounts",
+      "software",
+      "hardware",
+      "email",
+      "other"
+    ],
+    "matrix": [
+      [
+        67,
+        3,
+        3,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        57,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        145,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        5,
+        33,
+        0,
+        0
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        37,
+        0
+      ],
+      [
+        0,
+        0,
+        5,
+        0,
+        0,
+        98
+      ]
+    ]
+  },
+  "priority_confusion_matrix": {
+    "labels": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+    ],
+    "matrix": [
+      [
+        12,
+        81,
+        7,
+        0
+      ],
+      [
+        0,
+        175,
+        18,
+        0
+      ],
+      [
+        0,
+        90,
+        56,
+        0
+      ],
+      [
+        0,
+        5,
+        15,
+        6
+      ]
+    ]
+  },
+  "latency": {
+    "mean_ms": 66.16,
+    "median_ms": 63.41,
+    "p95_ms": 88.82
+  },
+  "tag": "lora_r32",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter_dir": "outputs/adapters/lora_r32",
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "split": "val",
+  "device": "mps",
+  "params": {
+    "total_params": 498358144,
+    "trainable_params": 4325376,
+    "trainable_pct": 0.8679
+  },
+  "single_ticket_latency_gpu": {
+    "n_samples": 15,
+    "device": "mps",
+    "mean_ms": 172.22,
+    "median_ms": 175.06,
+    "p95_ms": 184.99
+  }
+}
