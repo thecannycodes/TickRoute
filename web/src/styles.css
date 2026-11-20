@@ -1,0 +1,186 @@
+/* TickRoute Plain Dark Theme — Strictly Flat Colors, Zero Gradients */
+
+:root {
+  --bg-root: #090b0f;
+  --bg-panel: #11141b;
+  --bg-elevated: #171c25;
+  --bg-hover: #1e2531;
+  --border: #252d3a;
+  --border-strong: #344054;
+  --text-primary: #e8edf4;
+  --text-secondary: #9aa5b5;
+  --text-muted: #6c7788;
+  --accent-blue: #3b82f6;
+  --accent-blue-bg: #13223b;
+  --accent-green: #22c55e;
+  --accent-green-bg: #12291c;
+  --accent-amber: #eab308;
+  --accent-amber-bg: #2c240d;
+  --accent-red: #ef4444;
+  --accent-red-bg: #2d1417;
+  --accent-purple: #a855f7;
+  --accent-purple-bg: #241634;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-root);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background-color: var(--bg-root);
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+}
+
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #60a5fa;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.brand-subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.meta-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+
+.pill-green {
+  background-color: var(--accent-green-bg);
+  border-color: #1f5132;
+  color: var(--accent-green);
+}
+
+.pill-amber {
+  background-color: var(--accent-amber-bg);
+  border-color: #544314;
+  color: var(--accent-amber);
+}
+
+.pill-blue {
+  background-color: var(--accent-blue-bg);
+  border-color: #1f3f72;
+  color: #60a5fa;
+}
+
+.pill-red {
+  background-color: var(--accent-red-bg);
+  border-color: #5a2228;
+  color: var(--accent-red);
+}
+
+.pill-purple {
+  background-color: var(--accent-purple-bg);
+  border-color: #4b2472;
+  color: #c084fc;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-green {
+  background-color: var(--accent-green);
+}
+
+.dot-amber {
+  background-color: var(--accent-amber);
+}
+
+.nav-bar {
+  background-color: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+
+.nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
