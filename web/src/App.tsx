@@ -424,3 +424,347 @@ export default function App() {
           </>
         )}
 
+        {activeTab === "ablation" && (
+          <div className="card">
+            <div className="section-header">
+              <div>
+                <h2 className="section-title">LoRA Rank Ablation (r = 4, 8, 16, 32)</h2>
+                <p className="section-desc">
+                  Fixed alpha/r = 2.0, dropout = 0.05, targets = q_proj, k_proj, v_proj, o_proj, lr = 2e-4, seed = 42. Selected best on validation: r={bundle.ablation.best_rank}.
+                </p>
+              </div>
+            </div>
+
+            <FlatAblationSvg runs={bundle.ablation.runs} />
+
+            <div className="table-wrap" style={{ marginTop: "18px" }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Alpha</th>
+                    <th>Trainable Params</th>
+                    <th>% of Base</th>
+                    <th>Val Loss</th>
+                    <th>Val Cat Acc</th>
+                    <th>Val Cat F1</th>
+                    <th>Val Pri Acc</th>
+                    <th>Val Pri F1</th>
+                    <th>Train Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bundle.ablation.runs.map((r) => (
+                    <tr key={r.rank}>
+                      <td className="mono" style={{ fontWeight: 700 }}>
+                        r={r.rank} {r.rank === bundle.ablation.best_rank ? "★" : ""}
+                      </td>
+                      <td className="mono">{r.lora_alpha}</td>
+                      <td className="mono">{r.trainable_params.toLocaleString()}</td>
+                      <td className="mono">{r.trainable_pct.toFixed(3)}%</td>
+                      <td className="mono">{r.best_val_loss.toFixed(4)}</td>
+                      <td className="mono">{fmtPct(r.val_category_accuracy)}</td>
+                      <td className="mono" style={{ color: "#c084fc", fontWeight: 700 }}>
+                        {fmtPct(r.val_category_macro_f1)}
+                      </td>
+                      <td className="mono">{fmtPct(r.val_priority_accuracy)}</td>
+                      <td className="mono" style={{ color: "#22c55e", fontWeight: 700 }}>
+                        {fmtPct(r.val_priority_macro_f1)}
+                      </td>
+                      <td className="mono">{r.train_seconds.toFixed(0)}s</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "confusion" && selectedCmModel && (
+          <>
+            <div className="card">
+              <div className="section-header">
+                <div>
+                  <h2 className="section-title">Confusion Matrices & Per-Class Metrics</h2>
+                  <p className="section-desc">
+                    Discrete flat cell counts and row-normalized recall percentages on the held-out test set.
+                  </p>
+                </div>
+                <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                  {bundle.comparison.map((m, idx) => (
+                    <button
+                      key={m.tag}
+                      type="button"
+                      className={`btn ${selectedModelIdx === idx ? "active-toggle" : ""}`}
+                      onClick={() => setSelectedModelIdx(idx)}
+                    >
+                      {m.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    className={`btn ${cmDimension === "category" ? "active-toggle" : ""}`}
+                    onClick={() => setCmDimension("category")}
+                  >
+                    Category (6×6)
+                  </button>
+                  <button
+                    type="button"
+                    className={`btn ${cmDimension === "priority" ? "active-toggle" : ""}`}
+                    onClick={() => setCmDimension("priority")}
+                  >
+                    Priority (4×4)
+                  </button>
+                </div>
+              </div>
+
+              <FlatConfusionTable
+                data={
+                  cmDimension === "category"
+                    ? selectedCmModel.category_confusion_matrix
+                    : selectedCmModel.priority_confusion_matrix
+                }
+                title={`${selectedCmModel.label} — ${
+                  cmDimension === "category" ? "Category" : "Priority"
+                } Confusion Matrix (n=${selectedCmModel.num_examples})`}
+              />
+            </div>
+
+            <div className="card">
+              <h3 className="section-title" style={{ marginBottom: "12px" }}>
+                Per-Class Precision, Recall & F1 ({cmDimension === "category" ? "Category" : "Priority"})
+              </h3>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Class</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1 Score</th>
+                      <th>Support</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {Object.entries(
+                      cmDimension === "category"
+                        ? selectedCmModel.category_per_class
+                        : selectedCmModel.priority_per_class
+                    ).map(([cls, vals]) => (
+                      <tr key={cls}>
+                        <td className="mono" style={{ fontWeight: 600 }}>
+                          {cls}
+                        </td>
+                        <td className="mono">{fmtPct(vals.precision)}</td>
+                        <td className="mono">{fmtPct(vals.recall)}</td>
+                        <td className="mono" style={{ fontWeight: 700, color: "#60a5fa" }}>
+                          {fmtPct(vals.f1)}
+                        </td>
+                        <td className="mono">{vals.support}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeTab === "errors" && (
+          <div className="card">
+            <div className="section-header">
+              <div>
+                <h2 className="section-title">Error Analysis ({bundle.error_analysis.total_inspected} Misclassified Test Tickets)</h2>
+                <p className="section-desc">
+                  Manual audit of misclassified outputs from {bundle.error_analysis.model_tag}, grouped by root cause.
+                </p>
+              </div>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  className={`btn ${causeFilter === "all" ? "active-toggle" : ""}`}
+                  onClick={() => setCauseFilter("all")}
+                >
+                  All ({bundle.error_analysis.total_inspected})
+                </button>
+                {Object.entries(bundle.error_analysis.cause_counts).map(([cause, count]) => (
+                  <button
+                    key={cause}
+                    type="button"
+                    className={`btn ${causeFilter === cause ? "active-toggle" : ""}`}
+                    onClick={() => setCauseFilter(cause)}
+                  >
+                    {cause.replace(/_/g, " ")} ({count})
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              {filteredErrors.map((item) => (
+                <div
+                  key={item.id}
+                  style={{
+                    backgroundColor: "#090b0f",
+                    border: "1px solid #252d3a",
+                    borderRadius: "6px",
+                    padding: "14px",
+                  }}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: "10px", flexWrap: "wrap", marginBottom: "8px" }}>
+                    <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                      <span className="mono" style={{ fontWeight: 700 }}>
+                        {item.id}
+                      </span>
+                      <span className={CAUSE_BADGE_CLASS[item.cause] ?? "pill"}>
+                        {item.cause.replace(/_/g, " ")}
+                      </span>
+                      <span className="pill">
+                        Gold: {item.gold_category} / {item.gold_priority}
+                      </span>
+                      <span className="pill pill-red">
+                        Pred: {item.pred_category ?? "PARSE_ERR"} / {item.pred_priority ?? "PARSE_ERR"}
+                      </span>
+                    </div>
+                  </div>
+                  <div style={{ fontSize: "13px", color: "#e8edf4", marginBottom: "8px" }}>{item.text}</div>
+                  <div style={{ fontSize: "12.5px", color: "#9aa5b5" }}>
+                    <strong style={{ color: "#e8edf4" }}>Analysis:</strong> {item.explanation}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === "playground" && (
+          <div className="grid-2" style={{ marginTop: 0 }}>
+            <div className="card">
+              <div className="section-header">
+                <div>
+                  <h2 className="section-title">Live Ticket Routing Workbench</h2>
+                  <p className="section-desc">
+                    Compare zero-training few-shot prompting vs LoRA fine-tuned Qwen2.5-0.5B-Instruct.
+                  </p>
+                </div>
+              </div>
+
+              <label htmlFor="preset-select" style={{ display: "block", fontSize: "12px", color: "#9aa5b5", marginBottom: "6px" }}>
+                Held-Out Test Preset
+              </label>
+              <select
+                id="preset-select"
+                value={selectedPresetId}
+                onChange={(e) => {
+                  const found = bundle.sample_tickets.find((s) => s.id === e.target.value);
+                  if (found) handleSelectPreset(found);
+                }}
+                style={{ marginBottom: "12px" }}
+              >
+                {bundle.sample_tickets.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    [{s.id}] {s.gold_category} · {s.gold_priority} — {s.text.slice(0, 72)}...
+                  </option>
+                ))}
+              </select>
+
+              <label htmlFor="ticket-input" style={{ display: "block", fontSize: "12px", color: "#9aa5b5", marginBottom: "6px" }}>
+                Support Ticket Text
+              </label>
+              <textarea
+                id="ticket-input"
+                rows={7}
+                value={ticketText}
+                onChange={(e) => setTicketText(e.target.value)}
+                placeholder="Paste an IT support ticket subject and body..."
+              />
+
+              <div style={{ display: "flex", gap: "10px", alignItems: "center", marginTop: "12px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={handleClassify}
+                  disabled={isClassifying}
+                >
+                  {isClassifying ? "Running Inference..." : "Classify Ticket"}
+                </button>
+                <span style={{ fontSize: "12px", color: "#9aa5b5" }}>
+                  {apiLive
+                    ? "Connected to local FastAPI inference server."
+                    : "Static snapshot mode — select a preset or launch uvicorn server.py for custom text."}
+                </span>
+              </div>
+
+              {classifyError && (
+                <div className="pill pill-red" style={{ marginTop: "12px", display: "block", padding: "10px" }}>
+                  {classifyError}
+                </div>
+              )}
+            </div>
+
+            <div className="card">
+              <div className="section-header">
+                <div>
+                  <h2 className="section-title">Routing Output Comparison</h2>
+                  <p className="section-desc">Structured JSON predictions, validity checks, and measured latency.</p>
+                </div>
+              </div>
+
+              {!liveResults ? (
+                <div style={{ color: "#9aa5b5", fontSize: "13px" }}>
+                  Click <strong>Classify Ticket</strong> or choose a held-out preset to inspect predictions.
+                </div>
+              ) : (
+                <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                  {[
+                    { title: `LoRA Fine-Tuned (r=${bundle.ablation.best_rank})`, data: liveResults.lora },
+                    { title: "Prompted Baseline (Base Model)", data: liveResults.baseline },
+                  ].map(
+                    ({ title, data }) =>
+                      data && (
+                        <div
+                          key={title}
+                          style={{
+                            backgroundColor: "#090b0f",
+                            border: "1px solid #252d3a",
+                            borderRadius: "6px",
+                            padding: "14px",
+                          }}
+                        >
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px", gap: "8px", flexWrap: "wrap" }}>
+                            <strong style={{ fontSize: "13.5px" }}>{title}</strong>
+                            <span className="mono" style={{ fontSize: "12px", color: "#9aa5b5" }}>
+                              {data.latency_ms.toFixed(1)} ms ({data.device})
+                            </span>
+                          </div>
+                          <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "10px" }}>
+                            <span className="pill pill-blue">
+                              Category: <strong className="mono">{data.category ?? "PARSE_ERROR"}</strong>
+                            </span>
+                            <span className={PRIORITY_BADGE_CLASS[data.priority ?? "low"] ?? "pill"}>
+                              Priority: <strong className="mono">{data.priority ?? "PARSE_ERROR"}</strong>
+                            </span>
+                            <span className={`pill ${data.parse_ok ? "pill-green" : "pill-red"}`}>
+                              {data.parse_ok ? "Valid JSON" : `Parse Fail (${data.error_reason})`}
+                            </span>
+                          </div>
+                          <div className="code-block">{data.raw_output}</div>
+                        </div>
+                      )
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <span>TickRoute · Qwen/Qwen2.5-0.5B-Instruct + LoRA PEFT · Plain Dark Theme</span>
+          <span>Dataset Attribution: Tobi-Bueck/customer-support-tickets (CC-BY-NC-4.0)</span>
+        </div>
+      </footer>
+    </div>
+  );
+}
