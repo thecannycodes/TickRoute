@@ -1,0 +1,1237 @@
+{
+  "generated_at": "2026-12-02T18:06:34.250316+00:00",
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "dataset_stats": {
+    "seed": 42,
+    "seed_dataset": "Tobi-Bueck/customer-support-tickets",
+    "seed_license": "cc-by-nc-4.0",
+    "seed_near_duplicates_removed": 97,
+    "total_records": 3136,
+    "leakage_audit": {
+      "leakage_threshold": 0.8,
+      "pruned_from_val": 16,
+      "pruned_from_test": 12,
+      "exact_overlap_train_val": 0,
+      "exact_overlap_train_test": 0,
+      "exact_overlap_val_test": 0,
+      "post_prune_max_sim_val_train": 0.79,
+      "post_prune_max_sim_test_train": 0.7893,
+      "post_prune_max_sim_test_val": 0.7988
+    },
+    "audit_sample_size": 314,
+    "splits": {
+      "train": {
+        "count": 2203,
+        "categories": {
+          "network": 362,
+          "access_and_accounts": 262,
+          "software": 698,
+          "hardware": 184,
+          "email": 191,
+          "other": 506
+        },
+        "priorities": {
+          "low": 481,
+          "medium": 926,
+          "high": 696,
+          "critical": 100
+        },
+        "sources": {
+          "tobi_bueck_seed": 1813,
+          "paraphrase_augmented": 390
+        },
+        "avg_char_length": 390.1
+      },
+      "val": {
+        "count": 465,
+        "categories": {
+          "network": 74,
+          "access_and_accounts": 58,
+          "software": 147,
+          "hardware": 40,
+          "email": 43,
+          "other": 103
+        },
+        "priorities": {
+          "low": 100,
+          "medium": 193,
+          "high": 146,
+          "critical": 26
+        },
+        "sources": {
+          "tobi_bueck_seed": 388,
+          "paraphrase_augmented": 77
+        },
+        "avg_char_length": 399.9
+      },
+      "test": {
+        "count": 468,
+        "categories": {
+          "network": 78,
+          "access_and_accounts": 55,
+          "software": 146,
+          "hardware": 41,
+          "email": 42,
+          "other": 106
+        },
+        "priorities": {
+          "low": 101,
+          "medium": 199,
+          "high": 147,
+          "critical": 21
+        },
+        "sources": {
+          "tobi_bueck_seed": 388,
+          "paraphrase_augmented": 80
+        },
+        "avg_char_length": 388.2
+      }
+    }
+  },
+  "comparison": [
+    {
+      "num_examples": 468,
+      "parse_success_count": 431,
+      "parse_success_rate": 0.9209,
+      "strict_json_rate": 0.9188,
+      "parse_error_reasons": {
+        "invalid_category:security": 18,
+        "invalid_category:general inquiries": 6,
+        "invalid_category:billing/procurement": 11,
+        "invalid_category:documentation_requests": 1,
+        "invalid_category:security breach": 1
+      },
+      "category_accuracy": 0.4786,
+      "category_macro_f1": 0.4492,
+      "priority_accuracy": 0.3312,
+      "priority_macro_f1": 0.2504,
+      "joint_exact_accuracy": 0.1902,
+      "category_per_class": {
+        "network": {
+          "precision": 0.9167,
+          "recall": 0.4231,
+          "f1": 0.5789,
+          "support": 78
+        },
+        "access_and_accounts": {
+          "precision": 0.76,
+          "recall": 0.3455,
+          "f1": 0.475,
+          "support": 55
+        },
+        "software": {
+          "precision": 0.433,
+          "recall": 0.9521,
+          "f1": 0.5953,
+          "support": 146
+        },
+        "hardware": {
+          "precision": 0.9167,
+          "recall": 0.5366,
+          "f1": 0.6769,
+          "support": 41
+        },
+        "email": {
+          "precision": 1.0,
+          "recall": 0.1905,
+          "f1": 0.32,
+          "support": 42
+        },
+        "other": {
+          "precision": 0.1765,
+          "recall": 0.0283,
+          "f1": 0.0488,
+          "support": 106
+        }
+      },
+      "priority_per_class": {
+        "low": {
+          "precision": 0.1983,
+          "recall": 0.2376,
+          "f1": 0.2162,
+          "support": 101
+        },
+        "medium": {
+          "precision": 0.5276,
+          "recall": 0.4322,
+          "f1": 0.4751,
+          "support": 199
+        },
+        "high": {
+          "precision": 0.3147,
+          "recall": 0.3061,
+          "f1": 0.3103,
+          "support": 147
+        },
+        "critical": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        }
+      },
+      "category_confusion_matrix": {
+        "labels": [
+          "network",
+          "access_and_accounts",
+          "software",
+          "hardware",
+          "email",
+          "other"
+        ],
+        "matrix": [
+          [
+            33,
+            0,
+            37,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            19,
+            23,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            139,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            19,
+            22,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            12,
+            0,
+            8,
+            14
+          ],
+          [
+            0,
+            0,
+            91,
+            1,
+            0,
+            3
+          ]
+        ]
+      },
+      "priority_confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "matrix": [
+          [
+            24,
+            36,
+            31,
+            0
+          ],
+          [
+            42,
+            86,
+            59,
+            1
+          ],
+          [
+            53,
+            34,
+            45,
+            3
+          ],
+          [
+            2,
+            7,
+            8,
+            0
+          ]
+        ]
+      },
+      "latency": {
+        "mean_ms": 129.57,
+        "median_ms": 127.58,
+        "p95_ms": 144.19
+      },
+      "model_name": "Base model, prompted (Qwen/Qwen2.5-0.5B-Instruct)",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "split": "test",
+      "device": "mps",
+      "params": {
+        "total_params": 494032768,
+        "trainable_params": 494032768,
+        "trainable_pct": 100.0
+      },
+      "single_ticket_latency_gpu": {
+        "n_samples": 25,
+        "device": "mps",
+        "mean_ms": 213.26,
+        "median_ms": 211.36,
+        "p95_ms": 229.99
+      },
+      "single_ticket_latency_cpu": {
+        "n_samples": 15,
+        "device": "cpu",
+        "mean_ms": 679.01,
+        "median_ms": 677.22,
+        "p95_ms": 710.77
+      },
+      "tag": "baseline",
+      "label": "Base model, prompted"
+    },
+    {
+      "num_examples": 468,
+      "parse_success_count": 468,
+      "parse_success_rate": 1.0,
+      "strict_json_rate": 1.0,
+      "parse_error_reasons": {},
+      "category_accuracy": 0.9338,
+      "category_macro_f1": 0.9296,
+      "priority_accuracy": 0.5107,
+      "priority_macro_f1": 0.3799,
+      "joint_exact_accuracy": 0.4765,
+      "category_per_class": {
+        "network": {
+          "precision": 0.9863,
+          "recall": 0.9231,
+          "f1": 0.9536,
+          "support": 78
+        },
+        "access_and_accounts": {
+          "precision": 0.9245,
+          "recall": 0.8909,
+          "f1": 0.9074,
+          "support": 55
+        },
+        "software": {
+          "precision": 0.8931,
+          "recall": 0.9726,
+          "f1": 0.9311,
+          "support": 146
+        },
+        "hardware": {
+          "precision": 0.9722,
+          "recall": 0.8537,
+          "f1": 0.9091,
+          "support": 41
+        },
+        "email": {
+          "precision": 0.9286,
+          "recall": 0.9286,
+          "f1": 0.9286,
+          "support": 42
+        },
+        "other": {
+          "precision": 0.9524,
+          "recall": 0.9434,
+          "f1": 0.9479,
+          "support": 106
+        }
+      },
+      "priority_per_class": {
+        "low": {
+          "precision": 1.0,
+          "recall": 0.0297,
+          "f1": 0.0577,
+          "support": 101
+        },
+        "medium": {
+          "precision": 0.5113,
+          "recall": 0.794,
+          "f1": 0.622,
+          "support": 199
+        },
+        "high": {
+          "precision": 0.4932,
+          "recall": 0.4966,
+          "f1": 0.4949,
+          "support": 147
+        },
+        "critical": {
+          "precision": 0.625,
+          "recall": 0.2381,
+          "f1": 0.3448,
+          "support": 21
+        }
+      },
+      "category_confusion_matrix": {
+        "labels": [
+          "network",
+          "access_and_accounts",
+          "software",
+          "hardware",
+          "email",
+          "other"
+        ],
+        "matrix": [
+          [
+            72,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            49,
+            2,
+            0,
+            3,
+            1
+          ],
+          [
+            1,
+            0,
+            142,
+            0,
+            0,
+            3
+          ],
+          [
+            0,
+            1,
+            4,
+            35,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            39,
+            0
+          ],
+          [
+            0,
+            0,
+            5,
+            1,
+            0,
+            100
+          ]
+        ]
+      },
+      "priority_confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "matrix": [
+          [
+            3,
+            78,
+            20,
+            0
+          ],
+          [
+            0,
+            158,
+            41,
+            0
+          ],
+          [
+            0,
+            71,
+            73,
+            3
+          ],
+          [
+            0,
+            2,
+            14,
+            5
+          ]
+        ]
+      },
+      "latency": {
+        "mean_ms": 55.24,
+        "median_ms": 54.2,
+        "p95_ms": 65.86
+      },
+      "tag": "lora_r8",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter_dir": "outputs/adapters/lora_r8",
+      "lora_r": 8,
+      "lora_alpha": 16,
+      "split": "test",
+      "device": "mps",
+      "params": {
+        "total_params": 495114112,
+        "trainable_params": 1081344,
+        "trainable_pct": 0.2184
+      },
+      "single_ticket_latency_gpu": {
+        "n_samples": 25,
+        "device": "mps",
+        "mean_ms": 155.6,
+        "median_ms": 153.48,
+        "p95_ms": 172.77
+      },
+      "single_ticket_latency_cpu": {
+        "n_samples": 15,
+        "device": "cpu",
+        "mean_ms": 470.23,
+        "median_ms": 476.49,
+        "p95_ms": 524.24
+      },
+      "label": "LoRA compact (r=8)"
+    },
+    {
+      "num_examples": 468,
+      "parse_success_count": 465,
+      "parse_success_rate": 0.9936,
+      "strict_json_rate": 0.9936,
+      "parse_error_reasons": {
+        "invalid_category:display": 2,
+        "invalid_category:calendar": 1
+      },
+      "category_accuracy": 0.9551,
+      "category_macro_f1": 0.9475,
+      "priority_accuracy": 0.515,
+      "priority_macro_f1": 0.4269,
+      "joint_exact_accuracy": 0.5,
+      "category_per_class": {
+        "network": {
+          "precision": 1.0,
+          "recall": 0.9744,
+          "f1": 0.987,
+          "support": 78
+        },
+        "access_and_accounts": {
+          "precision": 0.9444,
+          "recall": 0.9273,
+          "f1": 0.9358,
+          "support": 55
+        },
+        "software": {
+          "precision": 0.9299,
+          "recall": 1.0,
+          "f1": 0.9637,
+          "support": 146
+        },
+        "hardware": {
+          "precision": 1.0,
+          "recall": 0.8293,
+          "f1": 0.9067,
+          "support": 41
+        },
+        "email": {
+          "precision": 0.9268,
+          "recall": 0.9048,
+          "f1": 0.9157,
+          "support": 42
+        },
+        "other": {
+          "precision": 0.9903,
+          "recall": 0.9623,
+          "f1": 0.9761,
+          "support": 106
+        }
+      },
+      "priority_per_class": {
+        "low": {
+          "precision": 0.7273,
+          "recall": 0.0792,
+          "f1": 0.1429,
+          "support": 101
+        },
+        "medium": {
+          "precision": 0.5169,
+          "recall": 0.7688,
+          "f1": 0.6182,
+          "support": 199
+        },
+        "high": {
+          "precision": 0.4932,
+          "recall": 0.4966,
+          "f1": 0.4949,
+          "support": 147
+        },
+        "critical": {
+          "precision": 0.7,
+          "recall": 0.3333,
+          "f1": 0.4516,
+          "support": 21
+        }
+      },
+      "category_confusion_matrix": {
+        "labels": [
+          "network",
+          "access_and_accounts",
+          "software",
+          "hardware",
+          "email",
+          "other"
+        ],
+        "matrix": [
+          [
+            76,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            51,
+            1,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            146,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            34,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            38,
+            0
+          ],
+          [
+            0,
+            0,
+            4,
+            0,
+            0,
+            102
+          ]
+        ]
+      },
+      "priority_confusion_matrix": {
+        "labels": [
+          "low",
+          "medium",
+          "high",
+          "critical"
+        ],
+        "matrix": [
+          [
+            8,
+            72,
+            20,
+            1
+          ],
+          [
+            0,
+            153,
+            43,
+            1
+          ],
+          [
+            3,
+            69,
+            73,
+            1
+          ],
+          [
+            0,
+            2,
+            12,
+            7
+          ]
+        ]
+      },
+      "latency": {
+        "mean_ms": 57.89,
+        "median_ms": 56.63,
+        "p95_ms": 67.95
+      },
+      "tag": "lora_r16",
+      "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "adapter_dir": "outputs/adapters/lora_r16",
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "split": "test",
+      "device": "mps",
+      "params": {
+        "total_params": 496195456,
+        "trainable_params": 2162688,
+        "trainable_pct": 0.4359
+      },
+      "single_ticket_latency_gpu": {
+        "n_samples": 25,
+        "device": "mps",
+        "mean_ms": 156.2,
+        "median_ms": 155.59,
+        "p95_ms": 171.56
+      },
+      "single_ticket_latency_cpu": {
+        "n_samples": 15,
+        "device": "cpu",
+        "mean_ms": 527.25,
+        "median_ms": 535.37,
+        "p95_ms": 595.36
+      },
+      "label": "LoRA fine-tuned (r=16, Best Rank)"
+    }
+  ],
+  "ablation": {
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "selection_metric": "val_combined_macro_f1",
+    "best_rank": 16,
+    "best_adapter_dir": "outputs/adapters/lora_r16",
+    "runs": [
+      {
+        "rank": 4,
+        "lora_alpha": 8,
+        "total_params": 494573440,
+        "trainable_params": 540672,
+        "trainable_pct": 0.1093,
+        "train_seconds": 967.54,
+        "best_val_loss": 0.10965,
+        "val_category_accuracy": 0.9075,
+        "val_category_macro_f1": 0.9,
+        "val_priority_accuracy": 0.5419,
+        "val_priority_macro_f1": 0.4062,
+        "val_joint_exact_accuracy": 0.4903,
+        "val_combined_macro_f1": 0.6531,
+        "val_parse_success_rate": 1.0,
+        "adapter_dir": "outputs/adapters/lora_r4"
+      },
+      {
+        "rank": 8,
+        "lora_alpha": 16,
+        "total_params": 495114112,
+        "trainable_params": 1081344,
+        "trainable_pct": 0.2184,
+        "train_seconds": 1064.41,
+        "best_val_loss": 0.10627,
+        "val_category_accuracy": 0.9161,
+        "val_category_macro_f1": 0.8998,
+        "val_priority_accuracy": 0.5634,
+        "val_priority_macro_f1": 0.5107,
+        "val_joint_exact_accuracy": 0.5075,
+        "val_combined_macro_f1": 0.7053,
+        "val_parse_success_rate": 1.0,
+        "adapter_dir": "outputs/adapters/lora_r8"
+      },
+      {
+        "rank": 16,
+        "lora_alpha": 32,
+        "total_params": 496195456,
+        "trainable_params": 2162688,
+        "trainable_pct": 0.4359,
+        "train_seconds": 937.45,
+        "best_val_loss": 0.09943,
+        "val_category_accuracy": 0.9527,
+        "val_category_macro_f1": 0.9414,
+        "val_priority_accuracy": 0.5699,
+        "val_priority_macro_f1": 0.5169,
+        "val_joint_exact_accuracy": 0.5333,
+        "val_combined_macro_f1": 0.7291,
+        "val_parse_success_rate": 1.0,
+        "adapter_dir": "outputs/adapters/lora_r16"
+      },
+      {
+        "rank": 32,
+        "lora_alpha": 64,
+        "total_params": 498358144,
+        "trainable_params": 4325376,
+        "trainable_pct": 0.8679,
+        "train_seconds": 907.96,
+        "best_val_loss": 0.09991,
+        "val_category_accuracy": 0.9398,
+        "val_category_macro_f1": 0.9291,
+        "val_priority_accuracy": 0.5355,
+        "val_priority_macro_f1": 0.4239,
+        "val_joint_exact_accuracy": 0.5075,
+        "val_combined_macro_f1": 0.6765,
+        "val_parse_success_rate": 1.0,
+        "adapter_dir": "outputs/adapters/lora_r32"
+      }
+    ]
+  },
+  "error_analysis": {
+    "model_tag": "lora_r16",
+    "total_inspected": 20,
+    "cause_counts": {
+      "ambiguous_text": 9,
+      "label_noise": 7,
+      "missing_context": 4
+    },
+    "cases": [
+      {
+        "id": "tkt_02674",
+        "text": "Reported Issue Impacting Several Products\n\nCreating a report regarding an incident impacting multiple items such as SQL Server, laptop, and peripherals. The system experienced an unexpected crash, possibly due to recent updates. After restarting the devices and verifying connections, the problem remains. The suspicion is that a system conflict may be causing the issue. Kindly assist in resolving this problem promptly. I would appreciate any guidance on troubleshooting and resolving the conflict. Thank you for your support.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "hardware",
+        "gold_priority": "low",
+        "pred_category": "software",
+        "pred_priority": "high",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"high\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Ticket mentions both SQL Server software updates and laptop/peripheral hardware ('SQL Server, laptop, and peripherals'); model prioritized software over hardware."
+      },
+      {
+        "id": "tkt_02693",
+        "text": "Support: After my name change in HRIS, my SSO username and Git email mismatch block access to internal tools.",
+        "source": "paraphrase_augmented",
+        "gold_category": "access_and_accounts",
+        "gold_priority": "medium",
+        "pred_category": "email",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"email\",\"priority\":\"medium\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Ticket combines an identity/SSO issue with 'Git email mismatch', causing the model to route to email instead of access_and_accounts."
+      },
+      {
+        "id": "tkt_02722",
+        "text": "Login Problem on Windows 10\n\nDear Customer Support,\n\nI'm facing difficulties when trying to access my Windows 10 Pro device. Each login attempt results in the system either hanging or displaying an error message that blocks access. I've rebooted several times and checked that my keyboard functions correctly, but the issue continues. This problem is significantly affecting my work since I can't open files or use applications. Could you please help me resolve this login issue as soon as possible? Here are some troubleshooting steps I've taken.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "hardware",
+        "gold_priority": "medium",
+        "pred_category": "access_and_accounts",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"access_and_accounts\",\"priority\":\"medium\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Ticket opens with 'Login Problem on Windows 10' and mentions checking keyboard hardware; model predicted access_and_accounts from login framing."
+      },
+      {
+        "id": "tkt_02793",
+        "text": "Quick ticket: External 27-inch Dell monitor flickers black every 5 minutes over DisplayPort from my Ubuntu 24.04 desktop.",
+        "source": "paraphrase_augmented",
+        "gold_category": "hardware",
+        "gold_priority": "medium",
+        "pred_category": null,
+        "pred_priority": null,
+        "parse_ok": false,
+        "raw_output": "{\"category\":\"display\",\"priority\":\"medium\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Monitor hardware ticket where the adapter emitted valid JSON syntax but leaked the out-of-schema synonym 'display' instead of 'hardware'."
+      },
+      {
+        "id": "tkt_02820",
+        "text": "Urgent Attention Needed for Unexpected Server Crashes\n\nDuring the night, unexpected server crashes were reported. It seems that insufficient bandwidth allocation might be the cause. Despite restarting the servers and reviewing the configuration settings, the problem still persists.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "network",
+        "gold_priority": "high",
+        "pred_category": "software",
+        "pred_priority": "high",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"high\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Ticket describes 'Unexpected Server Crashes' paired with 'insufficient bandwidth allocation'; model routed to software rather than network."
+      },
+      {
+        "id": "tkt_02861",
+        "text": "Request for Support with Lenovo ThinkPad X1 Carbon\n\nHello, I am reaching out to Lenovo Support regarding performance lag issues I am experiencing while running data analytics simulations with MATLAB R2021a on my Lenovo ThinkPad X1 Carbon. The laptop's specifications are as follows: Intel Core i7, 16GB RAM, and a 1TB SSD. I have already attempted to update the software, clear the cache, and adjust the power settings, but the issue still persists. This is impacting my productivity. Could you please assist me in resolving this issue?",
+        "source": "tobi_bueck_seed",
+        "gold_category": "hardware",
+        "gold_priority": "medium",
+        "pred_category": "software",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"medium\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Ticket mixes ThinkPad X1 Carbon hardware specs with MATLAB R2021a software performance lag; model routed to software."
+      },
+      {
+        "id": "tkt_02954",
+        "text": "Hello Support,\n\nMultiple users in Data Science flagged the same symptom earlier today; attached logs show code 550 5.7.1. Specifically: Calendar invites sent to external Google Workspace guests arrive as raw .ics attachments instead of native invites.",
+        "source": "paraphrase_augmented",
+        "gold_category": "email",
+        "gold_priority": "medium",
+        "pred_category": "software",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"medium\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Calendar .ics attachment issue referencing Google Workspace and SMTP code 550 5.7.1; model predicted software instead of email."
+      },
+      {
+        "id": "tkt_03027",
+        "text": "Support for MacOS Crashes\n\nWe are encountering recurring crashes on our Mac Workstation while using Sage Accounting and ClickUp. Even after restarting and reinstalling the software, the problem continues.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "hardware",
+        "gold_priority": "high",
+        "pred_category": "software",
+        "pred_priority": "high",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"high\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Ticket reports Mac Workstation crashes specifically while running Sage Accounting and ClickUp; model predicted software rather than hardware."
+      },
+      {
+        "id": "tkt_03081",
+        "text": "Hi Helpdesk,\n\nWorkaround attempts using web access did not resolve the problem for our Austin HQ staff. Specifically: Recurring executive all-hands calendar invitations vanished from 14 staff calendars after a delegate edit.",
+        "source": "paraphrase_augmented",
+        "gold_category": "email",
+        "gold_priority": "high",
+        "pred_category": null,
+        "pred_priority": null,
+        "parse_ok": false,
+        "raw_output": "{\"category\":\"calendar\",\"priority\":\"high\"}",
+        "cause": "ambiguous_text",
+        "explanation": "Calendar invitation disappearance ticket where the adapter emitted out-of-schema 'calendar' instead of 'email' (1 of 3 test parse failures)."
+      },
+      {
+        "id": "tkt_02757",
+        "text": "Support Request for Keras on Azure\n\nCustomer requires assistance with integrating Keras for data analysis on Microsoft Azure. Could you please provide detailed, step-by-step instructions on how to set up and utilize Keras for Azure-based data analytics? Additional resources or documentation to streamline the process would be highly appreciated. Thank you for your time and support. I look forward to your prompt response.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "other",
+        "gold_priority": "high",
+        "pred_category": "software",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"medium\"}",
+        "cause": "label_noise",
+        "explanation": "Seed ticket from non-IT queue labeled 'other' despite explicitly requesting Azure/Keras data-analytics setup instructions; model prediction ('software') is semantically cleaner."
+      },
+      {
+        "id": "tkt_02828",
+        "text": "Inquiry on Norton 360 Security Features\n\nDear Customer Support, I hope this message finds you well. I am interested in understanding the digital strategies that integrate Norton 360 with additional products to improve its security features. Particularly, I am keen on knowing how Norton 360 can be paired with other software to offer a more extensive security solution. This includes details on any enhancements to the antivirus, firewall, and password management functionalities of Norton 360. My goal is to establish a strong security system that can defend my devices and information against diverse threats such as malware, phishing, and ransomware. Please share any pertinent information or advice you may have on this topic. Furthermore, could you also inform me about the specific system requirements and potential compatibility issues that I need to consider when integrating Norton 360 with other products? I look forward to your response and to exploring the ways Norton 360 can be integrated with other products to enhance my security. Thank you for your help, and I remain excited about the possibilities of elevating my security with Norton 360.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "network",
+        "gold_priority": "critical",
+        "pred_category": "software",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"medium\"}",
+        "cause": "label_noise",
+        "explanation": "Pre-sales inquiry about Norton 360 features was tagged network/critical by keyword rules ('firewall', 'ransomware'), whereas the text is an informational software question."
+      },
+      {
+        "id": "tkt_02842",
+        "text": "Problem with System Access\n\nCustomer Support, \n\nAn unauthorized access alert was triggered on the hospital system. It might have occurred due to a recent software update. We have reviewed the user access logs and restarted the affected servers, but the issue still persists. The alert was triggered at 3:00 in the morning, and our team has been working to resolve it since then. We have also checked the system for malware and viruses, but none were found. We are concerned that this may be a complex issue that requires additional support to resolve. Could you please provide more details about the recent software update?",
+        "source": "tobi_bueck_seed",
+        "gold_category": "access_and_accounts",
+        "gold_priority": "low",
+        "pred_category": "software",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"medium\"}",
+        "cause": "label_noise",
+        "explanation": "Unauthorized access alert at 03:00 AM was upstream-labeled 'low' priority and asked about a software update; model routed to software/medium."
+      },
+      {
+        "id": "tkt_02918",
+        "text": "Problem with Integration Utilities\n\nTo Customer Support, I am contacting you to detail an issue with integrating several tools into our system. The integration has stopped functioning properly, and we suspect this may be due to recent adjustments to the API. Despite our efforts to correct this by restarting our services and reviewing our logs, the problem still exists. We would be grateful for your help in addressing this as quickly as possible. Could you please request any further information or actions from us that are needed to solve this issue? Thank you for your understanding and cooperation. Sincerely, [Your Name]",
+        "source": "tobi_bueck_seed",
+        "gold_category": "other",
+        "gold_priority": "low",
+        "pred_category": "software",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"medium\"}",
+        "cause": "label_noise",
+        "explanation": "API integration utilities bug was mapped to 'other' via its upstream queue; model's 'software' prediction aligns better with the ticket text."
+      },
+      {
+        "id": "tkt_03055",
+        "text": "Report of Unexpected Crash in Digital Campaign Platform\n\nCustomer Support has documented an unexpected crash in the digital campaign platform. The crash happened suddenly without prior warning. It is suspected that software conflicts or overload may be the cause. The team has tried to resolve the problem by restarting systems and updating relevant products, but these efforts have not yet succeeded. We are concerned about the potential disruption to marketing activities and urgently request assistance to resolve this issue. Could you please investigate the problem and suggest a solution?",
+        "source": "tobi_bueck_seed",
+        "gold_category": "other",
+        "gold_priority": "medium",
+        "pred_category": "software",
+        "pred_priority": "high",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"high\"}",
+        "cause": "label_noise",
+        "explanation": "Crash in a digital campaign platform was mapped to 'other' due to marketing cues despite describing a technical application crash."
+      },
+      {
+        "id": "tkt_02703",
+        "text": "Query on Email Support\n\nConcerning Customer Support, there has been an unexpected service outage impacting several products, including Outlook Redis 6.2. This may have arisen from server overload during a peak usage period. After attempting a restart, the affected services are being monitored, but the traffic issue continues. Our team is currently investigating the cause and working on a solution. Please let us know if there are additional steps you have taken to resolve the issue.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "email",
+        "gold_priority": "low",
+        "pred_category": "email",
+        "pred_priority": "high",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"email\",\"priority\":\"high\"}",
+        "cause": "label_noise",
+        "explanation": "Upstream seed marked an ongoing multi-product Outlook outage as 'low' priority; model predicted 'high' priority from outage severity cues."
+      },
+      {
+        "id": "tkt_02709",
+        "text": "Report on Service Interruption\n\nA service outage happened, impacting several applications, such as Outlook and GitHub, which has affected user access. This might be due to server misconfigurations following a recent software update. Services have been restarted, caches cleared, and connectivity checked, but the issue still persists. Further investigation is needed to resolve the problem.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "email",
+        "gold_priority": "low",
+        "pred_category": "email",
+        "pred_priority": "critical",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"email\",\"priority\":\"critical\"}",
+        "cause": "label_noise",
+        "explanation": "Upstream seed marked a persistent Outlook/GitHub service interruption as 'low' priority; model predicted 'critical' from outage text."
+      },
+      {
+        "id": "tkt_02895",
+        "text": "Challenge with System Efficiency\n\nSeeking assistance",
+        "source": "tobi_bueck_seed",
+        "gold_category": "other",
+        "gold_priority": "low",
+        "pred_category": "software",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"medium\"}",
+        "cause": "missing_context",
+        "explanation": "Terse 5-word stub ('Challenge with System Efficiency / Seeking assistance') lacks enough domain or urgency context for reliable routing."
+      },
+      {
+        "id": "tkt_02671",
+        "text": "Report on Connectivity Problems\n\nDear customer support, I am encountering intermittent connectivity issues with the project management SaaS application. Despite efforts to monitor server performance and clear my cache, the problems continue. I suspect network instability or high server load might be the cause. Could you please look into this and provide a solution to resolve the issue?",
+        "source": "tobi_bueck_seed",
+        "gold_category": "software",
+        "gold_priority": "low",
+        "pred_category": "software",
+        "pred_priority": "high",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"software\",\"priority\":\"high\"}",
+        "cause": "missing_context",
+        "explanation": "Intermittent SaaS connectivity ticket omits user count and SLA deadline; model escalated priority to 'high' while gold label is 'low'."
+      },
+      {
+        "id": "tkt_02688",
+        "text": "Issue with Signal Subscription Charges\n\nI'm facing a billing problem with my Signal subscription, as there are repeated charges that may stem from an incorrect account synchronization. I have rebooted the service and reviewed my payment record, but the issue is still there. Could you please investigate and help resolve this as soon as possible?",
+        "source": "tobi_bueck_seed",
+        "gold_category": "other",
+        "gold_priority": "high",
+        "pred_category": "other",
+        "pred_priority": "medium",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"other\",\"priority\":\"medium\"}",
+        "cause": "missing_context",
+        "explanation": "Duplicate subscription charge ticket lacks account tier/financial threshold context needed to distinguish 'medium' vs 'high' urgency."
+      },
+      {
+        "id": "tkt_02701",
+        "text": "Unusually High Invoice Inquiry\n\nI recently received an invoice with an unexpectedly high amount for digital tools. Having reviewed my previous invoices and contacted support, I believe there may be an error in my subscription details. I urgently require assistance in addressing this discrepancy to prevent further billing issues.",
+        "source": "tobi_bueck_seed",
+        "gold_category": "other",
+        "gold_priority": "medium",
+        "pred_category": "other",
+        "pred_priority": "high",
+        "parse_ok": true,
+        "raw_output": "{\"category\":\"other\",\"priority\":\"high\"}",
+        "cause": "missing_context",
+        "explanation": "Customer wrote 'urgently require assistance' on a billing discrepancy, prompting 'high' prediction when internal SLA labeled it 'medium'."
+      }
+    ]
+  },
+  "sample_tickets": [
+    {
+      "id": "tkt_02669",
+      "text": "Alteryx Support Inquiry\n\nLooking to seek guidance on utilizing Alteryx for optimizing investment analytics within financial operations. Could you provide detailed instructions and resources to help us get started with the process? We are particularly interested in learning how to leverage Alteryx's data manipulation and analysis capabilities to inform investment decisions and improve overall financial performance.",
+      "gold_category": "other",
+      "gold_priority": "medium",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "medium",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"medium\"}",
+      "baseline_latency_ms": 133.86,
+      "lora_pred_category": "other",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"other\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02670",
+      "text": "Security concern in hospital information systems\n\nA healthcare organization encountered unauthorized access attempts, potentially due to obsolete security protocols.",
+      "gold_category": "access_and_accounts",
+      "gold_priority": "medium",
+      "baseline_pred_category": null,
+      "baseline_pred_priority": null,
+      "baseline_raw": "{\"category\":\"security\",\"priority\":\"high\"}",
+      "baseline_latency_ms": 133.86,
+      "lora_pred_category": "access_and_accounts",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"access_and_accounts\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02671",
+      "text": "Report on Connectivity Problems\n\nDear customer support, I am encountering intermittent connectivity issues with the project management SaaS application. Despite efforts to monitor server performance and clear my cache, the problems continue. I suspect network instability or high server load might be the cause. Could you please look into this and provide a solution to resolve the issue?",
+      "gold_category": "software",
+      "gold_priority": "low",
+      "baseline_pred_category": "network",
+      "baseline_pred_priority": "low",
+      "baseline_raw": "{\"category\":\"network\",\"priority\":\"low\"}",
+      "baseline_latency_ms": 133.86,
+      "lora_pred_category": "software",
+      "lora_pred_priority": "high",
+      "lora_raw": "{\"category\":\"software\",\"priority\":\"high\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02672",
+      "text": "Trouble with Audio Quality in Team Meetings\n\nCustomer Support, reporting an issue with audio quality during team meetings using Microsoft Teams. The audio quality has severely deteriorated, leading to communication issues. The problem could be due to network instability or incorrect device settings. Steps already taken include restarting the TP-Link switch and adjusting the Logitech StreamCam audio settings, but the issue still persists. Assistance is needed to resolve this, as it is impacting team productivity. Please let me know how to proceed with troubleshooting.",
+      "gold_category": "network",
+      "gold_priority": "medium",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "medium",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"medium\"}",
+      "baseline_latency_ms": 133.86,
+      "lora_pred_category": "network",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"network\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02674",
+      "text": "Reported Issue Impacting Several Products\n\nCreating a report regarding an incident impacting multiple items such as SQL Server, laptop, and peripherals. The system experienced an unexpected crash, possibly due to recent updates. After restarting the devices and verifying connections, the problem remains. The suspicion is that a system conflict may be causing the issue. Kindly assist in resolving this problem promptly. I would appreciate any guidance on troubleshooting and resolving the conflict. Thank you for your support.",
+      "gold_category": "hardware",
+      "gold_priority": "low",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "medium",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"medium\"}",
+      "baseline_latency_ms": 133.86,
+      "lora_pred_category": "software",
+      "lora_pred_priority": "high",
+      "lora_raw": "{\"category\":\"software\",\"priority\":\"high\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02675",
+      "text": "Problem with Data Analytics\n\nThe data analytics dashboard did not update during the night because of insufficient NAS storage or possible AWS connection problems. Restarted Ansible and Zapier connections, reviewed QNAP TS-453D logs.",
+      "gold_category": "hardware",
+      "gold_priority": "low",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "medium",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"medium\"}",
+      "baseline_latency_ms": 133.86,
+      "lora_pred_category": "hardware",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"hardware\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02676",
+      "text": "Assessment of Marketing Strategy\n\nCustomer Support has expressed concerns regarding the digital strategies employed by the marketing agency. Despite earlier initiatives, the tactics utilized have not significantly contributed to the growth of our brand. The current strategies appear ineffective, and we would like to request a review of the marketing plan to pinpoint areas for enhancement. The lack of growth in specific products is impacting their performance. We would appreciate it if you could examine this matter and provide a comprehensive analysis of the marketing strategies employed. Thank you.",
+      "gold_category": "other",
+      "gold_priority": "medium",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "high",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"high\"}",
+      "baseline_latency_ms": 133.86,
+      "lora_pred_category": "other",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"other\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02677",
+      "text": "Support for Investment Strategies\n\nIs it possible to get information on optimizing investment strategies using data analytics services? Thank you for your support.",
+      "gold_category": "other",
+      "gold_priority": "low",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "medium",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"medium\"}",
+      "baseline_latency_ms": 113.16,
+      "lora_pred_category": "other",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"other\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02678",
+      "text": "Support Inquiry for Occasional Login Issues\n\nDear Customer Support, I am encountering login difficulties during peak hours. The problem might be due to server overload or database contention. Despite restarting the server and optimizing queries, the issue continues, leading to login failures and operational disruptions. Could you please assist in resolving this matter? If possible, could you look into this issue and provide a solution at your earliest convenience? I would greatly appreciate a prompt response to this request.",
+      "gold_category": "access_and_accounts",
+      "gold_priority": "medium",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "low",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"low\"}",
+      "baseline_latency_ms": 113.16,
+      "lora_pred_category": "access_and_accounts",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"access_and_accounts\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02679",
+      "text": "Customer Support, I am writing to express concerns regarding the digital strategies implemented by the marketing agency. Despite their efforts, there has been an increase in brand visibility. I believe the issue may be related to campaign targeting and limited content variations. The current approach might not be reaching the intended audience, leading to a lack of engagement and brand awareness. I would appreciate it if you could look into this matter and provide guidance on how to improve the campaign targeting and overall digital strategy. Thank you for your time.",
+      "gold_category": "other",
+      "gold_priority": "low",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "medium",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"medium\"}",
+      "baseline_latency_ms": 113.16,
+      "lora_pred_category": "other",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"other\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02680",
+      "text": "Concern Regarding Invoice Discrepancy\n\nI am contacting you to address an unexpected issue with my invoice, which I suspect might be related to a potential glitch in the billing system. After checking my payment records online, the discrepancy remains unresolved. Could you please review this and provide a resolution at your earliest convenience? Kindly provide me with any further information you may require from me. I am eager to hear from you soon. Thank you for your prompt attention to this matter.",
+      "gold_category": "other",
+      "gold_priority": "medium",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "low",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"low\"}",
+      "baseline_latency_ms": 113.16,
+      "lora_pred_category": "other",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"other\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02681",
+      "text": "Intermittent Login Failures Due to Server Problems\n\nNoticed sporadic login issues, potentially caused by server overload or misconfiguration. Restarted servers and reviewed login service logs; issues appear resolved for now.",
+      "gold_category": "access_and_accounts",
+      "gold_priority": "medium",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "low",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"low\"}",
+      "baseline_latency_ms": 113.16,
+      "lora_pred_category": "access_and_accounts",
+      "lora_pred_priority": "medium",
+      "lora_raw": "{\"category\":\"access_and_accounts\",\"priority\":\"medium\"}",
+      "lora_latency_ms": 56.1
+    },
+    {
+      "id": "tkt_02698",
+      "text": "Hi Helpdesk,\n\nMultiple users in Sales Ops flagged the same symptom earlier today; attached logs show code HTTP 403. Specifically: How do I set separate out-of-office auto-replies for internal colleagues versus external clients in Outlook?",
+      "gold_category": "email",
+      "gold_priority": "low",
+      "baseline_pred_category": "software",
+      "baseline_pred_priority": "low",
+      "baseline_raw": "{\"category\":\"software\",\"priority\":\"low\"}",
+      "baseline_latency_ms": 120.97,
+      "lora_pred_category": "email",
+      "lora_pred_priority": "low",
+      "lora_raw": "{\"category\":\"email\",\"priority\":\"low\"}",
+      "lora_latency_ms": 51.91
+    }
+  ]
+}
