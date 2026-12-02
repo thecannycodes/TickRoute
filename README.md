@@ -88,3 +88,89 @@ uv pip install -r requirements.txt
 uv pip install --no-deps -e .
 ```
 
+## Usage
+
+Run the full training and evaluation pipeline from scratch:
+
+```bash
+python -m tickroute.data_prep --target-total 3600 --seed 42
+python baseline.py --split val --batch-size 8
+python ablation.py --ranks 4 8 16 32
+python baseline.py --split test --batch-size 8
+python evaluate.py --adapter outputs/adapters/lora_r16 --split test --benchmark-cpu --latency-samples 25
+python scripts/build_error_analysis.py
+python scripts/build_dashboard_bundle.py
+```
+
+Build the flat dark-theme web dashboard and start the FastAPI server (or load the published Hugging Face adapter directly via `TICKROUTE_ADAPTER_DIR`):
+
+```bash
+npm --prefix web install && npm --prefix web run build
+TICKROUTE_ADAPTER_DIR=thecannycodes/tickroute-qwen2.5-0.5b-lora uvicorn server:app --host 127.0.0.1 --port 8000
+```
+
+Open `http://127.0.0.1:8000` for the interactive dashboard, or query the classification endpoint directly:
+
+```bash
+curl -s http://127.0.0.1:8000/api/classify \
+  -H "Content-Type: application/json" \
+  -d '{"text":"VPN keeps dropping every 20 minutes since this morning, I cannot reach the file server.","compare_baseline":true}'
+```
+
+Reproduce the full walkthrough and figures in Jupyter:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace notebooks/tickroute_end_to_end.ipynb
+```
+
+## Configuration
+
+| Name | Description | Default | Required |
+| :--- | :--- | :--- | :--- |
+| `TICKROUTE_BASE_MODEL` | Base Hugging Face causal LM ID | `Qwen/Qwen2.5-0.5B-Instruct` | No |
+| `TICKROUTE_ADAPTER_DIR` | Local adapter path or HF Hub repo ID | `outputs/adapters/lora_r16` | No |
+| `TICKROUTE_DEVICE` | Inference device (`auto`, `mps`, `cuda`, `cpu`) | `auto` | No |
+| `TICKROUTE_BUNDLE_PATH` | Path to compiled dashboard metrics JSON | `web/public/data/dashboard_bundle.json` | No |
+| `configs/lora_default.json` | LoRA rank, alpha, dropout, LR, batch size, seed | `r=16`, `lr=2e-4`, `seed=42` | Yes |
+| `configs/labels.json` | Canonical category and priority schema definitions | `6` categories / `4` priorities | Yes |
+
+## Project Structure
+
+```text
+TickRoute/
+├── configs/           # Canonical label definitions and default LoRA hyperparameters
+├── data/processed/    # Curated 70/15/15 JSONL splits, stats JSON, and 10% audit CSV
+├── docs/              # Dataset Card, Model Card, and 2–3 page Technical Report
+├── notebooks/         # Executed end-to-end reproduction notebook
+├── outputs/           # Validation/test JSON metrics, predictions, and 20-ticket errors
+├── reports/figures/   # Flat dark-theme PNG banner, comparison, ablation, and confusion plots
+├── scripts/           # Raw inspection, error analysis, dashboard bundle, and notebook scripts
+├── src/tickroute/     # Schema/parser, data prep, metrics, modeling, and flat plotting modules
+├── tests/             # Unit tests for schema, leakage, metrics, plotting, and FastAPI endpoints
+├── web/               # Plain dark-theme Vite + React + TypeScript dashboard & live UI
+├── ablation.py        # Rank ablation runner (r = 4, 8, 16, 32)
+├── baseline.py        # Zero-training 6-shot prompted baseline evaluation
+├── evaluate.py        # Held-out test evaluation and CPU/MPS latency benchmarker
+├── server.py          # FastAPI server for live classification and static web UI
+└── train.py           # LoRA supervised fine-tuning entrypoint (SftTargetOnlyTrainer)
+```
+
+- **Published Adapter:** [thecannycodes/tickroute-qwen2.5-0.5b-lora](https://huggingface.co/thecannycodes/tickroute-qwen2.5-0.5b-lora)
+- **Documentation:** [Dataset Card](./docs/DATASET_CARD.md) · [Model Card](./docs/MODEL_CARD.md) · [Technical Report](./docs/REPORT.md)
+
+## Testing
+
+```bash
+python -c "from pathlib import Path; import tempfile; from tests.test_dataset_and_schema import *; from tests.test_metrics_and_api import *; from tests.test_server_api import *; test_parse_prediction_strict_and_fallback(); test_format_target_json_roundtrip(); test_processed_splits_no_leakage(); test_evaluate_predictions_penalizes_parse_failures(); test_flat_plotting_outputs_png(); test_health_endpoint(); test_classify_rejects_short_text(); test_bundle_endpoint_reads_json(Path(tempfile.mkdtemp())); print('ALL TESTS PASSED')"
+npm --prefix web run build
+```
+
+## Contributing
+
+1. Fork the repository and create a feature branch (`git checkout -b feat/my-change`).
+2. Run the Python unit/API test checks and `npm --prefix web run build`.
+3. Open a pull request describing the change and observed validation/test impact.
+
+## License
+
+Code is licensed under the MIT License — see [LICENSE](./LICENSE). The curated dataset splits and trained LoRA adapter weights derive from [`Tobi-Bueck/customer-support-tickets`](https://huggingface.co/datasets/Tobi-Bueck/customer-support-tickets) and inherit its **CC-BY-NC-4.0** (Non-Commercial) license.
